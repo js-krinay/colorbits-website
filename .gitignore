@@ -35,3 +35,6 @@ playwright-report/
 .impeccable/review/
 .impeccable/mocks/
 .impeccable/questions/
+.env*
+.impeccable/hook.cache.json
+.impeccable/shots/

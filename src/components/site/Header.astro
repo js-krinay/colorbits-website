@@ -1,0 +1,61 @@
+---
+import { Phone, Menu } from 'lucide-react';
+import Logo from '@/assets/logo-horizontal.svg';
+import { site, nav, quoteHref } from '@/config/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="sticky top-0 z-40 border-b-2 border-charcoal bg-paper/95 backdrop-blur-sm">
+  <div class="mx-auto flex h-18 max-w-7xl items-center gap-6 px-5 sm:px-8 lg:px-12">
+    <a href="/" class="shrink-0" aria-label="Colorbits Australia, home">
+      <Logo class="h-9 w-auto sm:h-10" aria-hidden="true" />
+    </a>
+
+    <nav aria-label="Main" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class="sep-label block px-3 py-2 text-[0.95rem] text-charcoal hover:bg-mustard aria-[current=page]:bg-charcoal aria-[current=page]:text-paper"
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href={site.phoneHref} class="ml-auto hidden items-center gap-2 font-semibold tabular-nums text-charcoal hover:underline sm:flex lg:ml-0">
+      <Phone className="size-4" aria-hidden="true" />
+      {site.phone}
+    </a>
+    <a href={quoteHref} class="btn-ink hidden sm:inline-flex">Get a free quote</a>
+
+    <a href={site.phoneHref} class="ml-auto flex size-11 items-center justify-center bg-mustard text-charcoal sm:hidden" aria-label={`Call ${site.phone}`}>
+      <Phone className="size-5" aria-hidden="true" />
+    </a>
+    <details class="mobile-menu relative lg:hidden">
+      <summary class="flex size-11 cursor-pointer list-none items-center justify-center border-2 border-charcoal" aria-label="Menu">
+        <Menu className="size-5" aria-hidden="true" />
+      </summary>
+      <div class="absolute right-0 top-[calc(100%+0.75rem)] w-[min(20rem,calc(100vw-2.5rem))] border-2 border-charcoal bg-paper p-3 shadow-[0_12px_32px_-12px_rgb(48_48_52/0.45)]">
+        <ul class="flex flex-col">
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="sep-label block px-3 py-3 text-base hover:bg-mustard aria-[current=page]:bg-charcoal aria-[current=page]:text-paper">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+        <a href={site.phoneHref} class="mt-2 flex items-center gap-2 px-3 py-3 font-semibold tabular-nums">
+          <Phone className="size-4" aria-hidden="true" /> {site.phone}
+        </a>
+        <a href={quoteHref} class="btn-ink mt-2 w-full">Get a free quote</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+</style>

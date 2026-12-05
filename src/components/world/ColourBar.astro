@@ -1,0 +1,14 @@
+---
+// Press-sheet colour bar: one chip per ink, each overprinting the next.
+import Crosshair from './Crosshair.astro';
+// multiply only reads on a light ground; pass multiply={false} on dark ones.
+interface Props { class?: string; multiply?: boolean }
+const { class: cls = '', multiply = true } = Astro.props;
+const inks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
+---
+<div class:list={['flex items-center gap-3 text-charcoal', cls]} aria-hidden="true">
+  <Crosshair size={18} />
+  <div class="flex">
+    {inks.map((ink, i) => <span class:list={[ink, multiply && 'ink-multiply', 'block h-3 w-7', i > 0 && (multiply ? '-ml-2' : 'ml-0.5')]} />)}
+  </div>
+</div>

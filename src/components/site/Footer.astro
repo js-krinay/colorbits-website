@@ -1,0 +1,49 @@
+---
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import ColourBar from '@/components/world/ColourBar.astro';
+import InkWaves from '@/components/world/InkWaves.astro';
+import { site, nav, quoteHref } from '@/config/site';
+const year = new Date().getFullYear();
+const socials = Object.entries(site.socials).filter(([, url]) => url) as [string, string][];
+---
+<footer class="relative overflow-hidden bg-charcoal text-paper">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] lg:px-12">
+    <div>
+      <p class="font-display text-3xl font-[850] [font-stretch:125%]">Colorbits</p>
+      <p class="sep-label mt-1 text-paper/80">Australia</p>
+      <p class="mt-6 max-w-sm text-paper/85">
+        Screen printing, embroidery and transfers on apparel and merch for businesses, clubs, events and brands.
+      </p>
+      <a href={quoteHref} class="btn-ink mt-8" data-ink="mustard">Get a free quote</a>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="sep-label text-paper/70">Pages</h2>
+      <ul class="mt-4 space-y-2">
+        {nav.map((item) => <li><a href={item.href} class="hover:underline">{item.label}</a></li>)}
+        <li><a href={quoteHref} class="hover:underline">Get a quote</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="sep-label text-paper/70">Contact</h2>
+      <ul class="mt-4 space-y-3">
+        <li><a href={site.phoneHref} class="flex items-center gap-2 tabular-nums hover:underline"><Phone className="size-4" aria-hidden="true" />{site.phone}</a></li>
+        {site.email && <li><a href={`mailto:${site.email}`} class="flex items-center gap-2 hover:underline"><Mail className="size-4" aria-hidden="true" />{site.email}</a></li>}
+        {site.location && <li class="flex items-center gap-2"><MapPin className="size-4" aria-hidden="true" />{site.location}</li>}
+        {site.hours && <li class="flex items-center gap-2"><Clock className="size-4" aria-hidden="true" />{site.hours}</li>}
+      </ul>
+      {socials.length > 0 && (
+        <ul class="mt-6 flex gap-4">
+          {socials.map(([name, url]) => <li><a href={url} class="capitalize hover:underline" rel="noopener">{name}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-paper/20 px-5 py-6 text-sm text-paper/70 sm:px-8 lg:px-12">
+    <p>© {year} Colorbits Australia{site.abn && ` · ABN ${site.abn}`}</p>
+    <ColourBar class="text-paper/70" multiply={false} />
+  </div>
+  <InkWaves multiply={false} class="pointer-events-none absolute -right-28 -top-12 w-[30rem] opacity-90 max-md:hidden" />
+</footer>

@@ -1,0 +1,28 @@
+---
+// A page section printed as one pass: a flat ink field (or the paper) with
+// registration marks in its corners.
+import Crosshair from './Crosshair.astro';
+type Field = 'paper' | 'cotton' | 'teal' | 'coral' | 'orange' | 'mustard' | 'navy';
+interface Props { field?: Field; id?: string; class?: string; marks?: boolean; labelledby?: string }
+const { field = 'paper', id, class: cls = '', marks = true, labelledby } = Astro.props;
+const fields: Record<Field, string> = {
+  paper: 'bg-paper text-charcoal',
+  cotton: 'bg-cotton text-charcoal',
+  teal: 'bg-teal text-ink-deep',
+  coral: 'bg-coral text-ink-deep',
+  orange: 'bg-orange text-charcoal',
+  mustard: 'bg-mustard text-charcoal',
+  navy: 'bg-navy text-paper',
+};
+---
+<section id={id} aria-labelledby={labelledby} class:list={['relative scroll-mt-24', fields[field], cls]}>
+  {marks && (
+    <>
+      <Crosshair class="absolute left-3 top-3 opacity-60" size={18} />
+      <Crosshair class="absolute right-3 top-3 opacity-60" size={18} />
+    </>
+  )}
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <slot />
+  </div>
+</section>

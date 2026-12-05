@@ -1,0 +1,38 @@
+---
+// Headline set as colour separations: each line is charcoal type on its own ink
+// block. On load the blocks slide from misregistered into register.
+type Ink = 'teal' | 'coral' | 'orange' | 'mustard' | 'navy';
+interface Props {
+  lines: { text: string; ink: Ink }[];
+  as?: 'h1' | 'h2';
+  class?: string;
+}
+const { lines, as: Tag = 'h1', class: cls = '' } = Astro.props;
+const bg: Record<Ink, string> = {
+  teal: 'bg-teal', coral: 'bg-coral', orange: 'bg-orange', mustard: 'bg-mustard', navy: 'bg-navy',
+};
+// Offsets each ink starts from before it registers (px).
+const offsets = [[-14, 8], [12, -10], [-8, -12], [10, 12], [-12, 6]];
+---
+<Tag class:list={['ink-headline', cls]}>
+  {lines.map((line, i) => (
+    <span class="ink-line" style={`--dx:${offsets[i % 5][0]}px;--dy:${offsets[i % 5][1]}px;--i:${i}`}>
+      <span class:list={['ink-block', bg[line.ink]]} aria-hidden="true" />
+      <span class:list={['ink-text', line.ink === 'navy' ? 'text-paper' : 'text-ink-deep']}>{line.text}</span>
+    </span>
+  ))}
+</Tag>
+
+<style>
+  .ink-headline { display: flex; flex-direction: column; align-items: flex-start; gap: 0.12em; }
+  .ink-line { position: relative; display: inline-block; padding: 0.06em 0.22em 0.1em; isolation: isolate; }
+  .ink-block {
+    position: absolute; inset: 0; z-index: -1; mix-blend-mode: multiply;
+    animation: register 0.9s var(--ease-press) both;
+    animation-delay: calc(var(--i) * 90ms + 120ms);
+  }
+  @keyframes register {
+    from { transform: translate(var(--dx), var(--dy)); }
+    to { transform: translate(0, 0); }
+  }
+</style>
