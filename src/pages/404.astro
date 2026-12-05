@@ -1,0 +1,44 @@
+---
+import { ArrowRight, Phone } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/world/Section.astro';
+import ColourBar from '@/components/world/ColourBar.astro';
+import { site, quoteHref } from '@/config/site';
+
+// Each colour pass of "404" lands off register; the navy key plate prints true, opaque, on top.
+const passes = [
+  { ink: 'text-teal', x: '-0.05em', y: '-0.03em' },
+  { ink: 'text-coral', x: '0.045em', y: '0.025em' },
+  { ink: 'text-mustard', x: '-0.015em', y: '0.055em' },
+  { ink: 'text-navy', x: '0', y: '0' },
+];
+---
+<Base title="Page not found" description="This page doesn't exist. Head home or start a quote.">
+  <Section class="overflow-hidden py-16 sm:py-24">
+    <div class="relative mx-auto w-fit select-none font-display font-black leading-[0.8] [font-stretch:125%] text-[clamp(6rem,31vw,22rem)]" aria-hidden="true">
+      {passes.map((p, i) => (
+        <span
+          class:list={['block', p.ink, i < passes.length - 1 ? 'ink-multiply absolute inset-0' : 'relative']}
+          style={`transform: translate(${p.x}, ${p.y})`}
+        >404</span>
+      ))}
+    </div>
+
+    <div class="mx-auto mt-12 max-w-2xl text-center sm:mt-16">
+      <h1 class="text-[clamp(2rem,5vw,3.5rem)]">Page not found</h1>
+      <p class="mx-auto mt-5 max-w-[46ch] text-lg">
+        This one came off the press out of register. The page may have moved, or the link has a typo.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
+        <a href={quoteHref} class="btn-ink">Get a quote</a>
+        <a href="/" class="inline-flex items-center gap-2 font-semibold underline">
+          Back to home <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+        <a href={site.phoneHref} class="inline-flex items-center gap-2 font-semibold tabular-nums underline">
+          <Phone className="size-4" aria-hidden="true" /> {site.phone}
+        </a>
+      </div>
+    </div>
+    <ColourBar class="mt-16 justify-center sm:mt-24" />
+  </Section>
+</Base>
