@@ -1,0 +1,104 @@
+---
+import { ArrowRight } from 'lucide-react';
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/world/Section.astro';
+import InkHeadline from '@/components/world/InkHeadline.astro';
+import Crosshair from '@/components/world/Crosshair.astro';
+import ColourBar from '@/components/world/ColourBar.astro';
+import { products, quoteLink } from '@/content/catalog';
+
+type Field = 'paper' | 'cotton' | 'teal' | 'coral' | 'orange' | 'mustard' | 'navy';
+// Field per product, in page order; no two neighbours share an ink.
+const fields: Field[] = ['paper', 'navy', 'cotton', 'orange', 'teal', 'paper', 'coral', 'cotton', 'mustard', 'navy'];
+const swatch: Record<Field, string> = {
+  paper: 'bg-paper ring-1 ring-charcoal ring-inset',
+  cotton: 'bg-cotton ring-1 ring-charcoal ring-inset',
+  teal: 'bg-teal', coral: 'bg-coral', orange: 'bg-orange', mustard: 'bg-mustard', navy: 'bg-navy',
+};
+const btnInk: Partial<Record<Field, string>> = { coral: 'navy', teal: 'navy', orange: 'navy', mustard: 'navy', navy: 'mustard' };
+// Logo placement diagram: spot positions on a flat tee outline (viewBox units).
+const spots = [
+  { x: 128, y: 92, label: 'Left chest' },
+  { x: 100, y: 140, label: 'Front centre' },
+  { x: 40, y: 78, label: 'Sleeve' },
+];
+---
+<Base
+  title="Products"
+  description="T-shirts, hoodies, polos, workwear and hi-vis, headwear, tote bags, stubby holders, stationery and promotional products, decorated with your logo."
+>
+  <Section field="paper" class="pb-14 pt-14 sm:pt-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <InkHeadline
+        class="text-[clamp(2.75rem,8vw,5.5rem)] lg:col-span-8"
+        lines={[{ text: 'Tees, caps,', ink: 'coral' }, { text: 'totes', ink: 'teal' }, { text: '& more.', ink: 'orange' }]}
+      />
+      <p class="max-w-[42ch] text-lg lg:col-span-4">
+        Most things you can wear or hand out, we can put your logo on. Here's what people order most. If yours isn't listed, ask anyway.
+      </p>
+    </div>
+  </Section>
+
+  <div class="border-t-2 border-charcoal lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <nav aria-label="Products on this page" class="bg-paper px-5 py-8 sm:px-8 lg:sticky lg:top-18 lg:h-[calc(100dvh-4.5rem)] lg:self-start lg:overflow-y-auto lg:border-r-2 lg:border-charcoal lg:px-6 lg:py-10">
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 lg:grid-cols-1">
+        {products.map((p, i) => (
+          <li>
+            <a href={`#${p.slug}`} class="flex items-center gap-3 py-1.5 text-[0.95rem] font-semibold leading-tight hover:underline">
+              <span class:list={[swatch[fields[i]], 'block size-3.5 shrink-0']} aria-hidden="true" />
+              {p.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ColourBar class="mt-8 max-lg:hidden" />
+    </nav>
+
+    <div>
+      {products.map((p, i) => {
+        const field = fields[i];
+        const dark = field === 'navy';
+        const wide = i % 3 === 1;
+        return (
+          <Section field={field} id={p.slug} labelledby={`${p.slug}-h`} class:list={['py-16 sm:py-20', i > 0 && 'border-t-2 border-charcoal']}>
+            <div class:list={['grid gap-10', wide ? '' : 'md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-12']}>
+              <div>
+                <h2 id={`${p.slug}-h`} class:list={[wide ? 'text-[clamp(2.5rem,6vw,5rem)]' : 'text-[clamp(2.25rem,4.4vw,3.75rem)]']}>{p.name}</h2>
+                <p class="mt-5 max-w-[44ch] text-lg">{p.summary}</p>
+              </div>
+
+              <div class:list={[wide && 'flex flex-wrap items-end justify-between gap-8']}>
+                {p.slug === 'logo-placement' ? (
+                  <div class="flex flex-wrap items-center gap-8">
+                    <svg viewBox="0 0 200 200" class="w-48 shrink-0 text-paper" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M70 22 L42 34 L12 72 L38 92 L52 78 L52 182 L148 182 L148 78 L162 92 L188 72 L158 34 L130 22 C124 36 76 36 70 22 Z" stroke-linejoin="round" />
+                      {spots.map((s) => (
+                        <g transform={`translate(${s.x - 9} ${s.y - 9})`} class="text-mustard"><circle cx="9" cy="9" r="5" stroke="currentColor" /><path d="M9 0v18M0 9h18" stroke="currentColor" /></g>
+                      ))}
+                    </svg>
+                    <ul class="space-y-2">
+                      {p.examples.map((ex) => (
+                        <li class="flex items-center gap-3"><span class="block size-2.5 shrink-0 bg-mustard" aria-hidden="true" />{ex}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <ul class:list={['grid gap-x-8 gap-y-2', wide ? 'sm:grid-cols-2' : '']}>
+                    {p.examples.map((ex) => (
+                      <li class:list={['flex items-center gap-3 border-b pb-2', dark ? 'border-paper/30' : 'border-current/25']}>
+                        <Crosshair class="shrink-0 opacity-70" size={14} />{ex}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <a href={quoteLink(p)} class:list={['btn-ink', wide ? '' : 'mt-9']} data-ink={btnInk[field]}>
+                  {p.quoteProduct ? <>Get a quote<span class="sr-only"> for {p.name.toLowerCase()}</span></> : 'Ask about placement'} <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </Section>
+        );
+      })}
+    </div>
+  </div>
+</Base>
