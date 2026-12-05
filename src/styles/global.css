@@ -26,6 +26,7 @@
   --color-ink-deep: #1c1c1f;
   --color-paper: #f6f6f6;
   --color-cotton: #ececea;
+  --color-error-wash: #fdf3f2;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -103,6 +104,8 @@
   p { text-wrap: pretty; }
   ::selection { background: var(--color-mustard); color: var(--color-charcoal); }
   :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 3px; }
+  /* On navy and charcoal fields the navy ring vanishes; descendants only, so a checked (bg-navy) checkbox keeps its navy ring. */
+  :where(.bg-navy, .bg-charcoal) :focus-visible { outline-color: var(--color-paper); }
   a { text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
   html { scrollbar-color: var(--color-charcoal) var(--color-cotton); }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
@@ -160,14 +163,6 @@
   .btn-ink[data-ink="navy"] { --btn-ink: var(--color-navy); --btn-ink-2: var(--color-teal); --btn-fg: var(--color-paper); }
   .btn-ink[data-ink="mustard"] { --btn-ink: var(--color-mustard); --btn-ink-2: var(--color-coral); --btn-fg: var(--color-charcoal); }
   .btn-ink[data-ink="paper"] { --btn-ink: var(--color-paper); --btn-ink-2: var(--color-mustard); --btn-fg: var(--color-charcoal); }
-
-  /* DEPRECATED: flat, single-tone dot field kept only for pages that still use it.
-     New work uses <Halftone ink=… /> (src/components/world/Halftone.astro), which grades tone. */
-  .halftone {
-    --dot: var(--color-charcoal);
-    background-image: radial-gradient(circle at center, var(--dot) 0 1.4px, transparent 1.6px);
-    background-size: 9px 9px;
-  }
 
   /* Full-bleed ink panel: positioned so crosshairs and <Halftone> can sit in it, isolated so its
      multiplied layers blend with the panel's own ink and nothing outside it. */

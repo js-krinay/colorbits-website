@@ -47,7 +47,7 @@ const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'roun
       <ul class="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 lg:grid-cols-1">
         {products.map((p, i) => (
           <li>
-            <a href={`#${p.slug}`} class="flex items-center gap-3 py-1.5 text-[0.95rem] font-semibold leading-tight hover:underline">
+            <a href={`#${p.slug}`} class="flex items-center gap-3 py-1.5 text-[1.0625rem] font-semibold leading-tight hover:underline">
               <span class:list={[swatch[fields[i]], 'block size-3.5 shrink-0']} aria-hidden="true" />
               {p.name}
             </a>
@@ -65,8 +65,9 @@ const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'roun
         return (
           <Section field={field} id={p.slug} labelledby={`${p.slug}-h`} class:list={['ink-plate overflow-hidden py-16 sm:py-20', i > 0 && 'border-t-2 border-charcoal']}>
             <div class="grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12">
-              <div class:list={[flip && 'md:order-2']}>
-                <h2 id={`${p.slug}-h`} class="text-[clamp(2.5rem,5.6vw,4.75rem)]">{p.name}</h2>
+              <div class:list={['@container', flip && 'md:order-2']}>
+                {/* Sized to its own column (the sticky index takes 15rem at lg), so the longest word ("Promotional") always fits. */}
+                <h2 id={`${p.slug}-h`} class="text-[clamp(2.25rem,11cqi,4.75rem)] [overflow-wrap:anywhere]">{p.name}</h2>
                 <p class="mt-5 max-w-[40ch] text-lg sm:text-xl">{p.summary}</p>
                 <ul class="mt-8 grid gap-y-2">
                   {p.examples.map((ex) => (

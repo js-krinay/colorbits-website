@@ -28,6 +28,7 @@ const fmt = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', ye
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const url = new URL(`/blog/${post.id}`, site.url).href;
 const org = { '@type': 'Organization', name: site.name, url: site.url };
+const publisher = { ...org, logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', site.url).href } };
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -35,8 +36,9 @@ const ld = {
   description,
   datePublished: iso(pubDate),
   dateModified: iso(updatedDate ?? pubDate),
+  image: new URL('/og.png', site.url).href,
   author: org,
-  publisher: org,
+  publisher,
   url,
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
 };
@@ -45,7 +47,7 @@ const art = postArt[post.id] ?? { field: 'teal', kind: 'tee', fabric: 'white', p
 // Warm chips only overprint onto a warm field.
 const multiply = art.field !== 'teal' && art.field !== 'navy';
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} type="article">
   <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
 
   <article>
@@ -76,7 +78,7 @@ const multiply = art.field !== 'teal' && art.field !== 'navy';
     </Section>
 
     <Section field="paper" class="pb-20 sm:pb-24" marks={false}>
-      <div class="post-body max-w-[68ch] pt-12 sm:pt-16">
+      <div class="post-body max-w-[33rem] pt-12 sm:pt-16">
         <Content />
       </div>
     </Section>
@@ -118,11 +120,11 @@ const multiply = art.field !== 'teal' && art.field !== 'navy';
 </Base>
 
 <style>
-  .post-body { font-size: 1.125rem; line-height: 1.7; }
+  .post-body { line-height: 1.7; }
   .post-body > :global(* + *) { margin-top: 1.15em; }
   .post-body :global(h2) {
     margin-top: 2.4em;
-    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.05;
   }
   /* Each section heading gets its ink chip, cycling through the five passes. */
@@ -139,7 +141,7 @@ const multiply = art.field !== 'teal' && art.field !== 'navy';
   .post-body :global(h2:nth-of-type(5n + 4)) { --chip: var(--color-mustard); }
   .post-body :global(h2:nth-of-type(5n)) { --chip: var(--color-navy); }
   .post-body :global(h2 + *) { margin-top: 0.75em; }
-  .post-body :global(h3) { margin-top: 2em; font-size: 1.375rem; line-height: 1.15; }
+  .post-body :global(h3) { margin-top: 2em; font-size: 1.25rem; line-height: 1.15; }
   .post-body :global(h3 + *) { margin-top: 0.6em; }
   .post-body :global(:is(ul, ol)) { padding-left: 1.4em; }
   .post-body :global(ul) { list-style: square; }

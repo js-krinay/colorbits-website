@@ -6,9 +6,9 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="sticky top-0 z-40 border-b-2 border-charcoal bg-paper">
-  <div class="mx-auto flex h-18 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-5 sm:px-8 lg:px-12">
+  <div class="mx-auto flex h-18 max-w-7xl items-center gap-1 px-4 min-[360px]:gap-2 sm:gap-6 sm:px-8 lg:px-12">
     <a href="/" class="shrink-0" aria-label="Colorbits Australia, home">
-      <Logo class="h-7 w-auto min-[400px]:h-8 sm:h-10" aria-hidden="true" />
+      <Logo class="h-5 w-auto min-[360px]:h-6 min-[390px]:h-7 min-[400px]:h-8 sm:h-10" aria-hidden="true" />
     </a>
 
     <nav aria-label="Main" class="ml-auto hidden lg:block">
@@ -18,7 +18,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
             <a
               href={item.href}
               aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class="sep-label block px-3 py-2 text-[0.95rem] text-charcoal hover:bg-mustard aria-[current=page]:bg-charcoal aria-[current=page]:text-paper"
+              class="sep-label block px-3 py-2 text-charcoal hover:bg-mustard aria-[current=page]:bg-charcoal aria-[current=page]:text-paper"
             >{item.label}</a>
           </li>
         ))}
@@ -31,11 +31,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     </a>
     <a href={quoteHref} class="btn-ink hidden whitespace-nowrap sm:inline-flex">Get a free quote</a>
 
-    <a href={quoteHref} class="btn-ink ml-auto min-h-11 px-3 text-sm sm:hidden">Quote</a>
-    <a href={site.phoneHref} class="flex size-11 items-center justify-center bg-mustard text-charcoal sm:hidden" aria-label={`Call ${site.phone}`}>
+    <a href={quoteHref} class="btn-ink ml-auto min-h-11 shrink-0 px-3 text-sm sm:hidden">Quote</a>
+    <a href={site.phoneHref} class="flex size-11 shrink-0 items-center justify-center bg-mustard text-charcoal sm:hidden" aria-label={`Call ${site.phone}`}>
       <Phone className="size-5" aria-hidden="true" />
     </a>
-    <details class="mobile-menu relative lg:hidden">
+    <details class="mobile-menu relative shrink-0 lg:hidden">
       <summary class="flex size-11 cursor-pointer list-none items-center justify-center border-2 border-charcoal" aria-label="Menu">
         <Menu className="size-5" aria-hidden="true" />
       </summary>

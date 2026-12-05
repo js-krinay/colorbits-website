@@ -38,27 +38,28 @@ const stepInks = ['bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal'];
           class="text-[clamp(2.75rem,7.4vw,6rem)]"
           lines={[{ text: 'Your logo,', ink: 'teal' }, { text: 'in every', ink: 'coral' }, { text: 'colour.', ink: 'mustard' }]}
         />
-        <div class="mt-6 grid grid-cols-[minmax(0,1fr)_6.5rem] items-start gap-x-4 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_13rem] lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-x-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div class="mt-6 grid items-start gap-x-4 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_13rem] lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-x-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div class="flex h-full flex-col">
             <p class="max-w-[44ch] text-base sm:text-xl lg:text-lg xl:text-xl">
               Colorbits screen prints, embroiders and heat-presses your logo onto t-shirts, hoodies, uniforms, caps and merch for businesses, clubs, schools, events and brands.
             </p>
             {/* Five swatches on the bottom edge, leading into the next pass. Warm inks overprint;
                 where teal or navy butt a warm ink, the later chip carries a trap. */}
-            <div class="hidden lg:mt-auto lg:flex lg:pt-12" aria-hidden="true">
+            <div class="mt-6 flex sm:mt-8 lg:mt-auto lg:pt-12" aria-hidden="true">
               {['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'].map((ink, i, all) => {
                 const trap = i > 0 && knock(ink) !== knock(all[i - 1]);
                 return (
                   <span
-                    class:list={[ink, 'block h-16 w-24', trap ? 'ink-trap ink-trap-l -ml-[1.5px]' : i > 0 && 'ink-multiply -ml-10']}
+                    class:list={[ink, 'block h-10 w-16 lg:h-16 lg:w-24', trap ? 'ink-trap ink-trap-l -ml-[1.5px]' : i > 0 && 'ink-multiply -ml-6 lg:-ml-10']}
                     style={trap ? `--trap-ink:var(--color-${ink.slice(3)})` : undefined}
                   />
                 );
               })}
             </div>
           </div>
-          {/* The subject at a glance: a printed tee, with a tote behind and a cap in front (desktop). */}
-          <div class="relative lg:-mr-4 lg:-mt-6" aria-hidden="true">
+          {/* The subject at a glance: a printed tee, with a tote behind and a cap in front (desktop).
+              Phones skip it: at 390 a tee big enough to read either covers the copy or pushes the quote panel down. */}
+          <div class="relative max-sm:hidden lg:-mr-4 lg:-mt-6" aria-hidden="true">
             <div class="absolute inset-[-6%_-4%_10%] max-lg:hidden"><Halftone ink="coral" direction="radial" from={0.6} to={0} cell={9} /></div>
             <Garment kind="tote" fabric="natural" className="absolute -left-[30%] top-[38%] w-[58%] -rotate-6 max-lg:hidden"><InkPrint variant="waves" /></Garment>
             <Garment kind="tee" fabric="white" className="relative block w-full"><InkPrint variant="type" label="YOUR LOGO" inks={[INK.navy, INK.coral, INK.mustard]} /></Garment>
@@ -142,8 +143,7 @@ const stepInks = ['bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal'];
 
   <Section field="cotton" class="border-t-2 border-charcoal py-20 sm:py-28" labelledby="how-h">
     <h2 id="how-h" class="max-w-[18ch] text-[clamp(2.5rem,6.4vw,5.5rem)]">From idea to order, pass by pass</h2>
-    <ol class="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
-      <span class="absolute left-0 right-0 top-[3.9375rem] hidden h-0.5 bg-charcoal md:block" aria-hidden="true" />
+    <ol class="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8 md:before:absolute md:before:inset-x-0 md:before:top-[3.9375rem] md:before:h-0.5 md:before:bg-charcoal">
       {steps.map((step, i) => (
         <li class="relative">
           <div class="flex h-12 items-end" aria-hidden="true">

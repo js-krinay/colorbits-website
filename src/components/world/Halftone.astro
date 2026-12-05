@@ -1,8 +1,10 @@
 ---
 // Halftone screen in one ink. Dots sit on a rotated grid and grow from `from` to
 // `to` across the box, so tone comes from dot area, never from tinting the ink.
-// Fills its positioned parent. Built at render time as one <pattern> per tone band
-// (24 bands), so the DOM stays ~50 nodes whatever the size.
+// Fills its positioned parent. Built as a threshold screen, the way an imagesetter
+// does it: a tone ramp (red channel) is compared against a per-cell spot function
+// (green channel, distance from the dot centre); a pixel takes ink where tone > spot.
+// The dots are continuous along the ramp and the DOM stays ~25 nodes per instance.
 type Ink = 'teal' | 'coral' | 'orange' | 'mustard' | 'navy' | 'charcoal';
 interface Props {
   ink: Ink;
@@ -26,45 +28,47 @@ const to = clamp(Astro.props.to ?? 0.95);
 const angle = Astro.props.angle ?? ANGLES[ink];
 const warm = ink === 'coral' || ink === 'orange' || ink === 'mustard';
 
-const BANDS = 24;
 const id = `ht-${crypto.randomUUID().slice(0, 8)}`;
 const f = (n: number) => +n.toFixed(3);
-// Step tone (dot area) evenly, as a real ramp does, rather than the radius.
-const bands = Array.from({ length: BANDS }, (_, i) => {
-  const t = (i + 0.5) / BANDS;
+// Step tone (dot area) evenly, as a real ramp does, rather than the diameter; 9 stops
+// approximate the sqrt curve closely enough that no band edge shows.
+const STOPS = 9;
+const stops = Array.from({ length: STOPS }, (_, i) => {
+  const t = i / (STOPS - 1);
   const d = Math.sqrt(from * from + (to * to - from * from) * t);
-  return { r: f((d * cell) / 2), lo: (i / BANDS) * 100, hi: ((i + 1) / BANDS) * 100 };
+  return { offset: f(t), v: Math.round(d * 255) };
 });
-// Bands overlap by 0.2% so antialiasing never opens a seam; overlapping dots are near-identical.
-// Radial %s resolve against sqrt((w²+h²)/2); the corner sits at 70.71% of that.
-const R = 70.72;
+// Edge sharpness: alpha goes 0→1 over 1/k spot units; 2/cell spot units = 1 CSS px, so ~0.6px of antialiasing.
+const k = f(cell / 1.2);
 ---
 <svg
   class:list={['pointer-events-none absolute inset-0 size-full', warm && 'ink-multiply', cls]}
-  style={`fill:var(--color-${ink})`}
   aria-hidden="true"
   focusable="false"
 >
   <defs>
-    {bands.map((b, i) => (
-      <pattern id={`${id}-${i}`} width={cell} height={cell} patternUnits="userSpaceOnUse" patternTransform={`rotate(${angle})`}>
-        {b.r > 0 && <circle cx={cell / 2} cy={cell / 2} r={b.r} />}
-      </pattern>
-    ))}
-    {direction === 'radial' && bands.map((b, i) => (
-      <mask id={`${id}-m${i}`}>
-        <circle cx="50%" cy="50%" r={i === BANDS - 1 ? '200%' : `${f((b.hi * R) / 100)}%`} fill="#fff" />
-        {i > 0 && <circle cx="50%" cy="50%" r={`${f((b.lo * R) / 100)}%`} fill="#000" />}
-      </mask>
-    ))}
-  </defs>
-  {bands.map((b, i) =>
-    direction === 'radial' ? (
-      <rect width="100%" height="100%" fill={`url(#${id}-${i})`} mask={`url(#${id}-m${i})`} />
-    ) : direction === 'y' ? (
-      <rect y={`${f(b.lo)}%`} width="100%" height={`${f(b.hi - b.lo + 0.2)}%`} fill={`url(#${id}-${i})`} />
+    {direction === 'radial' ? (
+      <radialGradient id={`${id}-t`} gradientUnits="userSpaceOnUse" cx="50%" cy="50%" r="70.72%">
+        {stops.map((s) => <stop offset={s.offset} stop-color={`rgb(${s.v},0,0)`} />)}
+      </radialGradient>
     ) : (
-      <rect x={`${f(b.lo)}%`} width={`${f(b.hi - b.lo + 0.2)}%`} height="100%" fill={`url(#${id}-${i})`} />
-    ),
-  )}
+      <linearGradient id={`${id}-t`} x2={direction === 'x' ? 1 : 0} y2={direction === 'y' ? 1 : 0}>
+        {stops.map((s) => <stop offset={s.offset} stop-color={`rgb(${s.v},0,0)`} />)}
+      </linearGradient>
+    )}
+    <radialGradient id={`${id}-s`}><stop offset="0" stop-color="#000" /><stop offset="1" stop-color="#0f0" /></radialGradient>
+    <pattern id={`${id}-p`} width={cell} height={cell} patternUnits="userSpaceOnUse" patternTransform={`rotate(${angle})`}>
+      <rect width={cell} height={cell} fill={`url(#${id}-s)`} />
+    </pattern>
+    <filter id={`${id}-f`} x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feColorMatrix result="dots" values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${k} ${-k} 0 0 0.5`} />
+      <feFlood style={`flood-color:var(--color-${ink})`} />
+      <feComposite in2="dots" operator="in" />
+    </filter>
+  </defs>
+  {/* Tone and spot add channel-wise (screen of disjoint channels is a sum); the filter thresholds them. */}
+  <g filter={`url(#${id}-f)`}>
+    <rect width="100%" height="100%" fill={`url(#${id}-t)`} />
+    <rect width="100%" height="100%" fill={`url(#${id}-p)`} style="mix-blend-mode:screen" />
+  </g>
 </svg>

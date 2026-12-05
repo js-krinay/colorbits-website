@@ -56,7 +56,7 @@ const knock = (ink: Ink) => ink === 'teal' || ink === 'navy';
   /* Blocks stay free of z-index and, at rest, of clip-path/translate (fill-mode backwards):
      a stacking context would isolate the .ink-trap strip from the ink beneath it. */
   .ink-block, .ink-block::after, .ink-text-over {
-    animation: 520ms var(--ease-squeegee) backwards;
+    animation: 460ms var(--ease-squeegee) backwards;
     animation-delay: calc(var(--i) * 70ms + 80ms);
   }
   .ink-block { position: absolute; inset: 0; animation-name: pull; }
