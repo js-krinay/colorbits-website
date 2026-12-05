@@ -1,0 +1,27 @@
+// Business details. A `null` value is not rendered anywhere on the site.
+// TODO(client): fill in every null and confirm every claim below.
+export const site = {
+  name: 'Colorbits Australia',
+  url: 'https://colorbits.com.au',
+  // false = staging: pages carry noindex and robots.txt disallows crawling.
+  launched: false,
+  phone: '+61 450 577 747',
+  phoneHref: 'tel:+61450577747',
+  email: null as string | null,
+  location: null as string | null,
+  hours: null as string | null,
+  abn: null as string | null,
+  socials: {
+    instagram: null as string | null,
+    facebook: null as string | null,
+  },
+} as const;
+
+export const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/products', label: 'Products' },
+  { href: '/about', label: 'About' },
+] as const;
+
+export const quoteHref = '/contact#quote';
