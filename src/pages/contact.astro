@@ -1,0 +1,76 @@
+---
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/world/Section.astro';
+import InkHeadline from '@/components/world/InkHeadline.astro';
+import Crosshair from '@/components/world/Crosshair.astro';
+import ColourBar from '@/components/world/ColourBar.astro';
+import QuoteForm from '@/components/quote/QuoteForm';
+import { site } from '@/config/site';
+
+const details = [
+  { label: 'Phone', value: site.phone, href: site.phoneHref },
+  { label: 'Email', value: site.email, href: site.email && `mailto:${site.email}` },
+  { label: 'Location', value: site.location },
+  { label: 'Hours', value: site.hours },
+].filter((d) => d.value);
+---
+<Base
+  title="Get a free quote"
+  description="Tell Colorbits Australia what you need printed, embroidered or transferred and we'll come back with a quote. Or call us."
+>
+  <Section field="paper" class="pb-12 pt-14 sm:pb-16 sm:pt-20">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <InkHeadline
+          class="text-[clamp(2.75rem,8vw,6rem)]"
+          lines={[{ text: 'Get a free', ink: 'mustard' }, { text: 'quote.', ink: 'coral' }]}
+        />
+      </div>
+      <p class="max-w-[42ch] text-lg lg:col-span-5">
+        Tell us what you're printing on, how many you need and how you'd like it decorated. We only need your details, the product and a rough quantity. Everything else helps us price it closer.
+      </p>
+    </div>
+  </Section>
+
+  <Section field="cotton" marks={false} class="border-t-2 border-charcoal py-12 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <!-- The press sheet: the form is the last pass, framed by registration marks and a colour bar. -->
+      <div id="quote" class="relative scroll-mt-24 border-2 border-charcoal bg-paper lg:col-span-8">
+        <Crosshair class="absolute -left-[12px] -top-[12px] bg-cotton text-charcoal" size={22} />
+        <Crosshair class="absolute -right-[12px] -top-[12px] bg-cotton text-charcoal" size={22} />
+        <Crosshair class="absolute -bottom-[12px] -left-[12px] bg-cotton text-charcoal" size={22} />
+        <Crosshair class="absolute -bottom-[12px] -right-[12px] bg-cotton text-charcoal" size={22} />
+        <div class="flex items-center justify-between gap-4 border-b-2 border-charcoal px-5 py-3 sm:px-10">
+          <ColourBar />
+          <span class="sep-label hidden text-charcoal sm:block" aria-hidden="true">Final pass · Your job</span>
+        </div>
+        <div class="px-5 py-8 sm:px-10 sm:py-10">
+          <QuoteForm
+            client:load
+            siteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}
+            phone={site.phone}
+            phoneHref={site.phoneHref}
+          />
+        </div>
+      </div>
+
+      <aside aria-labelledby="contact-heading" class="relative border-2 border-charcoal bg-navy p-6 text-paper sm:p-8 lg:sticky lg:top-24 lg:col-span-4">
+        <h2 id="contact-heading" class="text-[clamp(1.75rem,3vw,2.25rem)]">Rather talk it through?</h2>
+        <p class="mt-4 max-w-[36ch]">
+          Call or email and we'll help you work out the garment, the method and the numbers.
+        </p>
+        <dl class="mt-8 grid gap-6">
+          {details.map((d) => (
+            <div class="grid gap-2 border-t-2 border-paper/40 pt-4">
+              <dt class="sep-label">{d.label}</dt>
+              <dd class="break-words font-display text-xl font-[800] [font-stretch:112%] sm:text-2xl">
+                {d.href ? <a href={d.href} class="underline decoration-paper/40 hover:decoration-paper focus-visible:outline-paper">{d.value}</a> : d.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <ColourBar multiply={false} class="mt-10 text-paper" />
+      </aside>
+    </div>
+  </Section>
+</Base>
