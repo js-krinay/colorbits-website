@@ -150,7 +150,7 @@
   }
   .btn-ink::before { z-index: -2; background: var(--btn-ink-2); }
   .btn-ink::after { z-index: -1; background: var(--btn-ink); }
-  .btn-ink:hover::before { transform: translate(5px, 5px); }
+  .btn-ink:hover::before { transform: translate(2px, 2px); }
   .btn-ink:active { transform: translate(2px, 2px); }
   .btn-ink:active::before { transform: translate(1px, 1px); }
   .btn-ink:disabled, .btn-ink[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
@@ -168,6 +168,9 @@
 
   /* Ink layer that multiplies with what's beneath. */
   .ink-multiply { mix-blend-mode: multiply; }
+  /* Teal and navy knock out instead of overprinting: multiplied they turn to mud. */
+  .ink-multiply.bg-teal, .ink-multiply.bg-navy,
+  .ink-waves path[fill="#40A19A"], .ink-waves path[fill="#21435F"] { mix-blend-mode: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -175,6 +178,7 @@
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -5,10 +5,10 @@ import { site, nav, quoteHref } from '@/config/site';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
-<header class="sticky top-0 z-40 border-b-2 border-charcoal bg-paper/95 backdrop-blur-sm">
-  <div class="mx-auto flex h-18 max-w-7xl items-center gap-6 px-5 sm:px-8 lg:px-12">
+<header class="sticky top-0 z-40 border-b-2 border-charcoal bg-paper">
+  <div class="mx-auto flex h-18 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-5 sm:px-8 lg:px-12">
     <a href="/" class="shrink-0" aria-label="Colorbits Australia, home">
-      <Logo class="h-9 w-auto sm:h-10" aria-hidden="true" />
+      <Logo class="h-7 w-auto min-[400px]:h-8 sm:h-10" aria-hidden="true" />
     </a>
 
     <nav aria-label="Main" class="ml-auto hidden lg:block">
@@ -25,13 +25,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       </ul>
     </nav>
 
-    <a href={site.phoneHref} class="ml-auto hidden items-center gap-2 font-semibold tabular-nums text-charcoal hover:underline sm:flex lg:ml-0">
+    <a href={site.phoneHref} class="ml-auto hidden items-center gap-2 whitespace-nowrap font-semibold tabular-nums text-charcoal hover:underline sm:flex lg:ml-0 lg:hidden xl:flex">
       <Phone className="size-4" aria-hidden="true" />
       {site.phone}
     </a>
-    <a href={quoteHref} class="btn-ink hidden sm:inline-flex">Get a free quote</a>
+    <a href={quoteHref} class="btn-ink hidden whitespace-nowrap sm:inline-flex">Get a free quote</a>
 
-    <a href={site.phoneHref} class="ml-auto flex size-11 items-center justify-center bg-mustard text-charcoal sm:hidden" aria-label={`Call ${site.phone}`}>
+    <a href={quoteHref} class="btn-ink ml-auto min-h-11 px-3 text-sm sm:hidden">Quote</a>
+    <a href={site.phoneHref} class="flex size-11 items-center justify-center bg-mustard text-charcoal sm:hidden" aria-label={`Call ${site.phone}`}>
       <Phone className="size-5" aria-hidden="true" />
     </a>
     <details class="mobile-menu relative lg:hidden">
@@ -59,3 +60,19 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 <style>
   .mobile-menu summary::-webkit-details-marker { display: none; }
 </style>
+
+<script>
+  // Close the <details> menu on Escape, outside click, link click or focus leaving it.
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  if (menu) {
+    const close = (refocus = false) => {
+      if (!menu.open) return;
+      menu.open = false;
+      if (refocus) menu.querySelector('summary')?.focus();
+    };
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && close(true));
+    document.addEventListener('click', (e) => !menu.contains(e.target as Node) && close());
+    menu.addEventListener('click', (e) => (e.target as Element).closest('a') && close());
+    menu.addEventListener('focusout', (e) => !menu.contains(e.relatedTarget as Node | null) && close());
+  }
+</script>

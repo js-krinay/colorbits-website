@@ -9,9 +9,6 @@ import QuoteStarter from '@/components/quote/QuoteStarter';
 import { services, products } from '@/content/catalog';
 import { site, quoteHref } from '@/config/site';
 
-// TODO(client): confirm all four claims before launch.
-const values = ['Clear communication', 'Delivery Australia-wide', 'Reliable turnaround', 'One-stop shop'];
-
 const rowInk = ['hover:bg-teal', 'hover:bg-coral', 'hover:bg-orange', 'hover:bg-mustard', 'hover:bg-teal', 'hover:bg-coral'];
 const chipInk = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal', 'bg-coral'];
 
@@ -22,38 +19,38 @@ const steps = [
   // TODO(client): confirm both delivery and pickup are offered.
   { title: 'Delivered or collected', text: 'Your order is packed and sent to you, or ready to pick up.' },
 ];
-const stepInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard'];
+const stepInks = ['bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal'];
 ---
 <Base
   title="Colorbits Australia"
   description="Custom screen printing, embroidery, digital transfers and branded merch for businesses, clubs, schools, events and brands. Start a free quote."
 >
   {/* First viewport: headline left, the quote starter as the navy final pass on the right. */}
-  <Section field="paper" class="overflow-hidden pt-12 sm:pt-16 lg:pt-20">
+  <Section field="paper" class="overflow-hidden pb-12 pt-10 sm:pt-16 lg:pt-20">
     <Crosshair class="absolute bottom-3 left-3 opacity-60" size={18} />
     <Crosshair class="absolute bottom-3 right-3 opacity-60" size={18} />
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <div class="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-10">
       <div class="flex flex-col lg:col-span-7">
         <InkHeadline
           class="text-[clamp(2.75rem,7.4vw,6rem)]"
           lines={[{ text: 'Your logo,', ink: 'teal' }, { text: 'in every', ink: 'coral' }, { text: 'colour.', ink: 'mustard' }]}
         />
-        <p class="mt-8 max-w-[44ch] text-lg sm:text-xl">
+        <p class="mt-6 max-w-[44ch] text-base sm:mt-8 sm:text-xl">
           Colorbits screen prints, embroiders and heat-presses your logo onto t-shirts, hoodies, uniforms, caps and merch for businesses, clubs, schools, events and brands.
         </p>
         {/* Five overlapping swatches on the bottom edge, leading into the next pass. */}
-        <div class="mt-12 flex pb-0 lg:mt-auto lg:pt-12" aria-hidden="true">
+        <div class="mt-12 hidden pb-0 lg:mt-auto lg:flex lg:pt-12" aria-hidden="true">
           {['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'].map((ink, i) => (
-            <span class:list={[ink, 'ink-multiply block h-12 w-16 sm:h-16 sm:w-24', i > 0 && '-ml-3 sm:-ml-5']} />
+            <span class:list={[ink, 'block h-16 w-24', ink === 'bg-teal' || ink === 'bg-navy' ? (i > 0 && 'ml-0.5') : ['ink-multiply', i > 1 && '-ml-10']]} />
           ))}
         </div>
       </div>
 
-      <div class="relative -mx-5 bg-navy px-5 py-10 text-paper sm:mx-0 sm:px-10 lg:col-span-5 lg:mb-0 lg:self-start">
+      <div class="relative -mx-5 bg-navy px-5 py-8 sm:py-10 text-paper sm:mx-0 sm:px-10 lg:col-span-5 lg:mb-0 lg:self-start">
         <Crosshair class="absolute right-3 top-3 text-paper/70" size={18} />
         <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] text-paper">Start a free quote</h2>
-        <p class="mt-3 max-w-[36ch] text-paper/90">Pick a product and a rough quantity. You'll add the details on the next page.</p>
-        <div class="mt-8">
+        <p class="mt-3 hidden max-w-[36ch] text-paper/90 sm:block">Pick a product and a rough quantity. You'll add the details on the next page.</p>
+        <div class="mt-5 sm:mt-8">
           <QuoteStarter client:visible />
         </div>
         <p class="mt-8 flex flex-wrap items-center gap-x-2 border-t border-paper/25 pt-5 text-paper/90">
@@ -67,16 +64,6 @@ const stepInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard'];
     </div>
   </Section>
 
-  <section aria-label="Why Colorbits" class="bg-charcoal text-paper">
-    <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 sm:px-8 lg:flex lg:items-center lg:justify-between lg:px-12">
-      {values.map((v, i) => (
-        <li class="flex items-center gap-3">
-          {i > 0 && <Crosshair class="hidden shrink-0 text-paper/60 lg:block" size={16} />}
-          <span class="sep-label text-[0.95rem] sm:text-base">{v}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
 
   <Section field="paper" class="py-20 sm:py-28" labelledby="services-h">
     <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -121,7 +108,7 @@ const stepInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard'];
         <li class="relative">
           <div class="flex h-12 items-end" aria-hidden="true">
             {stepInks.slice(0, i + 1).map((ink, j) => (
-              <span class:list={[ink, 'ink-multiply block size-10', j > 0 && '-ml-4']} />
+              <span class:list={[ink, 'ink-multiply block size-10', j > 0 && (ink === 'bg-teal' ? 'ml-0.5' : '-ml-5')]} />
             ))}
           </div>
           <Crosshair class="relative my-1.5 hidden bg-cotton md:block" size={18} />
@@ -133,7 +120,7 @@ const stepInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard'];
   </Section>
 
   <Section field="coral" class="overflow-hidden py-20 sm:py-28" labelledby="cta-h">
-    <InkWaves class="pointer-events-none absolute -right-24 top-1/2 w-[44rem] -translate-y-1/2 max-w-none opacity-90 max-lg:hidden" />
+    <InkWaves class="pointer-events-none absolute -right-24 top-1/2 w-[44rem] -translate-y-1/2 max-w-none max-lg:hidden" multiply={false} />
     <div class="relative max-w-2xl">
       <h2 id="cta-h" class="text-[clamp(2.5rem,6vw,5rem)]">Got a job in mind?</h2>
       <p class="mt-6 max-w-[44ch] text-lg">Tell us what you need and roughly how many. We'll check your artwork and come back with a free quote.</p>

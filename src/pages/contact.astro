@@ -54,7 +54,7 @@ const details = [
         </div>
       </div>
 
-      <aside aria-labelledby="contact-heading" class="relative border-2 border-charcoal bg-navy p-6 text-paper sm:p-8 lg:sticky lg:top-24 lg:col-span-4">
+      <aside aria-labelledby="contact-heading" class="relative min-w-0 border-2 border-charcoal bg-navy p-6 text-paper sm:p-8 lg:sticky lg:top-24 lg:col-span-4">
         <h2 id="contact-heading" class="text-[clamp(1.75rem,3vw,2.25rem)]">Rather talk it through?</h2>
         <p class="mt-4 max-w-[36ch]">
           Call or email and we'll help you work out the garment, the method and the numbers.
@@ -63,7 +63,7 @@ const details = [
           {details.map((d) => (
             <div class="grid gap-2 border-t-2 border-paper/40 pt-4">
               <dt class="sep-label">{d.label}</dt>
-              <dd class="break-words font-display text-xl font-[800] [font-stretch:112%] sm:text-2xl">
+              <dd class="font-display text-xl font-[800] [font-stretch:112%] [overflow-wrap:anywhere] sm:text-2xl lg:text-lg xl:text-2xl">
                 {d.href ? <a href={d.href} class="underline decoration-paper/40 hover:decoration-paper focus-visible:outline-paper">{d.value}</a> : d.value}
               </dd>
             </div>

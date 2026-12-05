@@ -13,26 +13,33 @@ const bg: Record<Ink, string> = {
 };
 // Offsets each ink starts from before it registers (px).
 const offsets = [[-14, 8], [12, -10], [-8, -12], [10, 12], [-12, 6]];
+// A warm ink overprints only a warm ink below it; anything touching teal or navy knocks out (multiply makes mud).
+const warm = (ink: Ink) => ink === 'coral' || ink === 'orange' || ink === 'mustard';
 ---
 <Tag class:list={['ink-headline', cls]}>
   {lines.map((line, i) => (
     <span class="ink-line" style={`--dx:${offsets[i % 5][0]}px;--dy:${offsets[i % 5][1]}px;--i:${i}`}>
-      <span class:list={['ink-block', bg[line.ink]]} aria-hidden="true" />
+      <span class:list={['ink-block', bg[line.ink], warm(line.ink) && i > 0 && warm(lines[i - 1].ink) && 'ink-multiply']} aria-hidden="true" />
       <span class:list={['ink-text', line.ink === 'navy' ? 'text-paper' : 'text-ink-deep']}>{line.text}</span>
     </span>
   ))}
 </Tag>
 
 <style>
-  .ink-headline { display: flex; flex-direction: column; align-items: flex-start; gap: 0.12em; }
-  .ink-line { position: relative; display: inline-block; padding: 0.06em 0.22em 0.1em; isolation: isolate; }
+  .ink-headline { display: flex; flex-direction: column; align-items: flex-start; gap: 0; isolation: isolate; }
+  .ink-line { position: relative; display: inline-block; padding: 0.06em 0.22em 0.1em; }
+  .ink-line + .ink-line { margin-top: -0.08em; }
+  @media (min-width: 640px) { .ink-line + .ink-line { margin-left: calc(var(--i) * 0.28em); } }
   .ink-block {
-    position: absolute; inset: 0; z-index: -1; mix-blend-mode: multiply;
-    animation: register 0.9s var(--ease-press) both;
-    animation-delay: calc(var(--i) * 90ms + 120ms);
+    position: absolute; inset: 0; z-index: -1;
+    animation: register 450ms var(--ease-press) both;
+    animation-delay: calc(var(--i) * 60ms + 80ms);
   }
   @keyframes register {
     from { transform: translate(var(--dx), var(--dy)); }
     to { transform: translate(0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ink-block { animation: none; }
   }
 </style>

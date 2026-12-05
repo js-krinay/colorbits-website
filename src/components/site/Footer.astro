@@ -1,7 +1,6 @@
 ---
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import ColourBar from '@/components/world/ColourBar.astro';
-import InkWaves from '@/components/world/InkWaves.astro';
 import { site, nav, quoteHref } from '@/config/site';
 const year = new Date().getFullYear();
 const socials = Object.entries(site.socials).filter(([, url]) => url) as [string, string][];
@@ -45,5 +44,4 @@ const socials = Object.entries(site.socials).filter(([, url]) => url) as [string
     <p>© {year} Colorbits Australia{site.abn && ` · ABN ${site.abn}`}</p>
     <ColourBar class="text-paper/70" multiply={false} />
   </div>
-  <InkWaves multiply={false} class="pointer-events-none absolute -right-28 -top-12 w-[30rem] opacity-90 max-md:hidden" />
 </footer>
