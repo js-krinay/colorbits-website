@@ -28,13 +28,13 @@ pnpm-debug.log*
 # local
 .env
 .env.*
-!.env.example
 .vercel
 test-results/
 playwright-report/
 .impeccable/review/
 .impeccable/mocks/
 .impeccable/questions/
-.env*
 .impeccable/hook.cache.json
 .impeccable/shots/
+.env*
+!.env.example
