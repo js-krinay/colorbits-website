@@ -63,6 +63,16 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
     const qty = pick(QUANTITIES, q.get('qty'));
     if (product) setValue('productType', product);
     if (qty) setValue('quantity', qty);
+    // From the logo preview: accept exact option values or short method aliases.
+    const methodAlias: Record<string, (typeof DECORATION_METHODS)[number]> = {
+      screen: 'Screen printing', 'screen-print': 'Screen printing', embroidery: 'Embroidery', transfer: 'Digital transfers',
+    };
+    const rawMethod = q.get('method');
+    const method = pick(DECORATION_METHODS, rawMethod) ?? (rawMethod ? methodAlias[rawMethod.toLowerCase()] : undefined);
+    if (method) setValue('decoration', method);
+    const rawColours = q.get('colours');
+    const colours = pick(COLOUR_COUNTS, rawColours) ?? (rawColours && Number(rawColours) >= 4 ? '4+' : undefined);
+    if (colours) setValue('colourCount', colours);
   }, [setValue]);
 
   const describe = (name: Name, hint?: string) => {

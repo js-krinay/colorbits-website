@@ -111,6 +111,13 @@ test('quote starter prefills contact form', async ({ page }) => {
   await expect(page.getByLabel('Approximate quantity', { exact: true })).toHaveText('50–99');
 });
 
+test('logo preview prefills method and colour count', async ({ page }) => {
+  await gotoContact(page, '/contact?product=Hoodies%20%2F%20Crewnecks&method=embroidery&colours=5');
+  await expect(page.getByLabel('Product', { exact: true })).toHaveText('Hoodies / Crewnecks');
+  await expect(page.getByLabel(/Decoration method/)).toHaveText('Embroidery');
+  await expect(page.getByRole('radio', { name: '4+' })).toBeChecked();
+});
+
 test('maps server field errors onto fields', async ({ page }) => {
   await page.route('**/api/quote', (route) =>
     route.fulfill({ status: 400, json: { ok: false, error: 'invalid', fieldErrors: { email: ['Use a work email'] } } }),
