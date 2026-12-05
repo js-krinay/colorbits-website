@@ -29,14 +29,14 @@ function loadTurnstile(): Promise<TurnstileApi> {
 }
 
 export type TurnstileHandle = { reset(): void };
-type Props = { siteKey: string; onToken(t: string): void; onExpire(): void };
+type Props = { siteKey: string; onToken(t: string): void; onExpire(): void; onError?(): void };
 
-const Turnstile = forwardRef<TurnstileHandle, Props>(function Turnstile({ siteKey, onToken, onExpire }, ref) {
+const Turnstile = forwardRef<TurnstileHandle, Props>(function Turnstile({ siteKey, onToken, onExpire, onError }, ref) {
   const el = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string>(undefined);
   // Latest callbacks without re-rendering the widget when the parent re-renders.
-  const cb = useRef({ onToken, onExpire });
-  cb.current = { onToken, onExpire };
+  const cb = useRef({ onToken, onExpire, onError });
+  cb.current = { onToken, onExpire, onError };
 
   useImperativeHandle(ref, () => ({
     reset() {
@@ -54,10 +54,10 @@ const Turnstile = forwardRef<TurnstileHandle, Props>(function Turnstile({ siteKe
           sitekey: siteKey,
           callback: (t: string) => cb.current.onToken(t),
           'expired-callback': () => cb.current.onExpire(),
-          'error-callback': () => cb.current.onExpire(),
+          'error-callback': () => { cb.current.onExpire(); cb.current.onError?.(); },
         });
       })
-      .catch(() => cb.current.onExpire());
+      .catch(() => { cb.current.onExpire(); cb.current.onError?.(); });
     return () => {
       cancelled = true;
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);

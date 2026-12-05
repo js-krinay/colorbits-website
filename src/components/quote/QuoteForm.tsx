@@ -28,6 +28,7 @@ type FormIn = z.input<typeof quoteSchema>;
 type Name = keyof FormIn;
 type Status = 'idle' | 'success' | 'captcha' | 'error';
 
+
 const FIELD_NAMES = Object.keys(quoteSchema.shape) as Name[];
 const pick = <T extends readonly string[]>(options: T, v: string | null) =>
   v && (options as readonly string[]).includes(v) ? (v as T[number]) : undefined;
@@ -37,6 +38,7 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
   const id = (name: string) => `${uid}-${name}`;
   const turnstile = useRef<TurnstileHandle>(null);
   const [status, setStatus] = useState<Status>('idle');
+  const [widgetFailed, setWidgetFailed] = useState(false);
 
   const {
     register,
@@ -247,14 +249,24 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
               siteKey={siteKey}
               onToken={(t) => setValue('turnstileToken', t, { shouldValidate: isSubmitted })}
               onExpire={() => setValue('turnstileToken', '')}
+              onError={() => setWidgetFailed(true)}
             />
-            {errors.turnstileToken && <ErrorText>{errors.turnstileToken.message}</ErrorText>}
+            {widgetFailed && (
+              <p role="alert" className="mt-3 border-2 border-charcoal bg-mustard p-4 font-semibold text-charcoal">
+                The security check couldn't load (an ad blocker or network filter can block it). Call us on {phoneLink} instead.
+              </p>
+            )}
+            {errors.turnstileToken && !widgetFailed && (
+              <p role="alert" className="mt-2 font-semibold text-destructive">
+                {errors.turnstileToken.message}. Having trouble? Call us on {phoneLink}.
+              </p>
+            )}
           </div>
         )}
 
         {status === 'captcha' && (
           <p role="alert" className="border-2 border-destructive bg-[#fdf3f2] p-4 font-semibold text-destructive">
-            Verification failed, please try again. Wait for the check above to pass, then send your request again.
+            Verification failed, please try again. Wait for the check above to pass, then send your request again, or call us on {phoneLink}.
           </p>
         )}
         {status === 'error' && (
