@@ -2,7 +2,7 @@
 // stage, then hand off to the quote form. Uploaded logos never leave the browser.
 import { useEffect, useId, useRef, useState, type ChangeEvent, type CSSProperties, type JSX, type ReactNode } from 'react';
 import { FABRICS, Garment, InkPrint, PRINT_BOX, type Fabric, type GarmentKind } from '@/components/garments/Garment';
-import { COLOUR_COUNTS, DECORATION_METHODS, PRODUCT_TYPES } from '@/lib/quote-schema';
+import { COLOUR_COUNTS, DECORATION_METHODS, PRODUCT_TYPES } from '@/lib/quote-options';
 
 const GARMENTS: { kind: GarmentKind; name: string; noun: string; product: (typeof PRODUCT_TYPES)[number] }[] = [
   { kind: 'tee', name: 'Tee', noun: 'tee', product: 'T-shirts' },
@@ -82,7 +82,8 @@ export default function LogoPreview(): JSX.Element {
   // Revokes on replacement (the old url's cleanup runs) and on unmount.
   useEffect(() => (upload ? () => URL.revokeObjectURL(upload.url) : undefined), [upload]);
 
-  // Squeegee wipe: the print re-registers left to right whenever a choice changes.
+  // Squeegee wipe, the headline's pull in miniature: the new print lands 2px out of register,
+  // wipes in left to right, then settles into register.
   const inkKey = inks.join();
   useEffect(() => {
     if (!mounted.current) {
@@ -90,7 +91,18 @@ export default function LogoPreview(): JSX.Element {
       return;
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    printRef.current?.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    const el = printRef.current;
+    if (!el) return;
+    const off = 2 / (el.getScreenCTM()?.a || 1); // 2 screen px in print units, whatever the garment's scale
+    const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    el.animate(
+      [
+        { clipPath: 'inset(0 100% 0 0)', transform: `translate(${off}px, ${off}px)`, easing: ease },
+        { clipPath: 'inset(0 0 0 0)', transform: `translate(${off}px, ${off}px)`, offset: 0.6, easing: ease },
+        { clipPath: 'inset(0 0 0 0)', transform: 'translate(0, 0)' },
+      ],
+      { duration: 450 },
+    );
   }, [kind, fabric, variant, upload, inkKey, method]);
 
   const garment = GARMENTS.find((g) => g.kind === kind)!;
@@ -129,35 +141,26 @@ export default function LogoPreview(): JSX.Element {
 
   // Effect sizes are in garment units, converted to the 100-unit print box so they read the same on a polo chest as on a tote.
   const u = 100 / PRINT_BOX[kind].w;
-  const fx = method === 'embroidery' ? `url(#${uid}r)` : method === 'transfer' ? `url(#${uid}e)` : undefined;
   const print = (
     <g ref={printRef} data-testid="preview-print">
       <defs>
-        <mask id={`${uid}m`} style={{ maskType: 'alpha' }} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">{art()}</mask>
-        {/* satin stitches: short diagonal strokes, a light and a dark one per thread */}
-        <pattern id={`${uid}t`} width={2.6 * u} height={2.6 * u} patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-          <path d={`M0 ${0.6 * u}H${1.7 * u}`} stroke="#ffffff" strokeOpacity="0.3" strokeWidth={0.55 * u} strokeLinecap="round" />
-          <path d={`M${0.9 * u} ${1.9 * u}H${2.6 * u}`} stroke="#000000" strokeOpacity="0.2" strokeWidth={0.55 * u} strokeLinecap="round" />
+        {/* Satin stitches, as MethodArt draws them: a thick stroke broken into short bars, rows of it laid
+            across the art at a slant, with the fabric showing between threads. */}
+        <pattern id={`${uid}t`} width={2.6 * u} height={7.8 * u} patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+          <path d={`M0 ${3.5 * u}H${2.6 * u}`} stroke="#ffffff" strokeWidth={7 * u} strokeDasharray={`${1.6 * u} ${1 * u}`} />
         </pattern>
-        <filter id={`${uid}r`} x="-10%" y="-10%" width="125%" height="125%">
-          <feDropShadow dx={0.7 * u} dy={1 * u} stdDeviation={0.8 * u} floodColor="#1c1c1f" floodOpacity="0.35" />
-        </filter>
-        {/* transfer film: a crisp hairline of carrier film round the art */}
+        <mask id={`${uid}s`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill={`url(#${uid}t)`} />
+        </mask>
+        {/* Transfer film: the white underbase showing as a hairline round the art. */}
         <filter id={`${uid}e`} x="-5%" y="-5%" width="110%" height="110%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius={0.5 * u} result="grow" />
-          <feFlood floodColor="#ffffff" floodOpacity="0.6" />
+          <feMorphology in="SourceAlpha" operator="dilate" radius={0.4 * u} result="grow" />
+          <feFlood floodColor="#f6f6f6" />
           <feComposite in2="grow" operator="in" result="edge" />
           <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
-        <linearGradient id={`${uid}g`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0.3" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="0.42" stopColor="#ffffff" stopOpacity="0.24" />
-          <stop offset="0.52" stopColor="#ffffff" stopOpacity="0" />
-        </linearGradient>
       </defs>
-      <g filter={fx}>{art()}</g>
-      {method === 'embroidery' && <rect width="100" height="100" fill={`url(#${uid}t)`} mask={`url(#${uid}m)`} />}
-      {method === 'transfer' && <rect width="100" height="100" fill={`url(#${uid}g)`} mask={`url(#${uid}m)`} />}
+      <g mask={method === 'embroidery' ? `url(#${uid}s)` : undefined} filter={method === 'transfer' ? `url(#${uid}e)` : undefined}>{art()}</g>
     </g>
   );
 
@@ -194,12 +197,12 @@ export default function LogoPreview(): JSX.Element {
         className="grid gap-7 border-2 border-charcoal bg-navy p-5 text-paper sm:p-7 lg:col-span-5 [&_:focus-visible]:outline-paper"
       >
         <Step title="Garment">
-          <div className="-mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pb-1 sm:grid sm:grid-cols-7 sm:overflow-visible sm:pb-0">
+          <div className="-m-2 flex snap-x snap-mandatory scroll-px-2 gap-2 overflow-x-auto p-2 sm:m-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:p-0 md:grid-cols-7 lg:grid-cols-4">
             {GARMENTS.map((g) => (
               <label key={g.kind} className={`${chip} w-[5rem] shrink-0 snap-start flex-col justify-center gap-1 px-0.5 sm:w-auto`}>
                 <input type="radio" name={name('garment')} value={g.kind} checked={kind === g.kind} onChange={() => setKind(g.kind)} className="sr-only" />
                 <Garment kind={g.kind} fabric={fabric} className="h-11 w-auto" />
-                <span className="sep-label text-[0.6875rem] tracking-[0.02em]">{g.name}</span>
+                <span className="sep-label">{g.name}</span>
               </label>
             ))}
           </div>
@@ -258,7 +261,7 @@ export default function LogoPreview(): JSX.Element {
             <input type="file" accept={UPLOAD_TYPES.join(',')} onChange={onFile} className="sr-only" />
           </label>
           {error && (
-            <p role="alert" className="mt-3 border-2 border-destructive bg-[#fdf3f2] p-3 font-semibold text-destructive">{error}</p>
+            <p role="alert" className="mt-3 border-2 border-destructive bg-error-wash p-3 font-semibold text-destructive">{error}</p>
           )}
         </Step>
 
@@ -300,7 +303,7 @@ export default function LogoPreview(): JSX.Element {
         <div className="grid gap-3 border-t-2 border-paper pt-6 sm:flex sm:items-center sm:gap-5">
           <a
             href={`/contact?${quote}#quote`}
-            className="btn-ink w-full sm:w-auto"
+            className="btn-ink w-full shrink-0 whitespace-nowrap sm:w-auto"
             style={{ '--btn-ink-2': 'var(--color-mustard)' } as CSSProperties}
           >
             Quote this

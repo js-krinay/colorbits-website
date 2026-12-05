@@ -130,3 +130,24 @@ test('maps server field errors onto fields', async ({ page }) => {
   await expect(page.getByLabel('Email', { exact: true })).toHaveAttribute('aria-invalid', 'true');
   await expect(page.getByLabel('Email', { exact: true })).toBeFocused();
 });
+
+test('quote starter works as a plain form and lands on contact with prefill', async ({ page }) => {
+  await page.goto('/');
+  const starter = page.getByRole('form', { name: 'Start a quote' });
+  await starter.scrollIntoViewIfNeeded();
+  // client:visible: wait for hydration so the submit handler adds the #quote hash.
+  await expect(page.locator('astro-island[ssr]', { has: starter })).toHaveCount(0);
+
+  await starter.getByLabel('What are we printing on?').selectOption('Tote bags');
+  await starter.getByLabel('Roughly how many?').selectOption('50–99');
+  await starter.getByRole('button', { name: 'Start my quote' }).click();
+
+  await page.waitForURL(/\/contact\?/);
+  const url = new URL(page.url());
+  expect(url.searchParams.get('product')).toBe('Tote bags');
+  expect(url.searchParams.get('qty')).toBe('50–99');
+  expect(url.hash).toBe('#quote');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await expect(page.getByLabel('Product', { exact: true })).toHaveText('Tote bags');
+  await expect(page.getByLabel('Approximate quantity', { exact: true })).toHaveText('50–99');
+});

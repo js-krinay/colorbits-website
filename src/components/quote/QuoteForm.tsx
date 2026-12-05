@@ -133,16 +133,16 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
       <Group legend="You" ink="bg-teal">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="First name" htmlFor={id('firstName')} error={errors.firstName?.message} errorId={id('firstName-error')}>
-            <Input autoComplete="given-name" {...describe('firstName')} {...register('firstName')} />
+            <Input autoComplete="given-name" aria-required {...describe('firstName')} {...register('firstName')} />
           </Field>
           <Field label="Last name" htmlFor={id('lastName')} error={errors.lastName?.message} errorId={id('lastName-error')}>
-            <Input autoComplete="family-name" {...describe('lastName')} {...register('lastName')} />
+            <Input autoComplete="family-name" aria-required {...describe('lastName')} {...register('lastName')} />
           </Field>
           <Field label="Email" htmlFor={id('email')} error={errors.email?.message} errorId={id('email-error')}>
-            <Input type="email" autoComplete="email" inputMode="email" {...describe('email')} {...register('email')} />
+            <Input type="email" autoComplete="email" inputMode="email" aria-required {...describe('email')} {...register('email')} />
           </Field>
           <Field label="Phone" htmlFor={id('phone')} error={errors.phone?.message} errorId={id('phone-error')}>
-            <Input type="tel" autoComplete="tel" inputMode="tel" {...describe('phone')} {...register('phone')} />
+            <Input type="tel" autoComplete="tel" inputMode="tel" aria-required {...describe('phone')} {...register('phone')} />
           </Field>
         </div>
       </Group>
@@ -154,7 +154,7 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
               name="productType"
               control={control}
               render={({ field }) => (
-                <OptionSelect field={field} options={PRODUCT_TYPES} placeholder="Select a product" {...describe('productType')} />
+                <OptionSelect field={field} options={PRODUCT_TYPES} placeholder="Select a product" aria-required {...describe('productType')} />
               )}
             />
           </Field>
@@ -163,20 +163,20 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
               name="quantity"
               control={control}
               render={({ field }) => (
-                <OptionSelect field={field} options={QUANTITIES} placeholder="Select a quantity" {...describe('quantity')} />
+                <OptionSelect field={field} options={QUANTITIES} placeholder="Select a quantity" aria-required {...describe('quantity')} />
               )}
             />
           </Field>
           {productType === 'Other' && (
             <Field label="What product?" htmlFor={id('productOther')} error={errors.productOther?.message} errorId={id('productOther-error')} className="sm:col-span-2">
-              <Input {...describe('productOther')} {...register('productOther', { shouldUnregister: true })} />
+              <Input aria-required {...describe('productOther')} {...register('productOther', { shouldUnregister: true })} />
             </Field>
           )}
-          <Field label="Should we supply the garments?" optional className="sm:col-span-2" as="fieldset">
+          <Field label="Should we supply the garments?" optional className="sm:col-span-2" as="fieldset" legendId={id('supplyGarments-legend')}>
             <Controller
               name="supplyGarments"
               control={control}
-              render={({ field }) => <Chips field={field} options={SUPPLY_OPTIONS} />}
+              render={({ field }) => <Chips field={field} options={SUPPLY_OPTIONS} labelledBy={id('supplyGarments-legend')} />}
             />
           </Field>
           <Field label="Preferred brand" optional htmlFor={id('brand')}>
@@ -200,11 +200,11 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
               )}
             />
           </Field>
-          <Field label="Number of print colours" optional as="fieldset" className="sm:col-span-2">
+          <Field label="Number of print colours" optional as="fieldset" className="sm:col-span-2" legendId={id('colourCount-legend')}>
             <Controller
               name="colourCount"
               control={control}
-              render={({ field }) => <Chips field={field} options={COLOUR_COUNTS} />}
+              render={({ field }) => <Chips field={field} options={COLOUR_COUNTS} labelledBy={id('colourCount-legend')} />}
             />
           </Field>
           <Field label="Placement" optional hint="Tick every spot you'd like printed or stitched." as="fieldset" className="sm:col-span-2">
@@ -275,12 +275,12 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
         )}
 
         {status === 'captcha' && (
-          <p role="alert" className="border-2 border-destructive bg-[#fdf3f2] p-4 font-semibold text-destructive">
+          <p role="alert" className="border-2 border-destructive bg-error-wash p-4 font-semibold text-destructive">
             Verification failed, please try again. Wait for the check above to pass, then send your request again, or call us on {phoneLink}.
           </p>
         )}
         {status === 'error' && (
-          <p role="alert" className="border-2 border-destructive bg-[#fdf3f2] p-4 font-semibold text-destructive">
+          <p role="alert" className="border-2 border-destructive bg-error-wash p-4 font-semibold text-destructive">
             Couldn't send your request. Call us on <a href={phoneHref} className="underline">{phone}</a>.
             <span className="mt-1 block font-normal text-charcoal">Your details are still here if you'd like to try again.</span>
           </p>
@@ -332,13 +332,14 @@ type FieldProps = {
   optional?: boolean;
   hint?: string;
   hintId?: string;
+  legendId?: string;
   error?: string;
   errorId?: string;
   className?: string;
   as?: 'div' | 'fieldset';
 };
 
-function Field({ label, children, htmlFor, optional, hint, hintId, error, errorId, className = '', as = 'div' }: FieldProps) {
+function Field({ label, children, htmlFor, optional, hint, hintId, legendId, error, errorId, className = '', as = 'div' }: FieldProps) {
   const text = (
     <>
       {label}
@@ -349,7 +350,7 @@ function Field({ label, children, htmlFor, optional, hint, hintId, error, errorI
   return (
     <Tag className={`grid content-start gap-2 ${className}`}>
       {as === 'fieldset' ? (
-        <legend className="mb-2 text-[0.9375rem] font-semibold leading-tight">{text}</legend>
+        <legend id={legendId} className="mb-2 text-[1.0625rem] font-semibold leading-tight">{text}</legend>
       ) : (
         <Label htmlFor={htmlFor} className="gap-0">{text}</Label>
       )}
@@ -371,7 +372,7 @@ function OptionSelect({
   options,
   placeholder,
   ...trigger
-}: { field: CtlField; options: readonly string[]; placeholder: string; id: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string }) {
+}: { field: CtlField; options: readonly string[]; placeholder: string; id: string; 'aria-required'?: boolean; 'aria-invalid'?: boolean; 'aria-describedby'?: string }) {
   return (
     <Select value={(field.value as string | undefined) ?? ''} onValueChange={field.onChange}>
       <SelectTrigger ref={field.ref} onBlur={field.onBlur} {...trigger}>
@@ -384,9 +385,10 @@ function OptionSelect({
   );
 }
 
-function Chips({ field, options }: { field: CtlField; options: readonly string[] }) {
+function Chips({ field, options, labelledBy }: { field: CtlField; options: readonly string[]; labelledBy: string }) {
   return (
     <RadioGroup
+      aria-labelledby={labelledBy}
       value={(field.value as string | undefined) ?? ''}
       onValueChange={field.onChange}
       className="flex flex-wrap gap-2"

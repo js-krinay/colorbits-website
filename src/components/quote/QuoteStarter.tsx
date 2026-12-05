@@ -1,47 +1,43 @@
-import { useState, type CSSProperties, type FormEvent } from 'react';
-import { PRODUCT_TYPES, QUANTITIES } from '@/lib/quote-schema';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import type { CSSProperties, FormEvent } from 'react';
+import { PRODUCT_TYPES, QUANTITIES } from '@/lib/quote-options';
 
-// Hero quote starter for a navy panel: two selects, then hand off to the full form on /contact.
+// Hero quote starter for a navy panel: two native selects, then hand off to the full form on /contact.
+// The plain GET is the no-JS path; with JS we add the #quote hash, which a GET action would drop.
+const field =
+  'h-12 w-full cursor-pointer appearance-none rounded-[2px] border-2 border-charcoal bg-white pl-3 pr-11 text-charcoal has-[option[value=""]:checked]:text-muted-foreground focus-visible:outline-paper [&_option]:text-charcoal';
+
+function Picker({ name, label, placeholder, options }: { name: string; label: string; placeholder: string; options: readonly string[] }) {
+  const id = `qs-${name}`;
+  return (
+    <div className="grid gap-2">
+      <label htmlFor={id} className="font-semibold leading-tight text-paper">{label}</label>
+      <div className="relative">
+        <select id={id} name={name} defaultValue="" className={field}>
+          <option value="">{placeholder}</option>
+          {options.map((o) => <option key={o} value={o}>{o}</option>)}
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" className="pointer-events-none absolute right-3.5 top-1/2 size-5 -translate-y-1/2 text-charcoal">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 export default function QuoteStarter() {
-  const [product, setProduct] = useState('');
-  const [qty, setQty] = useState('');
-
-  function onSubmit(e: FormEvent) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const params = new URLSearchParams();
-    if (product) params.set('product', product);
-    if (qty) params.set('qty', qty);
+    for (const [k, v] of new FormData(e.currentTarget)) if (v) params.set(k, String(v));
     const query = params.toString();
     window.location.assign(`/contact${query ? `?${query}` : ''}#quote`);
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 text-paper" aria-label="Start a quote">
-      <div className="grid gap-2">
-        <Label htmlFor="qs-product" className="text-paper">What are we printing on?</Label>
-        <Select value={product} onValueChange={setProduct}>
-          <SelectTrigger id="qs-product" className="border-paper focus-visible:outline-paper">
-            <SelectValue placeholder="Select a product" />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            {PRODUCT_TYPES.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
-          </SelectContent>
-        </Select>
-      </div>
-      <div className="grid gap-2">
-        <Label htmlFor="qs-qty" className="text-paper">Roughly how many?</Label>
-        <Select value={qty} onValueChange={setQty}>
-          <SelectTrigger id="qs-qty" className="border-paper focus-visible:outline-paper">
-            <SelectValue placeholder="Select a quantity" />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            {QUANTITIES.map((q) => <SelectItem key={q} value={q}>{q}</SelectItem>)}
-          </SelectContent>
-        </Select>
-      </div>
-      <button type="submit" style={{ "--btn-ink-2": "var(--color-mustard)" } as CSSProperties} className="btn-ink mt-1 w-full focus-visible:outline-paper sm:w-auto sm:justify-self-start">
+    <form action="/contact" method="get" onSubmit={onSubmit} className="grid gap-5 text-paper" aria-label="Start a quote">
+      <Picker name="product" label="What are we printing on?" placeholder="Select a product" options={PRODUCT_TYPES} />
+      <Picker name="qty" label="Roughly how many?" placeholder="Select a quantity" options={QUANTITIES} />
+      <button type="submit" style={{ '--btn-ink-2': 'var(--color-mustard)' } as CSSProperties} className="btn-ink mt-1 w-full focus-visible:outline-paper sm:w-auto sm:justify-self-start">
         Start my quote
       </button>
     </form>
