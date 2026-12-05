@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T19:52:26.312704+00:00",
+  "title": "Design System: Colorbits Australia",
+  "extensions": {
+    "colorMeta": {
+      "teal": {
+        "role": "secondary",
+        "displayName": "Logo Teal",
+        "canonical": "#40a19a"
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Logo Coral",
+        "canonical": "#ea7a6c"
+      },
+      "orange": {
+        "role": "tertiary",
+        "displayName": "Logo Orange",
+        "canonical": "#efa54e"
+      },
+      "mustard": {
+        "role": "tertiary",
+        "displayName": "Logo Mustard",
+        "canonical": "#dea436"
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Press Navy",
+        "canonical": "#21435f"
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Press Charcoal",
+        "canonical": "#303034"
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Ink Deep",
+        "canonical": "#1c1c1f"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Cotton Paper",
+        "canonical": "#f6f6f6"
+      },
+      "cotton": {
+        "role": "neutral",
+        "displayName": "Raw Cotton",
+        "canonical": "#ececea"
+      },
+      "field-white": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "#ffffff"
+      },
+      "muted-text": {
+        "role": "neutral",
+        "displayName": "Hint Grey",
+        "canonical": "#55555b"
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#b3261e"
+      },
+      "error-wash": {
+        "role": "neutral",
+        "displayName": "Error Wash",
+        "canonical": "#fdf3f2"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page-opening headlines, often as an ink headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings, quote starter, form-section legends."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, 44-48ch."
+      },
+      "label": {
+        "displayName": "Separation Label",
+        "purpose": "Condensed caps inside world elements, nav links, column heads, dates. Never above a heading."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Ink-block button text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "misregistration",
+        "value": "second ink layer, translate(2px, 2px)",
+        "purpose": "Button hover only: a solid second ink slipping out of register. Not a box-shadow; no blurred or charcoal shadows exist."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-press",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and the headline registration."
+      },
+      {
+        "name": "register",
+        "value": "450ms ease-press, 60ms stagger per line, 80ms initial delay",
+        "purpose": "Ink headline blocks slide from an 8-14px offset into register on load. None under prefers-reduced-motion."
+      },
+      {
+        "name": "press",
+        "value": "300ms ease-press",
+        "purpose": "Button misregistration on hover and press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Coral ink block over a navy second ink that slips 2px out of register on hover.",
+      "html": "<button class=\"ds-btn-ink\">Get a free quote</button>",
+      "css": ".ds-btn-ink{--ink:#ea7a6c;--ink2:#21435f;--fg:#1c1c1f;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.75rem 1.5rem;color:var(--fg);font-family:'Archivo Variable','Figtree Variable',sans-serif;font-stretch:112%;font-weight:800;font-size:1rem;border:0;border-radius:2px;background:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before,.ds-btn-ink::after{content:'';position:absolute;inset:0;border-radius:inherit;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before{z-index:-2;background:var(--ink2)}.ds-btn-ink::after{z-index:-1;background:var(--ink)}.ds-btn-ink:hover::before{transform:translate(2px,2px)}.ds-btn-ink:active{transform:translate(2px,2px)}.ds-btn-ink:active::before{transform:translate(1px,1px)}.ds-btn-ink:focus-visible{outline:3px solid #21435f;outline-offset:3px}"
+    },
+    {
+      "name": "Ink Button, Navy",
+      "kind": "button",
+      "refersTo": "button-ink-navy",
+      "description": "Navy over teal with paper text; the form submit.",
+      "html": "<button class=\"ds-btn-ink ds-btn-ink-navy\">Send my quote request</button>",
+      "css": ".ds-btn-ink{--ink:#ea7a6c;--ink2:#21435f;--fg:#1c1c1f;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.75rem 1.5rem;color:var(--fg);font-family:'Archivo Variable','Figtree Variable',sans-serif;font-stretch:112%;font-weight:800;font-size:1rem;border:0;border-radius:2px;background:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before,.ds-btn-ink::after{content:'';position:absolute;inset:0;border-radius:inherit;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before{z-index:-2;background:var(--ink2)}.ds-btn-ink::after{z-index:-1;background:var(--ink)}.ds-btn-ink:hover::before{transform:translate(2px,2px)}.ds-btn-ink:active{transform:translate(2px,2px)}.ds-btn-ink:active::before{transform:translate(1px,1px)}.ds-btn-ink:focus-visible{outline:3px solid #21435f;outline-offset:3px}.ds-btn-ink-navy{--ink:#21435f;--ink2:#40a19a;--fg:#f6f6f6}"
+    },
+    {
+      "name": "Ink Button, Mustard",
+      "kind": "button",
+      "refersTo": "button-ink-mustard",
+      "description": "Mustard over coral with charcoal text; used on the charcoal footer.",
+      "html": "<button class=\"ds-btn-ink ds-btn-ink-mustard\">Get a free quote</button>",
+      "css": ".ds-btn-ink{--ink:#ea7a6c;--ink2:#21435f;--fg:#1c1c1f;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.75rem 1.5rem;color:var(--fg);font-family:'Archivo Variable','Figtree Variable',sans-serif;font-stretch:112%;font-weight:800;font-size:1rem;border:0;border-radius:2px;background:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before,.ds-btn-ink::after{content:'';position:absolute;inset:0;border-radius:inherit;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before{z-index:-2;background:var(--ink2)}.ds-btn-ink::after{z-index:-1;background:var(--ink)}.ds-btn-ink:hover::before{transform:translate(2px,2px)}.ds-btn-ink:active{transform:translate(2px,2px)}.ds-btn-ink:active::before{transform:translate(1px,1px)}.ds-btn-ink:focus-visible{outline:3px solid #21435f;outline-offset:3px}.ds-btn-ink-mustard{--ink:#dea436;--ink2:#ea7a6c;--fg:#303034}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "48px white field, 2px charcoal border, navy focus, red error over a wash.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\" placeholder=\"Jo Citizen\"></label><label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" aria-invalid=\"true\" value=\"jo@\"><em>Enter a valid email address.</em></label>",
+      "css": ".ds-field{display:grid;gap:.5rem;margin-bottom:1rem;font-family:'Figtree Variable',sans-serif;color:#303034}.ds-field span{font-weight:600;font-size:.9375rem}.ds-input{height:3rem;padding:.5rem .75rem;font:inherit;font-size:1rem;color:#303034;background:#fff;border:2px solid #303034;border-radius:2px;caret-color:#ea7a6c}.ds-input::placeholder{color:#55555b}.ds-input:focus-visible{outline:3px solid #21435f;outline-offset:3px}.ds-input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}.ds-field em{font-style:normal;font-size:.875rem;font-weight:600;color:#b3261e}"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Radio choice; white with 2px border, mustard when selected.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"c\"> 1 colour</label><label class=\"ds-chip ds-on\"><input type=\"radio\" name=\"c\" checked> 2 colours</label></div>",
+      "css": ".ds-chips{display:flex;gap:.5rem;font-family:'Figtree Variable',sans-serif}.ds-chip{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:.5rem .75rem;background:#fff;color:#303034;border:2px solid #303034;border-radius:2px;cursor:pointer}.ds-chip.ds-on{background:#dea436;font-weight:600}.ds-chip:focus-within{outline:3px solid #21435f;outline-offset:3px}"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Condensed-caps links; mustard hover, charcoal current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Services</a><a href=\"#\">Products</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:.25rem;padding:.75rem;background:#f6f6f6;border-bottom:2px solid #303034}.ds-nav a{padding:.5rem .75rem;font-family:'Archivo Variable',sans-serif;font-stretch:62%;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;line-height:1;color:#303034;text-decoration:none}.ds-nav a:hover{background:#dea436}.ds-nav a[aria-current=page]{background:#303034;color:#f6f6f6}.ds-nav a:focus-visible{outline:3px solid #21435f;outline-offset:3px}"
+    },
+    {
+      "name": "Ink Headline",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Display lines on ink blocks registering in 450ms; warm lines multiply onto warm lines.",
+      "html": "<h1 class=\"ds-ih\"><span class=\"ds-l\" style=\"--i:0;--dx:-14px;--dy:8px\"><b style=\"background:#40a19a\"></b>Your logo,</span><span class=\"ds-l\" style=\"--i:1;--dx:12px;--dy:-10px\"><b style=\"background:#ea7a6c\"></b>in every</span><span class=\"ds-l\" style=\"--i:2;--dx:-8px;--dy:-12px\"><b style=\"background:#dea436;mix-blend-mode:multiply\"></b>colour.</span></h1>",
+      "css": ".ds-ih{display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;margin:0;font-family:'Archivo Variable',sans-serif;font-stretch:125%;font-weight:850;line-height:.98;letter-spacing:-.02em;font-size:3.5rem;color:#1c1c1f}.ds-l{position:relative;padding:.06em .22em .1em;margin-left:calc(var(--i)*.28em)}.ds-l+.ds-l{margin-top:-.08em}.ds-l b{position:absolute;inset:0;z-index:-1;animation:ds-reg 450ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*60ms + 80ms)}@keyframes ds-reg{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}@media (prefers-reduced-motion:reduce){.ds-l b{animation:none}}"
+    },
+    {
+      "name": "Colour Bar",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Registration mark plus five ink chips; warm chips multiply, teal and navy knock out.",
+      "html": "<div class=\"ds-cb\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><circle cx=\"12\" cy=\"12\" r=\"6.5\"/><path d=\"M12 0v24M0 12h24\"/></svg><span style=\"background:#40a19a\"></span><span style=\"background:#ea7a6c;mix-blend-mode:multiply;margin-left:-.5rem\"></span><span style=\"background:#efa54e;mix-blend-mode:multiply;margin-left:-.5rem\"></span><span style=\"background:#dea436;mix-blend-mode:multiply;margin-left:-.5rem\"></span><span style=\"background:#21435f;margin-left:-.5rem\"></span></div>",
+      "css": ".ds-cb{display:flex;align-items:center;color:#303034;padding:1rem;background:#f6f6f6}.ds-cb svg{margin-right:.75rem}.ds-cb span{display:block;height:.75rem;width:1.75rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ink Passes",
+    "overview": "The site is a print coming off the press. Every section is one ink pass laid flat on cotton: a full-strength field of one of the five logo inks, or the bare paper, with registration crosshairs in its corners. Where warm inks cross they multiply, exactly as the logo's waves do; where teal or navy are involved they knock out instead, because multiplied they turn to mud. Nothing is tinted, nothing is graded, nothing floats.\n\nDensity is that of a press sheet: big, confident colour blocks, heavy expanded display type, thick 2px charcoal rules dividing content into lists and panels rather than cards. The page's vocabulary is borrowed from the print room itself: registration marks, colour bars, halftone dot fields, condensed separation labels (\"Navy \u00b7 final pass\"). Motion is a single mechanical moment, the headline's inks sliding into register.",
+    "keyCharacteristics": [
+      "Cool cotton ground (never cream) with charcoal type.",
+      "Five inks at 100% strength, as flat fields only.",
+      "Warm inks overprint with multiply; teal and navy knock out.",
+      "Archivo stretched to 125% width at weight 850 for every heading; Figtree for reading.",
+      "2px everywhere: corners, rules, borders, the button's misregistration.",
+      "Print-room marks (crosshairs, colour bars, halftone) as the only ornament."
+    ],
+    "rules": [
+      {
+        "name": "The Measured Contrast Rule",
+        "body": "Text pairings are fixed and measured to WCAG AA: on paper, charcoal or navy text only (teal, coral, orange and mustard text all fail); on teal or coral fields, ink-deep for body text (charcoal only for large text on teal); on orange or mustard fields, charcoal; on navy, paper. No other pairing ships.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Overprint Rule",
+        "body": "Only warm inks (coral, orange, mustard) overprint, and only onto another warm ink, using `mix-blend-mode: multiply`. Teal and navy knock out: they print opaque at `mix-blend-mode: normal`, either covering what they cross cleanly or separated from it by a hairline gap. Multiply only reads on a light ground; on dark fields, colour bars and waves render without it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full-Strength Rule",
+        "body": "Inks appear at 100% as flat fields. No tints, no opacity washes, no gradients between inks. Tone comes from halftone dot fields, not from lightening an ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Archivo is set at 125% for headings and 62% for labels; the button alone sits between at 112%. No heading at the default width, no label in Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Placement Rule",
+        "body": "Separation labels live inside world elements: in a panel corner, in a colour-bar strip, in a figure caption, as a nav link or a column head. They never sit above a heading as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Misregistration Rule",
+        "body": "The one offset in the system is a second ink layer shifted 2px down and right, appearing on button hover and press. It is a print mistake, not a shadow: solid, the colour of another ink, never blurred and never charcoal.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do lay inks down at full strength as flat fields, and pick text colour from the Measured Contrast Rule.",
+      "Do let only coral, orange and mustard overprint each other with multiply; keep teal and navy knocked out.",
+      "Do set every heading in Archivo at 125% width, weight 850, and every label in condensed caps at 62%.",
+      "Do use 2px for corners, borders and the button's misregistration offset.",
+      "Do mark frames with registration crosshairs and colour bars rather than icons or decoration.",
+      "Do divide content with 2px charcoal rules into lists and panels.",
+      "Do keep motion to the headline registering (450ms) and the button's 300ms press; nothing moves under reduced motion."
+    ],
+    "donts": [
+      "Don't put a separation label or any kicker above a heading.",
+      "Don't build card grids; use ruled lists and full-width passes.",
+      "Don't tint, fade or gradient an ink, and don't use a warm cream ground.",
+      "Don't multiply teal or navy over anything.",
+      "Don't set teal, coral, orange or mustard text on paper.",
+      "Don't add blurred or charcoal drop shadows; the only offset is a second ink."
+    ]
+  }
+}
