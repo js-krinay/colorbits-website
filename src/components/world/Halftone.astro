@@ -1,0 +1,70 @@
+---
+// Halftone screen in one ink. Dots sit on a rotated grid and grow from `from` to
+// `to` across the box, so tone comes from dot area, never from tinting the ink.
+// Fills its positioned parent. Built at render time as one <pattern> per tone band
+// (24 bands), so the DOM stays ~50 nodes whatever the size.
+type Ink = 'teal' | 'coral' | 'orange' | 'mustard' | 'navy' | 'charcoal';
+interface Props {
+  ink: Ink;
+  /** Ramp direction: light→heavy left→right (x), top→bottom (y) or centre→edge (radial). */
+  direction?: 'x' | 'y' | 'radial';
+  /** Dot diameter at the start / end of the ramp, as a fraction of the cell (0–1; 1 = dots touching). */
+  from?: number;
+  to?: number;
+  /** Screen pitch in CSS px. */
+  cell?: number;
+  class?: string;
+  /** Screen angle in degrees. */
+  angle?: number;
+}
+// Process-print screen angles: K 45, C 15, M 75, Y 0. Navy takes the dark angle; the yellow-side inks take 0.
+const ANGLES: Record<Ink, number> = { charcoal: 45, navy: 45, teal: 15, coral: 75, orange: 0, mustard: 0 };
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+const { ink, direction = 'x', cell = 9, class: cls = '' } = Astro.props;
+const from = clamp(Astro.props.from ?? 0.15);
+const to = clamp(Astro.props.to ?? 0.95);
+const angle = Astro.props.angle ?? ANGLES[ink];
+const warm = ink === 'coral' || ink === 'orange' || ink === 'mustard';
+
+const BANDS = 24;
+const id = `ht-${crypto.randomUUID().slice(0, 8)}`;
+const f = (n: number) => +n.toFixed(3);
+// Step tone (dot area) evenly, as a real ramp does, rather than the radius.
+const bands = Array.from({ length: BANDS }, (_, i) => {
+  const t = (i + 0.5) / BANDS;
+  const d = Math.sqrt(from * from + (to * to - from * from) * t);
+  return { r: f((d * cell) / 2), lo: (i / BANDS) * 100, hi: ((i + 1) / BANDS) * 100 };
+});
+// Bands overlap by 0.2% so antialiasing never opens a seam; overlapping dots are near-identical.
+// Radial %s resolve against sqrt((w²+h²)/2); the corner sits at 70.71% of that.
+const R = 70.72;
+---
+<svg
+  class:list={['pointer-events-none absolute inset-0 size-full', warm && 'ink-multiply', cls]}
+  style={`fill:var(--color-${ink})`}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    {bands.map((b, i) => (
+      <pattern id={`${id}-${i}`} width={cell} height={cell} patternUnits="userSpaceOnUse" patternTransform={`rotate(${angle})`}>
+        {b.r > 0 && <circle cx={cell / 2} cy={cell / 2} r={b.r} />}
+      </pattern>
+    ))}
+    {direction === 'radial' && bands.map((b, i) => (
+      <mask id={`${id}-m${i}`}>
+        <circle cx="50%" cy="50%" r={i === BANDS - 1 ? '200%' : `${f((b.hi * R) / 100)}%`} fill="#fff" />
+        {i > 0 && <circle cx="50%" cy="50%" r={`${f((b.lo * R) / 100)}%`} fill="#000" />}
+      </mask>
+    ))}
+  </defs>
+  {bands.map((b, i) =>
+    direction === 'radial' ? (
+      <rect width="100%" height="100%" fill={`url(#${id}-${i})`} mask={`url(#${id}-m${i})`} />
+    ) : direction === 'y' ? (
+      <rect y={`${f(b.lo)}%`} width="100%" height={`${f(b.hi - b.lo + 0.2)}%`} fill={`url(#${id}-${i})`} />
+    ) : (
+      <rect x={`${f(b.lo)}%`} width={`${f(b.hi - b.lo + 0.2)}%`} height="100%" fill={`url(#${id}-${i})`} />
+    ),
+  )}
+</svg>

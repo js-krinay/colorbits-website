@@ -1,6 +1,8 @@
 ---
-// Headline set as colour separations: each line is charcoal type on its own ink
-// block. On load the blocks slide from misregistered into register.
+// Headline set as colour separations: each line is type on its own ink block.
+// On load each block is pulled across like ink under a squeegee (left to right,
+// a darker blade on the leading edge), then settles 2px into register. The type
+// never animates, so it is readable from the first frame.
 type Ink = 'teal' | 'coral' | 'orange' | 'mustard' | 'navy';
 interface Props {
   lines: { text: string; ink: Ink }[];
@@ -11,18 +13,36 @@ const { lines, as: Tag = 'h1', class: cls = '' } = Astro.props;
 const bg: Record<Ink, string> = {
   teal: 'bg-teal', coral: 'bg-coral', orange: 'bg-orange', mustard: 'bg-mustard', navy: 'bg-navy',
 };
-// Offsets each ink starts from before it registers (px).
-const offsets = [[-14, 8], [12, -10], [-8, -12], [10, 12], [-12, 6]];
-// A warm ink overprints only a warm ink below it; anything touching teal or navy knocks out (multiply makes mud).
-const warm = (ink: Ink) => ink === 'coral' || ink === 'orange' || ink === 'mustard';
+// Misregistration each ink is pulled at before it settles (px).
+const offsets = [[-2, 2], [2, -2], [-2, -2], [2, 2], [-2, 2]];
+// Teal and navy knock out; warm inks overprint only a warm ink below them (multiply makes mud).
+const knock = (ink: Ink) => ink === 'teal' || ink === 'navy';
 ---
 <Tag class:list={['ink-headline', cls]}>
-  {lines.map((line, i) => (
-    <span class="ink-line" style={`--dx:${offsets[i % 5][0]}px;--dy:${offsets[i % 5][1]}px;--i:${i}`}>
-      <span class:list={['ink-block', bg[line.ink], warm(line.ink) && i > 0 && warm(lines[i - 1].ink) && 'ink-multiply']} aria-hidden="true" />
-      <span class:list={['ink-text', line.ink === 'navy' ? 'text-paper' : 'text-ink-deep']}>{line.text}</span>
-    </span>
-  ))}
+  {lines.map((line, i) => {
+    const prev = lines[i - 1]?.ink;
+    // Warm over warm overprints; warm against teal/navy gets a trap on the shared top edge.
+    const multiply = prev && !knock(prev) && !knock(line.ink);
+    const trap = prev && knock(prev) !== knock(line.ink);
+    return (
+      <span class="ink-line" style={`--dx:${offsets[i % 5][0]}px;--dy:${offsets[i % 5][1]}px;--i:${i}`}>
+        <span
+          class:list={['ink-block', bg[line.ink], multiply && 'ink-multiply', trap && 'ink-trap ink-trap-t']}
+          style={trap ? `--trap-ink:var(--color-${line.ink})` : undefined}
+          aria-hidden="true"
+        />
+        {line.ink === 'navy' ? (
+          <>
+            {/* Navy before the ink lands, paper once it has: the paper copy is wiped in with the ink. */}
+            <span class="ink-text text-navy">{line.text}</span>
+            <span class="ink-text ink-text-over text-paper" aria-hidden="true">{line.text}</span>
+          </>
+        ) : (
+          <span class="ink-text text-ink-deep">{line.text}</span>
+        )}
+      </span>
+    );
+  })}
 </Tag>
 
 <style>
@@ -30,16 +50,41 @@ const warm = (ink: Ink) => ink === 'coral' || ink === 'orange' || ink === 'musta
   .ink-line { position: relative; display: inline-block; padding: 0.06em 0.22em 0.1em; }
   .ink-line + .ink-line { margin-top: -0.08em; }
   @media (min-width: 640px) { .ink-line + .ink-line { margin-left: calc(var(--i) * 0.28em); } }
-  .ink-block {
-    position: absolute; inset: 0; z-index: -1;
-    animation: register 450ms var(--ease-press) both;
-    animation-delay: calc(var(--i) * 60ms + 80ms);
+  .ink-text { position: relative; z-index: 1; }
+  .ink-text-over { position: absolute; inset: 0; padding: inherit; user-select: none; }
+
+  /* Blocks stay free of z-index and, at rest, of clip-path/translate (fill-mode backwards):
+     a stacking context would isolate the .ink-trap strip from the ink beneath it. */
+  .ink-block, .ink-block::after, .ink-text-over {
+    animation: 520ms var(--ease-squeegee) backwards;
+    animation-delay: calc(var(--i) * 70ms + 80ms);
   }
-  @keyframes register {
-    from { transform: translate(var(--dx), var(--dy)); }
-    to { transform: translate(0, 0); }
+  .ink-block { position: absolute; inset: 0; animation-name: pull; }
+  .ink-text-over { animation-name: wipe; }
+  /* The squeegee blade: a darker leading edge that rides the reveal, then lifts off. */
+  .ink-block::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-right: 3px solid rgb(28 28 31 / 0.32);
+    opacity: 0;
+    animation-name: blade;
+  }
+  @keyframes pull {
+    0% { clip-path: inset(0 100% 0 0); translate: var(--dx) var(--dy); }
+    75% { clip-path: inset(0); translate: var(--dx) var(--dy); }
+    100% { clip-path: inset(0); translate: 0 0; }
+  }
+  @keyframes wipe {
+    0% { clip-path: inset(0 100% 0 0); }
+    75%, 100% { clip-path: inset(0); }
+  }
+  @keyframes blade {
+    0% { translate: -100% 0; opacity: 1; }
+    75% { translate: 0 0; opacity: 1; }
+    100% { translate: 0 0; opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ink-block { animation: none; }
+    .ink-block, .ink-block::after, .ink-text-over { animation: none; }
   }
 </style>

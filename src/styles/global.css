@@ -74,6 +74,8 @@
   --ring: #21435f;
 
   --ease-press: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The ink-pull reveal (InkHeadline). Same exponential ease-out as the press, named so pulls can be tuned apart. */
+  --ease-squeegee: var(--ease-press);
 }
 
 @layer base {
@@ -159,12 +161,53 @@
   .btn-ink[data-ink="mustard"] { --btn-ink: var(--color-mustard); --btn-ink-2: var(--color-coral); --btn-fg: var(--color-charcoal); }
   .btn-ink[data-ink="paper"] { --btn-ink: var(--color-paper); --btn-ink-2: var(--color-mustard); --btn-fg: var(--color-charcoal); }
 
-  /* Halftone dot field in an ink. */
+  /* DEPRECATED: flat, single-tone dot field kept only for pages that still use it.
+     New work uses <Halftone ink=… /> (src/components/world/Halftone.astro), which grades tone. */
   .halftone {
     --dot: var(--color-charcoal);
     background-image: radial-gradient(circle at center, var(--dot) 0 1.4px, transparent 1.6px);
     background-size: 9px 9px;
   }
+
+  /* Full-bleed ink panel: positioned so crosshairs and <Halftone> can sit in it, isolated so its
+     multiplied layers blend with the panel's own ink and nothing outside it. */
+  .ink-plate { position: relative; isolation: isolate; }
+
+  /*
+    Trap. Where a knocked-out ink (teal, navy) butts a warm ink, printers spread the lighter
+    ink 1-2px under the darker so misregistration never opens a paper gap; the overlap prints
+    as a thin dark line. .ink-trap draws that line: on the block that sits ON TOP at the shared
+    edge, a 1.5px strip along that edge prints the block's own ink multiplied over the neighbour
+    (coral x teal = the trap line). Where there is no neighbour beneath, the strip is just the
+    ink over paper, so no line appears.
+      class="ink-trap ink-trap-l" style="--trap-ink: var(--color-teal)"
+    --trap-ink is the element's OWN ink (it must match its background). Edges: .ink-trap-t/-r/-b/-l.
+    Swatch rows that overlap left-to-right: give the later chip ink-trap-l wherever one of the
+    pair is teal/navy and the other warm (warm-on-warm uses .ink-multiply instead, never both).
+    Limits: the element must not be a stacking context at rest (no z-index, transform, opacity,
+    filter or mix-blend-mode) or the strip only blends with itself; it uses ::before and a
+    transparent border (border-box sizing), so don't combine it with .btn-ink.
+  */
+  .ink-trap {
+    --trap-t: 0px; --trap-r: 0px; --trap-b: 0px; --trap-l: 0px;
+    position: relative;
+    border: solid transparent;
+    border-width: var(--trap-t) var(--trap-r) var(--trap-b) var(--trap-l);
+    background-clip: padding-box;
+  }
+  .ink-trap::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--trap-t)) calc(-1 * var(--trap-r)) calc(-1 * var(--trap-b)) calc(-1 * var(--trap-l));
+    border: solid var(--trap-ink, transparent);
+    border-width: var(--trap-t) var(--trap-r) var(--trap-b) var(--trap-l);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .ink-trap-t { --trap-t: 1.5px; }
+  .ink-trap-r { --trap-r: 1.5px; }
+  .ink-trap-b { --trap-b: 1.5px; }
+  .ink-trap-l { --trap-l: 1.5px; }
 
   /* Ink layer that multiplies with what's beneath. */
   .ink-multiply { mix-blend-mode: multiply; }
