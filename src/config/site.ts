@@ -7,7 +7,7 @@ export const site = {
   launched: false,
   phone: '+61 450 577 747',
   phoneHref: 'tel:+61450577747',
-  email: null as string | null,
+  email: 'info@colorbits.com.au' as string | null,
   location: null as string | null,
   hours: null as string | null,
   abn: null as string | null,
