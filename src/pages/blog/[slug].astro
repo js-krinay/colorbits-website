@@ -1,0 +1,161 @@
+---
+import { ArrowLeft, ArrowRight, Phone } from 'lucide-react';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/world/Section.astro';
+import ColourBar from '@/components/world/ColourBar.astro';
+import { site, quoteHref } from '@/config/site';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, others: posts.filter((p) => p.id !== post.id) },
+  }));
+}
+
+interface Props { post: CollectionEntry<'blog'>; others: CollectionEntry<'blog'>[] }
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate } = post.data;
+
+const fmt = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const url = new URL(`/blog/${post.id}`, site.url).href;
+const org = { '@type': 'Organization', name: site.name, url: site.url };
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: iso(pubDate),
+  dateModified: iso(updatedDate ?? pubDate),
+  author: org,
+  publisher: org,
+  url,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+};
+const inks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
+---
+<Base title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+
+  <article>
+    <Section field="paper" class="pb-10 pt-12 sm:pt-16">
+      <a href="/blog" class="sep-label inline-flex items-center gap-2 py-2 text-charcoal no-underline hover:underline">
+        <ArrowLeft className="size-4" aria-hidden="true" /> All guides
+      </a>
+      <h1 class="mt-6 max-w-[22ch] text-[clamp(2.25rem,5.4vw,4.5rem)]">{title}</h1>
+      <p class="mt-6 max-w-[52ch] text-xl font-semibold leading-snug">{description}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <ColourBar />
+        <p class="sep-label tabular-nums">
+          <time datetime={iso(pubDate)}>{fmt.format(pubDate)}</time>
+          {updatedDate && <> · Updated <time datetime={iso(updatedDate)}>{fmt.format(updatedDate)}</time></>}
+        </p>
+      </div>
+    </Section>
+
+    <Section field="paper" class="pb-20 sm:pb-24" marks={false}>
+      <div class="post-body max-w-[68ch] border-t-2 border-charcoal pt-4">
+        <Content />
+      </div>
+    </Section>
+  </article>
+
+  {others.length > 0 && (
+    <Section field="cotton" class="border-t-2 border-charcoal py-16 sm:py-20" labelledby="more-h">
+      <h2 id="more-h" class="text-[clamp(1.75rem,3.6vw,2.75rem)]">More guides</h2>
+      <ul class="mt-8 border-b-2 border-charcoal">
+        {others.map((p, i) => (
+          <li class="group relative flex items-start gap-5 border-t-2 border-charcoal py-6">
+            <span class="relative mt-1 block size-6 shrink-0" aria-hidden="true">
+              <span class:list={[inks[(i + 1) % 5], 'ink-multiply absolute inset-0']} />
+              <span class:list={[inks[(i + 3) % 5], 'ink-multiply absolute inset-0 translate-x-1 translate-y-1 transition-transform duration-300 ease-[var(--ease-press)] group-hover:translate-x-0 group-hover:translate-y-0']} />
+            </span>
+            <div>
+              <a href={`/blog/${p.id}`} class="font-display text-xl font-[800] leading-tight no-underline [font-stretch:112%] after:absolute after:inset-0 group-hover:underline sm:text-2xl">{p.data.title}</a>
+              <time datetime={iso(p.data.pubDate)} class="sep-label mt-2 block tabular-nums">{fmt.format(p.data.pubDate)}</time>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <Section field="navy" class="border-t-2 border-charcoal py-20 sm:py-24" labelledby="cta-h">
+    <div class="max-w-2xl">
+      <h2 id="cta-h" class="text-[clamp(2.25rem,5vw,4rem)]">Got a job in mind?</h2>
+      <p class="mt-6 max-w-[44ch] text-lg">Tell us what you need and roughly how many. We'll check your artwork and come back with a free quote.</p>
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a href={quoteHref} class="btn-ink" data-ink="mustard">Get a free quote <ArrowRight className="size-4" aria-hidden="true" /></a>
+        <a href={site.phoneHref} class="inline-flex items-center gap-2 font-semibold tabular-nums underline">
+          <Phone className="size-4" aria-hidden="true" />{site.phone}
+        </a>
+      </div>
+      <ColourBar multiply={false} class="mt-12 text-paper" />
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .post-body { font-size: 1.125rem; line-height: 1.7; }
+  .post-body > :global(* + *) { margin-top: 1.15em; }
+  .post-body :global(h2) {
+    margin-top: 2.4em;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    line-height: 1.05;
+  }
+  /* Each section heading gets its ink chip, cycling through the five passes. */
+  .post-body :global(h2)::before {
+    content: "";
+    display: block;
+    width: 1.75rem;
+    height: 0.5rem;
+    margin-bottom: 0.6em;
+    background: var(--chip, var(--color-teal));
+  }
+  .post-body :global(h2:nth-of-type(5n + 2)) { --chip: var(--color-coral); }
+  .post-body :global(h2:nth-of-type(5n + 3)) { --chip: var(--color-orange); }
+  .post-body :global(h2:nth-of-type(5n + 4)) { --chip: var(--color-mustard); }
+  .post-body :global(h2:nth-of-type(5n)) { --chip: var(--color-navy); }
+  .post-body :global(h2 + *) { margin-top: 0.75em; }
+  .post-body :global(h3) { margin-top: 2em; font-size: 1.375rem; line-height: 1.15; }
+  .post-body :global(h3 + *) { margin-top: 0.6em; }
+  .post-body :global(:is(ul, ol)) { padding-left: 1.4em; }
+  .post-body :global(ul) { list-style: square; }
+  .post-body :global(ol) { list-style: decimal; }
+  .post-body :global(li + li) { margin-top: 0.5em; }
+  .post-body :global(li::marker) { color: var(--color-navy); font-weight: 800; }
+  .post-body :global(strong) { font-weight: 700; color: var(--color-ink-deep); }
+  .post-body :global(a) {
+    color: var(--color-navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-coral);
+  }
+  .post-body :global(a:hover) { background: var(--color-mustard); color: var(--color-charcoal); text-decoration-color: currentColor; }
+  .post-body :global(blockquote) {
+    padding: 1.25rem 1.5rem;
+    background: var(--color-cotton);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .post-body :global(code) {
+    padding: 0.1em 0.35em;
+    background: var(--color-cotton);
+    font-size: 0.9em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .post-body :global(pre) {
+    overflow-x: auto;
+    padding: 1.25rem;
+    background: var(--color-charcoal);
+    color: var(--color-paper);
+  }
+  .post-body :global(pre code) { padding: 0; background: none; }
+  .post-body :global(hr) { border: 0; border-top: 2px solid var(--color-charcoal); }
+</style>
