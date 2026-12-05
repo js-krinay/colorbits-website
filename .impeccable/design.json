@@ -1,83 +1,213 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T19:52:26.312704+00:00",
+  "generatedAt": "2026-12-05T22:37:59.698511+00:00",
   "title": "Design System: Colorbits Australia",
   "extensions": {
     "colorMeta": {
       "teal": {
         "role": "secondary",
         "displayName": "Logo Teal",
-        "canonical": "#40a19a"
+        "canonical": "#40a19a",
+        "tonalRamp": [
+          "#010e0d",
+          "#002e2b",
+          "#004d49",
+          "#1a6f6a",
+          "#36938c",
+          "#60b6af",
+          "#8ed9d3",
+          "#d7f6f3"
+        ]
       },
       "coral": {
         "role": "secondary",
         "displayName": "Logo Coral",
-        "canonical": "#ea7a6c"
+        "canonical": "#ea7a6c",
+        "tonalRamp": [
+          "#180504",
+          "#470d09",
+          "#6e2821",
+          "#98433a",
+          "#c46054",
+          "#ef8072",
+          "#ffa99b",
+          "#ffe1da"
+        ]
       },
       "orange": {
         "role": "tertiary",
         "displayName": "Logo Orange",
-        "canonical": "#efa54e"
+        "canonical": "#efa54e",
+        "tonalRamp": [
+          "#140800",
+          "#3e1a00",
+          "#613600",
+          "#885409",
+          "#b07327",
+          "#da9441",
+          "#ffb967",
+          "#ffe8c5"
+        ]
       },
       "mustard": {
         "role": "tertiary",
         "displayName": "Logo Mustard",
-        "canonical": "#dea436"
+        "canonical": "#dea436",
+        "tonalRamp": [
+          "#130900",
+          "#3a1e00",
+          "#5d3a00",
+          "#825800",
+          "#a9780f",
+          "#d29a2e",
+          "#f6bf5f",
+          "#ffebc3"
+        ]
       },
       "navy": {
         "role": "primary",
         "displayName": "Press Navy",
-        "canonical": "#21435f"
+        "canonical": "#21435f",
+        "tonalRamp": [
+          "#030c15",
+          "#08273e",
+          "#234561",
+          "#46657f",
+          "#6a869e",
+          "#90a8be",
+          "#b7ccdf",
+          "#e7f0f8"
+        ]
       },
       "charcoal": {
         "role": "neutral",
         "displayName": "Press Charcoal",
-        "canonical": "#303034"
+        "canonical": "#303034",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252528",
+          "#414145",
+          "#616164",
+          "#828285",
+          "#a5a5a8",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
       },
       "ink-deep": {
         "role": "neutral",
         "displayName": "Ink Deep",
-        "canonical": "#1c1c1f"
+        "canonical": "#1c1c1f",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252528",
+          "#424245",
+          "#616164",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
       },
       "paper": {
         "role": "neutral",
         "displayName": "Cool Cotton Paper",
-        "canonical": "#f6f6f6"
+        "canonical": "#f6f6f6",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
       },
       "cotton": {
         "role": "neutral",
         "displayName": "Raw Cotton",
-        "canonical": "#ececea"
+        "canonical": "#ececea",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
+        ]
       },
       "field-white": {
         "role": "neutral",
         "displayName": "Field White",
-        "canonical": "#ffffff"
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
       },
       "muted-text": {
         "role": "neutral",
         "displayName": "Hint Grey",
-        "canonical": "#55555b"
+        "canonical": "#55555b",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252529",
+          "#414147",
+          "#606166",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cd",
+          "#eeeef0"
+        ]
       },
       "error": {
         "role": "neutral",
         "displayName": "Error Red",
-        "canonical": "#b3261e"
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#1c0201",
+          "#530000",
+          "#800404",
+          "#af241c",
+          "#cf5649",
+          "#ec8375",
+          "#ffaea1",
+          "#ffe5df"
+        ]
       },
       "error-wash": {
         "role": "neutral",
         "displayName": "Error Wash",
-        "canonical": "#fdf3f2"
+        "canonical": "#fdf3f2",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#282424",
+          "#464140",
+          "#66605f",
+          "#878080",
+          "#aba3a2",
+          "#d0c7c6",
+          "#f2eded"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page-opening headlines, often as an ink headline."
+        "purpose": "Home ink headline and closing calls to action; interior page openers run clamp(2.75rem, 8vw, 6rem)."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings."
+        "purpose": "Section headings on full-bleed plates."
       },
       "title": {
         "displayName": "Title",
@@ -85,34 +215,69 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All reading text, 44-48ch."
+        "purpose": "All reading text, 34-48ch."
       },
       "label": {
         "displayName": "Separation Label",
-        "purpose": "Condensed caps inside world elements, nav links, column heads, dates. Never above a heading."
+        "purpose": "Condensed caps inside world elements, nav and back links, column heads, dates, the preview status line. Never above a heading."
       },
       "button": {
         "displayName": "Button",
         "purpose": "Ink-block button text."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Guide standfirst under the title, 48ch."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Long-form guide copy in a 33rem column, 1.15em between blocks."
+      },
+      "prose-h2": {
+        "displayName": "Prose Section Head",
+        "purpose": "Guide section heads, 2.4em above, preceded by a cycling ink chip."
+      },
+      "prose-h3": {
+        "displayName": "Prose Sub-head",
+        "purpose": "Guide sub-heads, 2em above."
+      },
+      "pull-quote": {
+        "displayName": "Pull Quote",
+        "purpose": "Guide blockquotes on a cotton fill."
       }
     },
     "shadows": [
       {
         "name": "misregistration",
         "value": "second ink layer, translate(2px, 2px)",
-        "purpose": "Button hover only: a solid second ink slipping out of register. Not a box-shadow; no blurred or charcoal shadows exist."
+        "purpose": "Button hover and the settle of every pull: a solid ink 2px out of register. Not a box-shadow; no blurred or charcoal shadows exist."
+      },
+      {
+        "name": "trap",
+        "value": "1.5px strip of the top block's own ink, mix-blend-mode: multiply, along the shared edge",
+        "purpose": "Where teal or navy butt a warm ink; prints as a thin dark line."
       }
     ],
     "motion": [
       {
         "name": "ease-press",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Every transition and the headline registration."
+        "purpose": "Every transition."
       },
       {
-        "name": "register",
-        "value": "450ms ease-press, 60ms stagger per line, 80ms initial delay",
-        "purpose": "Ink headline blocks slide from an 8-14px offset into register on load. None under prefers-reduced-motion."
+        "name": "ease-squeegee",
+        "value": "var(--ease-press)",
+        "purpose": "The ink pull; named so pulls can be tuned apart from the press."
+      },
+      {
+        "name": "pull",
+        "value": "460ms ease-squeegee, 70ms stagger per line, 80ms initial delay; wipe 0-75%, settle 75-100%",
+        "purpose": "Ink headline blocks wiped in left to right 2px out of register under a 3px blade, then settled into register. Type never animates. None under prefers-reduced-motion."
+      },
+      {
+        "name": "preview-wipe",
+        "value": "450ms ease-press; wipe 0-60%, settle 60-100%",
+        "purpose": "Logo print preview: each change pulls the new print in 2px out of register, then settles. None under prefers-reduced-motion."
       },
       {
         "name": "press",
@@ -168,9 +333,17 @@
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "48px white field, 2px charcoal border, navy focus, red error over a wash.",
+      "description": "48px white field, 2px charcoal border, navy focus, red border over the error wash when invalid.",
       "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\" placeholder=\"Jo Citizen\"></label><label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" aria-invalid=\"true\" value=\"jo@\"><em>Enter a valid email address.</em></label>",
       "css": ".ds-field{display:grid;gap:.5rem;margin-bottom:1rem;font-family:'Figtree Variable',sans-serif;color:#303034}.ds-field span{font-weight:600;font-size:.9375rem}.ds-input{height:3rem;padding:.5rem .75rem;font:inherit;font-size:1rem;color:#303034;background:#fff;border:2px solid #303034;border-radius:2px;caret-color:#ea7a6c}.ds-input::placeholder{color:#55555b}.ds-input:focus-visible{outline:3px solid #21435f;outline-offset:3px}.ds-input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}.ds-field em{font-style:normal;font-size:.875rem;font-weight:600;color:#b3261e}"
+    },
+    {
+      "name": "Native Select",
+      "kind": "input",
+      "refersTo": "select-native",
+      "description": "Quote-starter select on a navy panel: platform arrow removed, charcoal chevron, hint grey while the placeholder shows, paper focus ring.",
+      "html": "<div class=\"ds-qs\"><label for=\"ds-sel\">What are we printing on?</label><div class=\"ds-selwrap\"><select id=\"ds-sel\" class=\"ds-sel\"><option value=\"\" selected>Select a product</option><option>T-shirts</option><option>Hoodies</option></select><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div>",
+      "css": ".ds-qs{display:grid;gap:.5rem;padding:2rem;background:#21435f;font-family:'Figtree Variable',sans-serif}.ds-qs label{font-weight:600;color:#f6f6f6}.ds-selwrap{position:relative}.ds-sel{height:3rem;width:100%;appearance:none;padding:0 2.75rem 0 .75rem;font:inherit;font-size:1rem;color:#303034;background:#fff;border:2px solid #303034;border-radius:2px;cursor:pointer}.ds-sel:has(option[value='']:checked){color:#55555b}.ds-sel option{color:#303034}.ds-sel:focus-visible{outline:3px solid #f6f6f6;outline-offset:3px}.ds-selwrap svg{position:absolute;right:.875rem;top:50%;width:1.25rem;height:1.25rem;transform:translateY(-50%);color:#303034;pointer-events:none}"
     },
     {
       "name": "Choice Chip",
@@ -178,7 +351,7 @@
       "refersTo": null,
       "description": "Radio choice; white with 2px border, mustard when selected.",
       "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"c\"> 1 colour</label><label class=\"ds-chip ds-on\"><input type=\"radio\" name=\"c\" checked> 2 colours</label></div>",
-      "css": ".ds-chips{display:flex;gap:.5rem;font-family:'Figtree Variable',sans-serif}.ds-chip{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:.5rem .75rem;background:#fff;color:#303034;border:2px solid #303034;border-radius:2px;cursor:pointer}.ds-chip.ds-on{background:#dea436;font-weight:600}.ds-chip:focus-within{outline:3px solid #21435f;outline-offset:3px}"
+      "css": ".ds-chips{display:flex;gap:.5rem;font-family:'Figtree Variable',sans-serif}.ds-chip{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:.5rem .75rem;background:#fff;color:#303034;border:2px solid #303034;border-radius:2px;cursor:pointer}.ds-chip.ds-on{background:#dea436;font-weight:600}.ds-chip:has(:focus-visible){outline:3px solid #21435f;outline-offset:3px}"
     },
     {
       "name": "Header Nav",
@@ -192,9 +365,25 @@
       "name": "Ink Headline",
       "kind": "custom",
       "refersTo": null,
-      "description": "Display lines on ink blocks registering in 450ms; warm lines multiply onto warm lines.",
-      "html": "<h1 class=\"ds-ih\"><span class=\"ds-l\" style=\"--i:0;--dx:-14px;--dy:8px\"><b style=\"background:#40a19a\"></b>Your logo,</span><span class=\"ds-l\" style=\"--i:1;--dx:12px;--dy:-10px\"><b style=\"background:#ea7a6c\"></b>in every</span><span class=\"ds-l\" style=\"--i:2;--dx:-8px;--dy:-12px\"><b style=\"background:#dea436;mix-blend-mode:multiply\"></b>colour.</span></h1>",
-      "css": ".ds-ih{display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;margin:0;font-family:'Archivo Variable',sans-serif;font-stretch:125%;font-weight:850;line-height:.98;letter-spacing:-.02em;font-size:3.5rem;color:#1c1c1f}.ds-l{position:relative;padding:.06em .22em .1em;margin-left:calc(var(--i)*.28em)}.ds-l+.ds-l{margin-top:-.08em}.ds-l b{position:absolute;inset:0;z-index:-1;animation:ds-reg 450ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*60ms + 80ms)}@keyframes ds-reg{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}@media (prefers-reduced-motion:reduce){.ds-l b{animation:none}}"
+      "description": "Display lines on ink blocks pulled in under a squeegee (460ms, blade, 2px settle); warm lines multiply onto warm lines, type never moves.",
+      "html": "<h1 class=\"ds-ih\"><span class=\"ds-l\" style=\"--i:0;--dx:-2px;--dy:2px\"><b style=\"background:#40a19a\"></b><span>Your logo,</span></span><span class=\"ds-l\" style=\"--i:1;--dx:2px;--dy:-2px\"><b style=\"background:#ea7a6c\"></b><span>in every</span></span><span class=\"ds-l\" style=\"--i:2;--dx:-2px;--dy:-2px\"><b style=\"background:#dea436;mix-blend-mode:multiply\"></b><span>colour.</span></span></h1>",
+      "css": ".ds-ih{display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;margin:0;font-family:'Archivo Variable',sans-serif;font-stretch:125%;font-weight:850;line-height:.98;letter-spacing:-.02em;font-size:3.5rem;color:#1c1c1f}.ds-l{position:relative;display:inline-block;padding:.06em .22em .1em}.ds-l+.ds-l{margin-top:-.08em;margin-left:calc(var(--i)*.28em)}.ds-l>span{position:relative;z-index:1}.ds-l b,.ds-l b::after{animation:460ms cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*70ms + 80ms)}.ds-l b{position:absolute;inset:0;animation-name:ds-pull}.ds-l b::after{content:'';position:absolute;inset:0;border-right:3px solid rgb(28 28 31/.32);opacity:0;animation-name:ds-blade}@keyframes ds-pull{0%{clip-path:inset(0 100% 0 0);translate:var(--dx) var(--dy)}75%{clip-path:inset(0);translate:var(--dx) var(--dy)}100%{clip-path:inset(0);translate:0 0}}@keyframes ds-blade{0%{translate:-100% 0;opacity:1}75%{translate:0 0;opacity:1}100%{translate:0 0;opacity:0}}@media (prefers-reduced-motion:reduce){.ds-l b,.ds-l b::after{animation:none}}"
+    },
+    {
+      "name": "Trapped Swatch Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Logo-order swatches: warm chips overlap and multiply; a chip meeting teal or navy butts up with a 1.5px multiplied trap line.",
+      "html": "<div class=\"ds-sw\"><span style=\"background:#40a19a\"></span><span class=\"ds-trap\" style=\"background:#ea7a6c;--t:#ea7a6c\"></span><span class=\"ds-mul\" style=\"background:#efa54e\"></span><span class=\"ds-mul\" style=\"background:#dea436\"></span><span class=\"ds-trap\" style=\"background:#21435f;--t:#21435f\"></span></div>",
+      "css": ".ds-sw{display:flex;padding:1.5rem;background:#f6f6f6}.ds-sw span{display:block;height:4rem;width:6rem}.ds-mul{mix-blend-mode:multiply;margin-left:-2.5rem}.ds-trap{position:relative;margin-left:-1.5px;border-left:1.5px solid transparent;background-clip:padding-box}.ds-trap::before{content:'';position:absolute;top:0;bottom:0;left:-1.5px;border-left:1.5px solid var(--t);mix-blend-mode:multiply}"
+    },
+    {
+      "name": "Halftone Screen",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "One-ink halftone whose dots grow across the plate at the ink's screen angle; tone by dot area, never by tint. Simplified static snippet of the filtered screen.",
+      "html": "<div class=\"ds-ht\"><svg width=\"100%\" height=\"100%\" aria-hidden=\"true\"><defs><radialGradient id=\"dsht-t\" cx=\"50%\" cy=\"50%\" r=\"70.72%\"><stop offset=\"0\" stop-color=\"rgb(153,0,0)\"/><stop offset=\"1\" stop-color=\"rgb(0,0,0)\"/></radialGradient><radialGradient id=\"dsht-s\"><stop offset=\"0\" stop-color=\"#000\"/><stop offset=\"1\" stop-color=\"#0f0\"/></radialGradient><pattern id=\"dsht-p\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(15)\"><rect width=\"8\" height=\"8\" fill=\"url(#dsht-s)\"/></pattern><filter id=\"dsht-f\" x=\"0\" y=\"0\" width=\"1\" height=\"1\" color-interpolation-filters=\"sRGB\"><feColorMatrix result=\"d\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6.667 -6.667 0 0 0.5\"/><feFlood flood-color=\"#40a19a\"/><feComposite in2=\"d\" operator=\"in\"/></filter></defs><g filter=\"url(#dsht-f)\"><rect width=\"100%\" height=\"100%\" fill=\"url(#dsht-t)\"/><rect width=\"100%\" height=\"100%\" fill=\"url(#dsht-p)\" style=\"mix-blend-mode:screen\"/></g></svg></div>",
+      "css": ".ds-ht{position:relative;width:16rem;height:16rem;background:#f6f6f6}.ds-ht svg{position:absolute;inset:0}"
     },
     {
       "name": "Colour Bar",
@@ -207,14 +396,15 @@
   ],
   "narrative": {
     "northStar": "Ink Passes",
-    "overview": "The site is a print coming off the press. Every section is one ink pass laid flat on cotton: a full-strength field of one of the five logo inks, or the bare paper, with registration crosshairs in its corners. Where warm inks cross they multiply, exactly as the logo's waves do; where teal or navy are involved they knock out instead, because multiplied they turn to mud. Nothing is tinted, nothing is graded, nothing floats.\n\nDensity is that of a press sheet: big, confident colour blocks, heavy expanded display type, thick 2px charcoal rules dividing content into lists and panels rather than cards. The page's vocabulary is borrowed from the print room itself: registration marks, colour bars, halftone dot fields, condensed separation labels (\"Navy \u00b7 final pass\"). Motion is a single mechanical moment, the headline's inks sliding into register.",
+    "overview": "**Creative North Star: \"Ink Passes\"**\n\nThe site is a print coming off the press. Every section is one ink pass laid flat on cotton: a full-strength field of one of the five logo inks, or the bare paper, with registration crosshairs in its corners. Where warm inks cross they multiply, exactly as the logo's waves do; where teal or navy are involved they knock out instead, because multiplied they turn to mud, and where a knocked-out ink butts a warm one a printer's trap prints as a thin dark line. Nothing is tinted and nothing floats. Tone is graded only the way a press grades it: by halftone dots growing across a screen.\n\nDensity is that of a press sheet: big, confident colour blocks, heavy expanded display type, thick 2px charcoal rules dividing content into lists and panels rather than cards. Whole sections are full-bleed ink plates carrying a drawn garment, decorated the way its method decorates it, over a graded halftone. The page's vocabulary is borrowed from the print room itself: registration marks, colour bars, halftone screens, traps, condensed separation labels (\"Navy · final pass\"). Illustration is line drawing: charcoal strokes for form, hatching for tone, the fabric colour flat inside the lines, the print on top. Motion is one mechanical gesture, ink pulled across under a squeegee and settling into register.",
     "keyCharacteristics": [
       "Cool cotton ground (never cream) with charcoal type.",
       "Five inks at 100% strength, as flat fields only.",
-      "Warm inks overprint with multiply; teal and navy knock out.",
+      "Warm inks overprint with multiply; teal and navy knock out, with a 1.5px trap where they meet a warm ink.",
       "Archivo stretched to 125% width at weight 850 for every heading; Figtree for reading.",
-      "2px everywhere: corners, rules, borders, the button's misregistration.",
-      "Print-room marks (crosshairs, colour bars, halftone) as the only ornament."
+      "2px everywhere: corners, rules, borders, the button's misregistration, the settle of every pull.",
+      "Print-room marks (crosshairs, colour bars, halftone screens, traps) as the only ornament.",
+      "Garments drawn in line and hatching, never photographed in this system."
     ],
     "rules": [
       {
@@ -224,12 +414,17 @@
       },
       {
         "name": "The Warm Overprint Rule",
-        "body": "Only warm inks (coral, orange, mustard) overprint, and only onto another warm ink, using `mix-blend-mode: multiply`. Teal and navy knock out: they print opaque at `mix-blend-mode: normal`, either covering what they cross cleanly or separated from it by a hairline gap. Multiply only reads on a light ground; on dark fields, colour bars and waves render without it.",
+        "body": "Only warm inks (coral, orange, mustard) overprint, and only onto another warm ink or the paper, using `mix-blend-mode: multiply`. Teal and navy knock out: they print opaque at `mix-blend-mode: normal`, covering what they cross cleanly. Multiply only reads on a light ground; on dark fields, colour bars and waves render without it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Trap Rule",
+        "body": "Where a knocked-out ink butts a warm ink, the block lying on top at the shared edge carries a 1.5px trap: a strip of its own ink multiplied over its neighbour, printing as a thin dark line, so misregistration never opens a paper gap. Warm against warm overprints instead; a pair never gets both. Swatch rows, step stacks and headline lines all follow it.",
         "section": "colors"
       },
       {
         "name": "The Full-Strength Rule",
-        "body": "Inks appear at 100% as flat fields. No tints, no opacity washes, no gradients between inks. Tone comes from halftone dot fields, not from lightening an ink.",
+        "body": "Inks appear at 100%. No tints, no opacity washes, no gradients between inks. Tone comes from halftone dot area, which may grade across a plate; the ink inside every dot stays full strength.",
         "section": "colors"
       },
       {
@@ -239,31 +434,36 @@
       },
       {
         "name": "The Label Placement Rule",
-        "body": "Separation labels live inside world elements: in a panel corner, in a colour-bar strip, in a figure caption, as a nav link or a column head. They never sit above a heading as a kicker.",
+        "body": "Separation labels live inside world elements: in a panel corner, in a colour-bar strip, in a figure caption, as a nav link, back link or column head. They never sit above a heading as a kicker.",
         "section": "typography"
       },
       {
         "name": "The Misregistration Rule",
-        "body": "The one offset in the system is a second ink layer shifted 2px down and right, appearing on button hover and press. It is a print mistake, not a shadow: solid, the colour of another ink, never blurred and never charcoal.",
+        "body": "The one offset in the system is an ink shifted 2px out of register: the second ink under a button on hover and press, and every pulled ink before it settles. It is a print mistake, not a shadow: solid, the colour of another ink, never blurred and never charcoal.",
         "section": "elevation"
       }
     ],
     "dos": [
       "Do lay inks down at full strength as flat fields, and pick text colour from the Measured Contrast Rule.",
-      "Do let only coral, orange and mustard overprint each other with multiply; keep teal and navy knocked out.",
+      "Do let only coral, orange and mustard overprint each other with multiply; keep teal and navy knocked out, and trap them where they meet a warm ink.",
+      "Do carry tone with a halftone screen whose dots grow across the plate, never by lightening an ink.",
+      "Do draw garments in charcoal line and hatching, with the fabric flat inside the lines and the print on top.",
       "Do set every heading in Archivo at 125% width, weight 850, and every label in condensed caps at 62%.",
-      "Do use 2px for corners, borders and the button's misregistration offset.",
+      "Do use 2px for corners, borders, the button's misregistration and the settle of every pull.",
       "Do mark frames with registration crosshairs and colour bars rather than icons or decoration.",
       "Do divide content with 2px charcoal rules into lists and panels.",
-      "Do keep motion to the headline registering (450ms) and the button's 300ms press; nothing moves under reduced motion."
+      "Do keep motion to the squeegee pull (460ms headline, 450ms preview) and the button's 300ms press; nothing moves under reduced motion.",
+      "Do turn the focus ring paper inside navy and charcoal fields."
     ],
     "donts": [
       "Don't put a separation label or any kicker above a heading.",
       "Don't build card grids; use ruled lists and full-width passes.",
       "Don't tint, fade or gradient an ink, and don't use a warm cream ground.",
-      "Don't multiply teal or navy over anything.",
+      "Don't multiply teal or navy over anything, or multiply a warm ink onto teal or navy beyond the 1.5px trap strip.",
+      "Don't let a print multiply with its fabric; it sits on an underbase.",
       "Don't set teal, coral, orange or mustard text on paper.",
-      "Don't add blurred or charcoal drop shadows; the only offset is a second ink."
+      "Don't add blurred or charcoal drop shadows; the only offset is a second ink.",
+      "Don't animate the type itself; the ink moves, the words are readable from the first frame."
     ]
   }
 }
