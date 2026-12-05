@@ -28,7 +28,7 @@ const stepInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard'];
   title="Colorbits Australia"
   description="Custom screen printing, embroidery, digital transfers and branded merch for businesses, clubs, schools, events and brands. Start a free quote."
 >
-  <!-- First viewport: headline left, the quote starter as the navy final pass on the right. -->
+  {/* First viewport: headline left, the quote starter as the navy final pass on the right. */}
   <Section field="paper" class="overflow-hidden pt-12 sm:pt-16 lg:pt-20">
     <Crosshair class="absolute bottom-3 left-3 opacity-60" size={18} />
     <Crosshair class="absolute bottom-3 right-3 opacity-60" size={18} />
@@ -41,7 +41,7 @@ const stepInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard'];
         <p class="mt-8 max-w-[44ch] text-lg sm:text-xl">
           Colorbits screen prints, embroiders and heat-presses your logo onto t-shirts, hoodies, uniforms, caps and merch for businesses, clubs, schools, events and brands.
         </p>
-        <!-- Five overlapping swatches on the bottom edge, leading into the next pass. -->
+        {/* Five overlapping swatches on the bottom edge, leading into the next pass. */}
         <div class="mt-12 flex pb-0 lg:mt-auto lg:pt-12" aria-hidden="true">
           {['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'].map((ink, i) => (
             <span class:list={[ink, 'ink-multiply block h-12 w-16 sm:h-16 sm:w-24', i > 0 && '-ml-3 sm:-ml-5']} />
