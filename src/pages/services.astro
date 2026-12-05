@@ -3,20 +3,19 @@ import { ArrowRight } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
 import Section from '@/components/world/Section.astro';
 import InkHeadline from '@/components/world/InkHeadline.astro';
-import InkWaves from '@/components/world/InkWaves.astro';
+import MethodArt from '@/components/catalog/MethodArt.astro';
 import ColourBar from '@/components/world/ColourBar.astro';
 import { services } from '@/content/catalog';
 import { quoteHref } from '@/config/site';
 
-type Field = 'paper' | 'teal' | 'cotton' | 'navy' | 'mustard' | 'coral';
-// One pass per service: field, button ink, and the plate drawn beside the copy.
-const passes: Record<string, { field: Field; btn?: 'navy' | 'mustard'; ink: string }> = {
-  'screen-printing': { field: 'paper', ink: 'Teal · Coral · Mustard' },
-  embroidery: { field: 'teal', btn: 'navy', ink: 'Thread' },
-  'digital-transfers': { field: 'cotton', ink: 'Full colour' },
-  'bulk-screen-printing': { field: 'navy', btn: 'mustard', ink: 'Mustard × run' },
-  relabelling: { field: 'mustard', btn: 'navy', ink: 'Neck label' },
-  'custom-branded-merch': { field: 'coral', btn: 'navy', ink: 'Overprint' },
+const btnInk: Record<string, string | undefined> = { teal: 'navy', navy: 'mustard', coral: 'navy', orange: 'navy', mustard: 'navy' };
+const label: Record<string, string> = {
+  'screen-printing': 'One screen per colour',
+  embroidery: 'Satin stitch, close up',
+  'digital-transfers': 'Film printed in reverse',
+  'bulk-screen-printing': 'Same print, whole run',
+  relabelling: 'Inside-neck label',
+  'custom-branded-merch': 'Bags · stubbies · caps',
 };
 ---
 <Base
@@ -46,71 +45,29 @@ const passes: Record<string, { field: Field; btn?: 'navy' | 'mustard'; ink: stri
     </div>
   </Section>
 
+  {/* One full-bleed plate per method, alternating sides, each with the garment that method suits. */}
   {services.map((s, i) => {
-    const p = passes[s.slug];
     const flip = i % 2 === 1;
-    const dark = p.field === 'navy';
+    const dark = s.field === 'navy';
     return (
-      <Section field={p.field} id={s.slug} labelledby={`${s.slug}-h`} class="border-t-2 border-charcoal py-16 sm:py-24">
+      <Section field={s.field} id={s.slug} labelledby={`${s.slug}-h`} class="ink-plate overflow-hidden border-t-2 border-charcoal py-16 sm:py-24">
         <div class="grid items-center gap-12 lg:grid-cols-12">
-          <div class:list={['lg:col-span-7', flip && 'lg:order-2']}>
-            <h2 id={`${s.slug}-h`} class="text-[clamp(2.25rem,5vw,4.25rem)]">{s.name}</h2>
-            <p class="mt-6 max-w-[38ch] text-xl font-semibold leading-snug">{s.summary}</p>
-            <div class="mt-6 max-w-[62ch] space-y-4">
+          <div class:list={['lg:col-span-6', flip && 'lg:order-2']}>
+            <h2 id={`${s.slug}-h`} class="max-w-[12ch] text-[clamp(2.5rem,6.4vw,5.5rem)]">{s.name}</h2>
+            <p class="mt-6 max-w-[34ch] text-xl font-semibold leading-snug sm:text-2xl">{s.summary}</p>
+            <div class="mt-6 max-w-[58ch] space-y-4">
               {s.body.map((para) => <p>{para}</p>)}
             </div>
-            <a href={quoteHref} class="btn-ink mt-9" data-ink={p.btn}>
+            <a href={quoteHref} class="btn-ink mt-9" data-ink={btnInk[s.field]}>
               Get a quote<span class="sr-only"> for {s.name.toLowerCase()}</span> <ArrowRight className="size-4" aria-hidden="true" />
             </a>
           </div>
 
-          <figure class:list={['relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none', flip && 'lg:order-1']} aria-hidden="true">
-            <div class="relative aspect-square">
-              {s.slug === 'screen-printing' && (
-                <>
-                  <span class="ink-multiply absolute left-[6%] top-[8%] size-[58%] bg-teal" />
-                  <span class="ink-multiply absolute right-[6%] top-[22%] size-[58%] bg-coral" />
-                  <span class="ink-multiply absolute bottom-[4%] left-[22%] size-[58%] bg-mustard" />
-                </>
-              )}
-              {s.slug === 'embroidery' && (
-                <svg viewBox="0 0 200 200" class="size-full text-ink-deep" fill="none" stroke="currentColor">
-                  <path d="M20 112C66 62 132 58 182 98C130 150 70 160 20 112Z" stroke-width="3" stroke-dasharray="7 5" />
-                  <path d="M34 112C72 78 124 74 164 100" stroke-width="10" stroke-dasharray="2 2.5" />
-                  <path d="M44 120C80 140 118 138 152 112" stroke-width="10" stroke-dasharray="2 2.5" />
-                </svg>
-              )}
-              {s.slug === 'digital-transfers' && (
-                <>
-                  <span class="halftone absolute left-[4%] top-[6%] size-[62%] rounded-full [--dot:var(--color-teal)] [background-size:5px_5px]" />
-                  <span class="halftone ink-multiply absolute right-[4%] top-[18%] size-[62%] rounded-full [--dot:var(--color-coral)] [background-size:5px_5px]" />
-                  <span class="halftone ink-multiply absolute bottom-[2%] left-[20%] size-[62%] rounded-full [--dot:var(--color-mustard)] [background-size:5px_5px]" />
-                </>
-              )}
-              {s.slug === 'bulk-screen-printing' && (
-                <div class="grid size-full grid-cols-6 content-center gap-2">
-                  {Array.from({ length: 36 }, () => (
-                    <span class="relative block aspect-square">
-                      <span class="absolute inset-0 bg-mustard" />
-                      <span class="absolute inset-[30%] bg-coral" />
-                    </span>
-                  ))}
-                </div>
-              )}
-              {s.slug === 'relabelling' && (
-                <div class="absolute inset-[28%_6%] flex flex-col justify-between border-2 border-charcoal bg-paper p-6 text-charcoal">
-                  <p class="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-[850] leading-none [font-stretch:125%]">Your brand</p>
-                  <div class="space-y-1">
-                    <p class="sep-label">Size M</p>
-                    <p class="sep-label">Cold wash · Do not tumble dry</p>
-                  </div>
-                </div>
-              )}
-              {s.slug === 'custom-branded-merch' && <InkWaves class="absolute inset-0 size-full" />}
-            </div>
-            <figcaption class:list={['mt-4 flex items-center justify-between', dark ? 'text-paper' : '']}>
-              <span class="sep-label">{p.ink}</span>
-              <ColourBar multiply={p.field === 'paper' || p.field === 'cotton'} class:list={[dark ? 'text-paper' : 'text-current']} />
+          <figure class:list={['relative mx-auto w-full max-w-sm lg:col-span-6 lg:max-w-[34rem]', flip && 'lg:order-1']} aria-hidden="true">
+            <MethodArt slug={s.slug} />
+            <figcaption class="mt-4 flex items-center justify-between">
+              <span class="sep-label">{label[s.slug]}</span>
+              <ColourBar multiply={!dark && s.field !== 'teal'} class:list={[dark ? 'text-paper' : 'text-current']} />
             </figcaption>
           </figure>
         </div>

@@ -5,12 +5,17 @@ import Section from '@/components/world/Section.astro';
 import InkHeadline from '@/components/world/InkHeadline.astro';
 import Crosshair from '@/components/world/Crosshair.astro';
 import InkWaves from '@/components/world/InkWaves.astro';
+import Halftone from '@/components/world/Halftone.astro';
 import QuoteStarter from '@/components/quote/QuoteStarter';
-import { services, products } from '@/content/catalog';
+import LogoPreview from '@/components/preview/LogoPreview';
+import MethodArt from '@/components/catalog/MethodArt.astro';
+import { Garment, InkPrint } from '@/components/garments/Garment';
+import { services, products, INK } from '@/content/catalog';
 import { site, quoteHref } from '@/config/site';
 
-const rowInk = ['hover:bg-teal', 'hover:bg-coral', 'hover:bg-orange', 'hover:bg-mustard', 'hover:bg-teal', 'hover:bg-coral'];
-const chipInk = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal', 'bg-coral'];
+const knock = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
+const btnInk: Record<string, string | undefined> = { teal: 'navy', navy: 'mustard', coral: 'navy', orange: 'navy', mustard: 'navy' };
+const rack = products.filter((p) => p.art);
 
 const steps = [
   { title: 'Enquire', text: 'Send a quote request or give us a call. Tell us the product, a rough quantity and what you want on it.' },
@@ -33,18 +38,36 @@ const stepInks = ['bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal'];
           class="text-[clamp(2.75rem,7.4vw,6rem)]"
           lines={[{ text: 'Your logo,', ink: 'teal' }, { text: 'in every', ink: 'coral' }, { text: 'colour.', ink: 'mustard' }]}
         />
-        <p class="mt-6 max-w-[44ch] text-base sm:mt-8 sm:text-xl">
-          Colorbits screen prints, embroiders and heat-presses your logo onto t-shirts, hoodies, uniforms, caps and merch for businesses, clubs, schools, events and brands.
-        </p>
-        {/* Five overlapping swatches on the bottom edge, leading into the next pass. */}
-        <div class="mt-12 hidden pb-0 lg:mt-auto lg:flex lg:pt-12" aria-hidden="true">
-          {['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'].map((ink, i) => (
-            <span class:list={[ink, 'block h-16 w-24', ink === 'bg-teal' || ink === 'bg-navy' ? (i > 0 && 'ml-0.5') : ['ink-multiply', i > 1 && '-ml-10']]} />
-          ))}
+        <div class="mt-6 grid grid-cols-[minmax(0,1fr)_6.5rem] items-start gap-x-4 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_13rem] lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-x-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div class="flex h-full flex-col">
+            <p class="max-w-[44ch] text-base sm:text-xl lg:text-lg xl:text-xl">
+              Colorbits screen prints, embroiders and heat-presses your logo onto t-shirts, hoodies, uniforms, caps and merch for businesses, clubs, schools, events and brands.
+            </p>
+            {/* Five swatches on the bottom edge, leading into the next pass. Warm inks overprint;
+                where teal or navy butt a warm ink, the later chip carries a trap. */}
+            <div class="hidden lg:mt-auto lg:flex lg:pt-12" aria-hidden="true">
+              {['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'].map((ink, i, all) => {
+                const trap = i > 0 && knock(ink) !== knock(all[i - 1]);
+                return (
+                  <span
+                    class:list={[ink, 'block h-16 w-24', trap ? 'ink-trap ink-trap-l -ml-[1.5px]' : i > 0 && 'ink-multiply -ml-10']}
+                    style={trap ? `--trap-ink:var(--color-${ink.slice(3)})` : undefined}
+                  />
+                );
+              })}
+            </div>
+          </div>
+          {/* The subject at a glance: a printed tee, with a tote behind and a cap in front (desktop). */}
+          <div class="relative lg:-mr-4 lg:-mt-6" aria-hidden="true">
+            <div class="absolute inset-[-6%_-4%_10%] max-lg:hidden"><Halftone ink="coral" direction="radial" from={0.6} to={0} cell={9} /></div>
+            <Garment kind="tote" fabric="natural" className="absolute -left-[30%] top-[38%] w-[58%] -rotate-6 max-lg:hidden"><InkPrint variant="waves" /></Garment>
+            <Garment kind="tee" fabric="white" className="relative block w-full"><InkPrint variant="type" label="YOUR LOGO" inks={[INK.navy, INK.coral, INK.mustard]} /></Garment>
+            <Garment kind="cap" fabric="navy" className="absolute -bottom-[14%] -right-[6%] w-[56%] rotate-3 max-lg:hidden"><InkPrint variant="badge" label="CREW" inks={[INK.mustard, INK.teal, INK.coral]} /></Garment>
+          </div>
         </div>
       </div>
 
-      <div class="relative -mx-5 bg-navy px-5 py-8 sm:py-10 text-paper sm:mx-0 sm:px-10 lg:col-span-5 lg:mb-0 lg:self-start">
+      <div class="relative z-10 -mx-5 bg-navy px-5 py-8 sm:py-10 text-paper sm:mx-0 sm:px-10 lg:col-span-5 lg:mb-0 lg:self-start">
         <Crosshair class="absolute right-3 top-3 text-paper/70" size={18} />
         <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] text-paper">Start a free quote</h2>
         <p class="mt-3 hidden max-w-[36ch] text-paper/90 sm:block">Pick a product and a rough quantity. You'll add the details on the next page.</p>
@@ -63,29 +86,40 @@ const stepInks = ['bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal'];
   </Section>
 
 
-  <Section field="paper" class="py-20 sm:py-28" labelledby="services-h">
+  <Section field="paper" class="pb-12 pt-20 sm:pb-16 sm:pt-28" labelledby="services-h">
     <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-      <h2 id="services-h" class="text-[clamp(2.25rem,5vw,4rem)] lg:col-span-7">Six ways to put your mark on it</h2>
-      <p class="max-w-[46ch] lg:col-span-5">Each method suits different artwork, fabrics and quantities. We'll recommend the right one for your job.</p>
+      <h2 id="services-h" class="text-[clamp(2.5rem,6.4vw,5.5rem)] lg:col-span-8">Six ways to put your mark on it</h2>
+      <p class="max-w-[40ch] lg:col-span-4">Each method suits different artwork, fabrics and quantities. We'll recommend the right one for your job.</p>
     </div>
-    <ul class="mt-12 border-t-2 border-charcoal">
-      {services.map((s, i) => (
-        <li class="border-b-2 border-charcoal">
-          <a href={`/services#${s.slug}`} class:list={['group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 px-2 py-5 sm:gap-x-6 sm:px-4 sm:py-6 md:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1fr)_auto]', rowInk[i]]}>
-            <span class:list={[chipInk[i], 'block size-5 sm:size-7']} aria-hidden="true" />
-            <span class="font-display text-[clamp(1.5rem,3.4vw,2.75rem)] font-[850] leading-none [font-stretch:125%]">{s.name}</span>
-            <span class="col-start-2 row-start-2 max-w-[48ch] text-base md:col-start-3 md:row-start-1">{s.summary}</span>
-            <ArrowRight className="size-6 transition-transform group-hover:translate-x-1 max-md:col-start-3 max-md:row-start-1" aria-hidden="true" />
-          </a>
-        </li>
-      ))}
-    </ul>
   </Section>
 
-  <Section field="mustard" class="py-20 sm:py-28" labelledby="products-h">
-    <div class="halftone pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-25 [--dot:var(--color-charcoal)] max-md:hidden" aria-hidden="true" />
+  {/* One full-bleed plate per method: the garment it suits, decorated that way, alternating sides. */}
+  {services.map((s, i) => (
+    <Section field={s.field} labelledby={`svc-${s.slug}`} class="ink-plate overflow-hidden border-t-2 border-charcoal py-14 sm:py-20">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class:list={['lg:col-span-6', i % 2 === 1 && 'lg:order-2']}>
+          <h3 id={`svc-${s.slug}`} class="max-w-[12ch] text-[clamp(2.5rem,6vw,5rem)]">{s.name}</h3>
+          <p class="mt-6 max-w-[38ch] text-lg sm:text-xl">{s.summary}</p>
+          <a href={`/services#${s.slug}`} class="btn-ink mt-9" data-ink={btnInk[s.field]}>
+            How it works<span class="sr-only">: {s.name.toLowerCase()}</span> <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+        <MethodArt slug={s.slug} class:list={['mx-auto w-full max-w-sm lg:col-span-6 lg:max-w-[32rem]', i % 2 === 1 && 'lg:order-1']} />
+      </div>
+    </Section>
+  ))}
+
+  <Section field="paper" class="border-t-2 border-charcoal py-20 sm:py-28" labelledby="preview-h">
+    <h2 id="preview-h" class="max-w-[14ch] text-[clamp(2.5rem,6.4vw,5.5rem)]">See your logo on it</h2>
+    <div class="mt-10 sm:mt-14">
+      <LogoPreview client:visible />
+    </div>
+  </Section>
+
+  <Section field="mustard" class="ink-plate overflow-hidden border-t-2 border-charcoal pb-0 pt-20 sm:pt-28" labelledby="products-h">
+    <div class="absolute inset-x-0 bottom-0 h-56 sm:h-64" aria-hidden="true"><Halftone ink="navy" direction="y" from={0} to={0.55} /></div>
     <div class="relative">
-      <h2 id="products-h" class="max-w-[16ch] text-[clamp(2.25rem,5vw,4rem)]">Tees, caps, totes and plenty more</h2>
+      <h2 id="products-h" class="max-w-[16ch] text-[clamp(2.5rem,6.4vw,5.5rem)]">Tees, caps, totes and plenty more</h2>
       <ul class="mt-12 flex flex-wrap items-baseline gap-x-3 gap-y-3 sm:gap-x-5">
         {products.map((p) => (
           <li class="flex items-center gap-3 sm:gap-4">
@@ -95,19 +129,33 @@ const stepInks = ['bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal'];
         ))}
       </ul>
       <a href="/products" class="btn-ink mt-14" data-ink="navy">See all products <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+      {/* The rack: every garment we decorate, hems on the bottom edge of the plate. */}
+      <div class="mt-16 grid grid-cols-4 items-end gap-x-2 sm:grid-cols-7 sm:gap-x-3" aria-hidden="true">
+        {rack.map((p, i) => p.art && (
+          <Garment kind={p.art.kind} fabric={p.art.fabric} className={`-mb-[6%] block w-full ${i > 3 ? 'max-sm:hidden' : ''}`}>
+            <InkPrint variant={p.art.print} label={p.art.label} inks={p.art.inks} />
+          </Garment>
+        ))}
+      </div>
     </div>
   </Section>
 
-  <Section field="cotton" class="py-20 sm:py-28" labelledby="how-h">
-    <h2 id="how-h" class="max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)]">From idea to order, pass by pass</h2>
+  <Section field="cotton" class="border-t-2 border-charcoal py-20 sm:py-28" labelledby="how-h">
+    <h2 id="how-h" class="max-w-[18ch] text-[clamp(2.5rem,6.4vw,5.5rem)]">From idea to order, pass by pass</h2>
     <ol class="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
       <span class="absolute left-0 right-0 top-[3.9375rem] hidden h-0.5 bg-charcoal md:block" aria-hidden="true" />
       {steps.map((step, i) => (
         <li class="relative">
           <div class="flex h-12 items-end" aria-hidden="true">
-            {stepInks.slice(0, i + 1).map((ink, j) => (
-              <span class:list={[ink, 'ink-multiply block size-10', j > 0 && (ink === 'bg-teal' ? 'ml-0.5' : '-ml-5')]} />
-            ))}
+            {stepInks.slice(0, i + 1).map((ink, j, all) => {
+              const trap = j > 0 && knock(ink) !== knock(all[j - 1]);
+              return (
+                <span
+                  class:list={[ink, 'block size-10', trap ? 'ink-trap ink-trap-l -ml-[1.5px]' : ['ink-multiply', j > 0 && '-ml-5']]}
+                  style={trap ? `--trap-ink:var(--color-${ink.slice(3)})` : undefined}
+                />
+              );
+            })}
           </div>
           <Crosshair class="relative my-1.5 hidden bg-cotton md:block" size={18} />
           <h3 class="mt-4 text-2xl md:mt-3">{step.title}</h3>
@@ -120,7 +168,7 @@ const stepInks = ['bg-coral', 'bg-orange', 'bg-mustard', 'bg-teal'];
   <Section field="coral" class="overflow-hidden py-20 sm:py-28" labelledby="cta-h">
     <InkWaves class="pointer-events-none absolute -right-24 top-1/2 w-[44rem] -translate-y-1/2 max-w-none max-lg:hidden" multiply={false} />
     <div class="relative max-w-2xl">
-      <h2 id="cta-h" class="text-[clamp(2.5rem,6vw,5rem)]">Got a job in mind?</h2>
+      <h2 id="cta-h" class="text-[clamp(2.75rem,7.4vw,6rem)]">Got a job in mind?</h2>
       <p class="mt-6 max-w-[44ch] text-lg">Tell us what you need and roughly how many. We'll check your artwork and come back with a free quote.</p>
       <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
         <a href={quoteHref} class="btn-ink" data-ink="navy">Get a free quote <ArrowRight className="size-4" aria-hidden="true" /></a>

@@ -1,22 +1,33 @@
 import type { PRODUCT_TYPES } from '@/lib/quote-schema';
+import type { Fabric, GarmentKind } from '@/components/garments/Garment';
 import { quoteHref } from '@/config/site';
 
 // Catalog copy for Home, Services and Products. Written fresh; describes methods, not promises.
 // Never add prices, minimums, turnaround, machine specs, delivery areas or customer names here
 // without the client's sign-off.
 
-export type Service = { slug: string; name: string; summary: string; body: string[] };
+export type Field = 'paper' | 'cotton' | 'teal' | 'coral' | 'orange' | 'mustard' | 'navy';
+export const INK = { teal: '#40a19a', coral: '#ea7a6c', orange: '#efa54e', mustard: '#dea436', navy: '#21435f' } as const;
+// Halftone ink that reads on each field: teal and navy knock out, warm dots only multiply onto warm fields.
+export const toneInk = { paper: 'teal', cotton: 'teal', teal: 'navy', coral: 'navy', orange: 'coral', mustard: 'navy', navy: 'teal' } as const satisfies Record<Field, keyof typeof INK>;
+// Which garment illustrates an item, and the print on it. Labels stay generic: never a real company.
+export type Art = { kind: GarmentKind; fabric: Fabric; print: 'waves' | 'type' | 'badge'; label?: string; inks?: string[] };
+
+export type Service = { slug: string; name: string; summary: string; body: string[]; field: Field };
 export type Product = {
   slug: string;
   name: string;
   summary: string;
   examples: string[];
   quoteProduct?: (typeof PRODUCT_TYPES)[number];
+  /** Products without a garment (stationery, promo, placement) get a drawn treatment on the page. */
+  art?: Art;
 };
 
 export const services: Service[] = [
   {
     slug: 'screen-printing',
+    field: 'teal',
     name: 'Screen printing',
     summary: 'Ink pushed through a mesh screen, one colour at a time, for a bold, solid print that lasts.',
     body: [
@@ -27,6 +38,7 @@ export const services: Service[] = [
   },
   {
     slug: 'embroidery',
+    field: 'navy',
     name: 'Embroidery',
     summary: 'Your logo stitched in thread for a raised, textured finish that looks sharp and wears well.',
     body: [
@@ -37,6 +49,7 @@ export const services: Service[] = [
   },
   {
     slug: 'digital-transfers',
+    field: 'coral',
     name: 'Digital transfers',
     summary: 'Full-colour artwork printed onto film and heat-pressed onto the garment.',
     body: [
@@ -47,6 +60,7 @@ export const services: Service[] = [
   },
   {
     slug: 'bulk-screen-printing',
+    field: 'orange',
     name: 'Bulk screen printing',
     summary: 'Large runs of the same design, printed consistently from the first garment to the last.',
     body: [
@@ -57,6 +71,7 @@ export const services: Service[] = [
   },
   {
     slug: 'relabelling',
+    field: 'cotton',
     name: 'Relabelling',
     summary: 'Swap the maker’s label for your own so the garment carries your brand, inside and out.',
     body: [
@@ -67,6 +82,7 @@ export const services: Service[] = [
   },
   {
     slug: 'custom-branded-merch',
+    field: 'mustard',
     name: 'Custom branded merch',
     summary: 'Branded extras beyond apparel: bags, stubby holders, stationery and giveaways.',
     body: [
@@ -84,6 +100,7 @@ export const products: Product[] = [
     summary: 'The everyday canvas for your logo, from staff tees to event shirts and merch drops.',
     examples: ['Crew necks and V-necks', 'Long sleeves', 'Fitted and relaxed cuts', 'Kids’ sizes', 'Organic and heavyweight blanks'],
     quoteProduct: 'T-shirts',
+    art: { kind: 'tee', fabric: 'white', print: 'type', label: 'YOUR LOGO', inks: [INK.navy, INK.coral, INK.mustard] },
   },
   {
     slug: 'hoodies-crewnecks',
@@ -91,6 +108,7 @@ export const products: Product[] = [
     summary: 'Warm layers for teams, schools and brands, with plenty of room for front and back prints.',
     examples: ['Pullover hoodies', 'Zip hoodies', 'Crewneck sweatshirts', 'Leavers’ and team jumpers'],
     quoteProduct: 'Hoodies / Crewnecks',
+    art: { kind: 'hoodie', fabric: 'heather', print: 'badge', label: 'TEAM NAME' },
   },
   {
     slug: 'polos-corporate',
@@ -98,6 +116,7 @@ export const products: Product[] = [
     summary: 'Neat, professional pieces for front-of-house staff, with an embroidered logo on the chest.',
     examples: ['Polo shirts', 'Business shirts', 'Knitwear', 'Soft-shell jackets and vests'],
     quoteProduct: 'Polos / Corporate wear',
+    art: { kind: 'polo', fabric: 'navy', print: 'badge', label: 'TEAM NAME', inks: [INK.teal, INK.mustard, INK.coral] },
   },
   {
     slug: 'uniforms-workwear',
@@ -105,6 +124,7 @@ export const products: Product[] = [
     summary: 'Hard-wearing gear for trades and crews, branded so your team is easy to spot on site.',
     examples: ['Work shirts and drill', 'Hi-vis shirts and vests', 'Jackets', 'Hospitality aprons'],
     quoteProduct: 'Uniforms & Workwear / Hi-vis',
+    art: { kind: 'workwear', fabric: 'hivis', print: 'type', label: 'CREW', inks: [INK.navy, INK.teal] },
   },
   {
     slug: 'headwear',
@@ -112,6 +132,7 @@ export const products: Product[] = [
     summary: 'Caps, bucket hats and beanies, usually embroidered for a clean, raised logo.',
     examples: ['Baseball and trucker caps', 'Bucket hats', 'Beanies', 'Visors'],
     quoteProduct: 'Hats / Caps / Beanies',
+    art: { kind: 'cap', fabric: 'navy', print: 'waves' },
   },
   {
     slug: 'tote-bags',
@@ -119,6 +140,7 @@ export const products: Product[] = [
     summary: 'Reusable bags that carry your brand around town long after the event is over.',
     examples: ['Cotton and canvas totes', 'Shopping bags', 'Drawstring bags'],
     quoteProduct: 'Tote bags',
+    art: { kind: 'tote', fabric: 'natural', print: 'type', label: 'YOUR LOGO', inks: [INK.navy, INK.coral] },
   },
   {
     slug: 'stubby-holders',
@@ -126,6 +148,7 @@ export const products: Product[] = [
     summary: 'A proper Aussie giveaway for clubs, weddings, buck’s parties and work functions.',
     examples: ['Neoprene stubby holders', 'Can coolers', 'Full-colour wraparound designs'],
     quoteProduct: 'Stubby holders',
+    art: { kind: 'stubby', fabric: 'black', print: 'waves' },
   },
   {
     slug: 'stationery',
@@ -148,6 +171,13 @@ export const products: Product[] = [
     examples: ['Left chest', 'Front centre', 'Full back', 'Sleeve', 'Back of neck', 'Cap front and side'],
   },
 ];
+
+// Header art per blog post, keyed by post id.
+export const postArt: Record<string, Art & { field: Field }> = {
+  'screen-printing-vs-embroidery-vs-transfers': { field: 'mustard', kind: 'polo', fabric: 'white', print: 'badge', label: 'TEAM NAME' },
+  'preparing-artwork-for-printing': { field: 'coral', kind: 'tote', fabric: 'natural', print: 'waves' },
+  'choosing-garments-for-team-uniforms': { field: 'teal', kind: 'workwear', fabric: 'hivis', print: 'type', label: 'CREW', inks: [INK.navy, INK.coral] },
+};
 
 export const quoteLink = (p: { quoteProduct?: string }) =>
   p.quoteProduct ? `/contact?product=${encodeURIComponent(p.quoteProduct)}#quote` : quoteHref;

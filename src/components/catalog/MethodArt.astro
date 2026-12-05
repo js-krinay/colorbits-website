@@ -1,0 +1,86 @@
+---
+// One decoration method, drawn honestly: the garment it suits, decorated the way that
+// method decorates it, beside the thing that makes it (screens, thread, film, a run).
+// Used on Home and Services. Sits on its service's field (see catalog `field`).
+import { Garment, InkPrint } from '@/components/garments/Garment';
+import Halftone from '@/components/world/Halftone.astro';
+import { INK, services, toneInk } from '@/content/catalog';
+
+interface Props { slug: string; class?: string }
+const { slug, class: cls = '' } = Astro.props;
+const field = services.find((s) => s.slug === slug)?.field ?? 'paper';
+const { coral, mustard, navy } = INK;
+// Satin stitches: a thick stroke broken into short bars across its path.
+const satin = { 'stroke-dasharray': '2.2 1.4', fill: 'none' };
+---
+<div class:list={['relative aspect-square', cls]} aria-hidden="true">
+  <div class="absolute inset-[4%]"><Halftone ink={toneInk[field]} direction="radial" from={0.55} to={0} cell={8} /></div>
+
+  {slug === 'screen-printing' && (
+    <>
+      {/* One screen per colour, laid down pass after pass. */}
+      <div class="absolute left-0 top-[12%] flex w-[22%] flex-col gap-3">
+        {[navy, coral, mustard].map((ink) => (
+          <span class="block aspect-square border-[3px] border-ink-deep bg-paper p-[16%]"><span class="block size-full" style={`background:${ink}`} /></span>
+        ))}
+      </div>
+      <Garment kind="tee" fabric="white" className="absolute right-0 top-[2%] w-[76%]"><InkPrint variant="type" label="YOUR LOGO" inks={[navy, coral, mustard]} /></Garment>
+    </>
+  )}
+
+  {slug === 'embroidery' && (
+    <>
+      <Garment kind="polo" fabric="white" className="absolute right-0 top-0 w-[82%]"><InkPrint variant="badge" label="TEAM NAME" /></Garment>
+      {/* The chest badge under a loupe: satin stitches and a running-stitch outline. */}
+      <svg viewBox="0 0 200 200" class="absolute bottom-[2%] left-0 w-[48%] rounded-full border-[3px] border-ink-deep bg-paper">
+        <circle cx="100" cy="100" r="74" stroke={navy} stroke-width="26" {...satin} />
+        <circle cx="100" cy="100" r="46" stroke={coral} stroke-width="22" {...satin} />
+        <circle cx="100" cy="100" r="22" stroke={mustard} stroke-width="26" {...satin} />
+        <circle cx="100" cy="100" r="90" stroke="#303034" stroke-width="2" stroke-dasharray="7 5" fill="none" />
+      </svg>
+    </>
+  )}
+
+  {slug === 'digital-transfers' && (
+    <>
+      {/* The film is printed mirror-image in full colour, then pressed face down. */}
+      <div class="absolute left-0 top-[4%] w-[46%] -rotate-6 border-2 border-ink-deep bg-paper p-[6%]">
+        <svg viewBox="0 0 100 100" class="block w-full -scale-x-100"><InkPrint variant="waves" /></svg>
+      </div>
+      <Garment kind="tee" fabric="black" className="absolute bottom-0 right-0 w-[72%]"><InkPrint variant="waves" /></Garment>
+    </>
+  )}
+
+  {slug === 'bulk-screen-printing' && (
+    <>
+      {/* The same print from the first garment to the last. */}
+      {[0, 1, 2].map((i) => (
+        <Garment kind="tee" fabric="white" className={`absolute w-[64%] ${['left-0 top-0', 'left-[18%] top-[9%]', 'left-[36%] top-[18%]'][i]}`}>
+          <InkPrint variant="type" label="CREW" inks={[navy, coral]} />
+        </Garment>
+      ))}
+    </>
+  )}
+
+  {slug === 'relabelling' && (
+    <>
+      <Garment kind="tee" fabric="black" className="absolute bottom-0 left-0 w-[76%]" />
+      {/* The inside-neck label, pulled out at full size. */}
+      <div class="absolute right-0 top-[6%] flex aspect-[5/4] w-[54%] rotate-3 flex-col justify-between border-2 border-charcoal bg-paper p-[5%] text-charcoal">
+        <p class="font-display text-[clamp(1.25rem,3.2vw,2.25rem)] font-[850] leading-none [font-stretch:125%]">Your brand</p>
+        <div class="space-y-1">
+          <p class="sep-label">Size M</p>
+          <p class="sep-label">Cold wash</p>
+        </div>
+      </div>
+    </>
+  )}
+
+  {slug === 'custom-branded-merch' && (
+    <>
+      <Garment kind="tote" fabric="natural" className="absolute left-0 top-0 w-[56%]"><InkPrint variant="type" label="YOUR LOGO" inks={[navy, coral]} /></Garment>
+      <Garment kind="stubby" fabric="navy" className="absolute right-0 top-[14%] w-[42%]"><InkPrint variant="waves" /></Garment>
+      <Garment kind="cap" fabric="white" className="absolute bottom-0 left-[22%] w-[54%]"><InkPrint variant="badge" label="TEAM NAME" /></Garment>
+    </>
+  )}
+</div>

@@ -18,7 +18,7 @@ const details = [
   title="Get a free quote"
   description="Tell Colorbits Australia what you need printed, embroidered or transferred and we'll come back with a quote. Or call us."
 >
-  <Section field="paper" class="pb-12 pt-14 sm:pb-16 sm:pt-20">
+  <Section field="teal" class="ink-plate pb-12 pt-14 sm:pb-16 sm:pt-20">
     <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
         <InkHeadline
@@ -26,7 +26,7 @@ const details = [
           lines={[{ text: 'Get a free', ink: 'mustard' }, { text: 'quote.', ink: 'coral' }]}
         />
       </div>
-      <p class="max-w-[42ch] text-lg lg:col-span-5">
+      <p class="max-w-[42ch] text-lg sm:text-xl lg:col-span-5">
         Tell us what you're printing on, how many you need and how you'd like it decorated. We only need your details, the product and a rough quantity. Everything else helps us price it closer.
       </p>
     </div>
@@ -63,7 +63,7 @@ const details = [
           {details.map((d) => (
             <div class="grid gap-2 border-t-2 border-paper/40 pt-4">
               <dt class="sep-label">{d.label}</dt>
-              <dd class="font-display text-xl font-[800] [font-stretch:112%] [overflow-wrap:anywhere] sm:text-2xl lg:text-lg xl:text-2xl">
+              <dd class="font-display text-xl font-[800] [font-stretch:112%] [overflow-wrap:anywhere] sm:text-2xl lg:text-lg xl:text-xl">
                 {d.href ? <a href={d.href} class="underline decoration-paper/40 hover:decoration-paper focus-visible:outline-paper">{d.value}</a> : d.value}
               </dd>
             </div>

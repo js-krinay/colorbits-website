@@ -4,6 +4,9 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Section from '@/components/world/Section.astro';
 import ColourBar from '@/components/world/ColourBar.astro';
+import Halftone from '@/components/world/Halftone.astro';
+import { Garment, InkPrint } from '@/components/garments/Garment';
+import { postArt, toneInk } from '@/content/catalog';
 import { site, quoteHref } from '@/config/site';
 
 export async function getStaticPaths() {
@@ -38,28 +41,42 @@ const ld = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
 };
 const inks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
+const art = postArt[post.id] ?? { field: 'teal', kind: 'tee', fabric: 'white', print: 'waves' } as const;
+// Warm chips only overprint onto a warm field.
+const multiply = art.field !== 'teal' && art.field !== 'navy';
 ---
 <Base title={title} description={description}>
   <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
 
   <article>
-    <Section field="paper" class="pb-10 pt-12 sm:pt-16">
-      <a href="/blog" class="sep-label inline-flex items-center gap-2 py-2 text-charcoal no-underline hover:underline">
-        <ArrowLeft className="size-4" aria-hidden="true" /> All guides
-      </a>
-      <h1 class="mt-6 max-w-[22ch] text-[clamp(2.25rem,5.4vw,4.5rem)]">{title}</h1>
-      <p class="mt-6 max-w-[52ch] text-xl font-semibold leading-snug">{description}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <ColourBar />
-        <p class="sep-label tabular-nums">
-          <time datetime={iso(pubDate)}>{fmt.format(pubDate)}</time>
-          {updatedDate && <> · Updated <time datetime={iso(updatedDate)}>{fmt.format(updatedDate)}</time></>}
-        </p>
+    <Section field={art.field} class="ink-plate overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-16">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-8">
+          <a href="/blog" class="sep-label inline-flex items-center gap-2 py-2 no-underline hover:underline">
+            <ArrowLeft className="size-4" aria-hidden="true" /> All guides
+          </a>
+          <h1 class="mt-6 max-w-[20ch] text-[clamp(2.5rem,6vw,5rem)]">{title}</h1>
+          <p class="mt-6 max-w-[48ch] text-xl font-semibold leading-snug">{description}</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ColourBar multiply={multiply} class="text-current" />
+            <p class="sep-label tabular-nums">
+              <time datetime={iso(pubDate)}>{fmt.format(pubDate)}</time>
+              {updatedDate && <> · Updated <time datetime={iso(updatedDate)}>{fmt.format(updatedDate)}</time></>}
+            </p>
+          </div>
+        </div>
+        {/* The garment the guide is about, on its own graded plate. */}
+        <div class="relative mx-auto aspect-square w-full max-w-[16rem] sm:max-w-xs lg:col-span-4 lg:max-w-none" aria-hidden="true">
+          <Halftone ink={toneInk[art.field]} direction="radial" from={0.6} to={0} cell={8} />
+          <Garment kind={art.kind} fabric={art.fabric} className="absolute inset-x-[8%] top-[4%] w-[84%]">
+            <InkPrint variant={art.print} label={art.label} inks={art.inks} />
+          </Garment>
+        </div>
       </div>
     </Section>
 
     <Section field="paper" class="pb-20 sm:pb-24" marks={false}>
-      <div class="post-body max-w-[68ch] border-t-2 border-charcoal pt-4">
+      <div class="post-body max-w-[68ch] pt-12 sm:pt-16">
         <Content />
       </div>
     </Section>

@@ -3,14 +3,19 @@ import { ArrowRight, Phone } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
 import Section from '@/components/world/Section.astro';
 import InkHeadline from '@/components/world/InkHeadline.astro';
-import InkWaves from '@/components/world/InkWaves.astro';
 import ColourBar from '@/components/world/ColourBar.astro';
+import Halftone from '@/components/world/Halftone.astro';
+import { Garment, InkPrint } from '@/components/garments/Garment';
 import { about } from '@/content/about';
+import { products } from '@/content/catalog';
 import { site, quoteHref } from '@/config/site';
 
 const { approach, printOn, cta } = about;
 const inkBg = { teal: 'bg-teal', coral: 'bg-coral', orange: 'bg-orange', mustard: 'bg-mustard', navy: 'bg-navy' };
 const chipInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
+const rack = products.filter((p) => p.art);
+// Teal and navy knock out, so they print last, over the warm ink rather than multiplied into it.
+const cool = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
 ---
 <Base title="About" description={about.description}>
   <Section class="pb-16 pt-16 sm:pb-24 sm:pt-24">
@@ -26,19 +31,20 @@ const chipInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
     <ColourBar class="mt-14 sm:mt-20" />
   </Section>
 
-  <Section field="cotton" class="py-20 sm:py-28" labelledby="approach-heading">
+  <Section field="orange" class="ink-plate border-t-2 border-charcoal py-20 sm:py-28" labelledby="approach-heading">
     <div class="grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 id="approach-heading" class="text-[clamp(2rem,4.5vw,3.25rem)]">{approach.heading}</h2>
+        <h2 id="approach-heading" class="text-[clamp(2.5rem,5.6vw,4.5rem)]">{approach.heading}</h2>
         <p class="mt-4 max-w-[32ch] text-lg">{approach.lead}</p>
       </div>
       <ol class="lg:col-span-8">
         {approach.points.map((point, i) => (
           <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-5 border-t-2 border-charcoal py-8 last:border-b-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-x-8">
-            {/* Two passes overprinting, offset like the logo's waves. */}
-            <span class="relative mt-1 block size-12 sm:size-16" aria-hidden="true">
-              <span class:list={['ink-multiply absolute left-0 top-0 block size-9 sm:size-12', inkBg[point.ink]]} />
-              <span class:list={['ink-multiply absolute bottom-0 right-0 block size-9 sm:size-12', chipInks[(i + 3) % 5]]} />
+            {/* Two passes overprinting on a paper swatch, offset like the logo's waves. */}
+            <span class="relative mt-1 block size-12 bg-paper outline-[6px] outline-paper sm:size-16" aria-hidden="true">
+              {[inkBg[point.ink], chipInks[(i + 3) % 5]].sort((a, b) => +cool(a) - +cool(b)).map((ink, j) => (
+                <span class:list={['ink-multiply absolute block size-9 sm:size-12', j ? 'bottom-0 right-0' : 'left-0 top-0', ink]} />
+              ))}
             </span>
             <div>
               <h3 class="text-[clamp(1.4rem,2.6vw,2rem)]">{point.title}</h3>
@@ -50,11 +56,21 @@ const chipInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
     </div>
   </Section>
 
-  <Section class="overflow-hidden py-20 sm:py-28" labelledby="print-on-heading">
-    <InkWaves class="mx-auto block h-auto w-[135%] max-w-none -translate-x-[13%] sm:w-full sm:translate-x-0" />
+  <Section field="cotton" class="ink-plate overflow-hidden border-t-2 border-charcoal py-20 sm:py-28" labelledby="print-on-heading">
+    {/* The rack: everything we decorate, hung on one rail. */}
+    <div class="relative" aria-hidden="true">
+      <span class="absolute inset-x-0 top-0 block h-0.5 bg-charcoal" />
+      <div class="grid grid-cols-4 items-start gap-x-2 pt-4 sm:grid-cols-7 sm:gap-x-4">
+        {rack.map((p, i) => p.art && (
+          <Garment kind={p.art.kind} fabric={p.art.fabric} className={`block w-full ${i > 3 ? 'max-sm:hidden' : ''}`}>
+            <InkPrint variant={p.art.print} label={p.art.label} inks={p.art.inks} />
+          </Garment>
+        ))}
+      </div>
+    </div>
     <div class="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 id="print-on-heading" class="text-[clamp(2rem,4.5vw,3.25rem)]">{printOn.heading}</h2>
+        <h2 id="print-on-heading" class="text-[clamp(2.5rem,5.6vw,4.5rem)]">{printOn.heading}</h2>
         <p class="mt-4 max-w-[34ch] text-lg">{printOn.lead}</p>
         <a href="/products" class="mt-6 inline-flex items-center gap-2 font-semibold underline">
           See every product <ArrowRight className="size-4" aria-hidden="true" />
@@ -71,10 +87,10 @@ const chipInks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
     </div>
   </Section>
 
-  <Section field="mustard" class="overflow-hidden py-20 sm:py-28" labelledby="cta-heading">
-    <span class="halftone pointer-events-none absolute -right-10 bottom-0 top-0 hidden w-[38%] opacity-25 [--dot:var(--color-navy)] md:block" aria-hidden="true" />
+  <Section field="mustard" class="ink-plate overflow-hidden border-t-2 border-charcoal py-20 sm:py-28" labelledby="cta-heading">
+    <div class="absolute inset-y-0 right-0 hidden w-[36%] lg:block" aria-hidden="true"><Halftone ink="navy" direction="x" from={0} to={0.6} /></div>
     <div class="relative max-w-3xl">
-      <h2 id="cta-heading" class="text-[clamp(2.25rem,6vw,4.5rem)]">{cta.heading}</h2>
+      <h2 id="cta-heading" class="text-[clamp(2.75rem,7.4vw,6rem)]">{cta.heading}</h2>
       <p class="mt-5 max-w-[48ch] text-lg">{cta.body}</p>
       <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
         <a href={quoteHref} class="btn-ink" data-ink="navy">{cta.button}</a>
