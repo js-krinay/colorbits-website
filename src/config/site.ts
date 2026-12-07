@@ -4,7 +4,7 @@ export const site = {
   name: 'Colorbits Australia',
   url: 'https://colorbits.com.au',
   // false = staging: pages carry noindex and robots.txt disallows crawling.
-  launched: false,
+  launched: true,
   phone: '+61 450 577 747',
   phoneHref: 'tel:+61450577747',
   email: 'info@colorbits.com.au' as string | null,
