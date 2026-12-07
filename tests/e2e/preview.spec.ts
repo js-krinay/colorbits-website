@@ -82,3 +82,22 @@ test('quote this links to contact with the mapped product', async ({ page }) => 
   expect(url.searchParams.get('method')).toBe('Embroidery');
   expect(url.searchParams.get('colours')).toBe('3');
 });
+
+test('quote this carries every preview choice into the quote form', async ({ page }) => {
+  await openPreview(page);
+  await pick(page, 'Hoodie');
+  await pick(page, 'Navy');
+  await pick(page, 'Embroidery');
+
+  await page.getByRole('link', { name: 'Quote this' }).click();
+  await page.waitForURL(/\/contact\?.*#quote$/);
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+
+  await expect(page.getByLabel('Product', { exact: true })).toHaveText('Hoodies / Crewnecks');
+  await expect(page.getByLabel(/Decoration method/)).toHaveText('Embroidery');
+  await expect(page.getByRole('checkbox', { name: 'Front centre' })).toBeChecked();
+  const message = page.getByLabel(/Message/);
+  await expect(message).toHaveValue(/Navy hoodie, embroidered in 3 thread colours/);
+  await expect(message).toHaveValue(/Coral, Mustard, Navy/);
+  await expect(message).toHaveValue(/"YOUR LOGO" in the type style/);
+});

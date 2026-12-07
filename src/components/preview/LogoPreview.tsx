@@ -111,10 +111,24 @@ export default function LogoPreview(): JSX.Element {
   const meth = METHODS.find((m) => m.id === method)!;
   const status = `${FABRIC_NAMES[fabric]} ${garment.noun}, ${meth.phrase(inks.length)}`;
 
+  const inkNames = INKS.filter((i) => inks.includes(i.hex)).map((i) => i.name);
+  const artwork = upload
+    ? `my own file "${upload.name}" (I'll email it to you)`
+    : variant === 'waves'
+      ? 'the demo waves design'
+      : `"${label.trim() || 'YOUR LOGO'}" in the ${variant} style`;
+  // Everything chosen in the preview, carried to the quote form's Message box.
+  const notes = [
+    `From the logo preview: ${FABRIC_NAMES[fabric]} ${garment.noun}, ${meth.phrase(inks.length)}.`,
+    `${upload ? 'Ink colours picked' : 'Inks'}: ${inkNames.join(', ')}.`,
+    `Artwork: ${artwork}.`,
+  ].join('\n');
   const quote = new URLSearchParams({
     product: garment.product,
     method: meth.value,
     colours: upload ? 'Not sure' : COLOUR_COUNTS[Math.min(inks.length, 4) - 1],
+    placement: kind === 'polo' || kind === 'workwear' ? 'Left chest' : 'Front centre',
+    notes,
   });
 
   function onFile(e: ChangeEvent<HTMLInputElement>) {

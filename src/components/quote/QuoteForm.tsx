@@ -45,6 +45,7 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
     control,
     handleSubmit,
     setValue,
+    getValues,
     setError,
     watch,
     formState: { errors, isSubmitting, isSubmitted },
@@ -73,6 +74,11 @@ export default function QuoteForm({ siteKey, phone, phoneHref }: Props) {
     const rawColours = q.get('colours');
     const colours = pick(COLOUR_COUNTS, rawColours) ?? (rawColours && Number(rawColours) >= 4 ? '4+' : undefined);
     if (colours) setValue('colourCount', colours);
+    const placement = pick(PLACEMENTS, q.get('placement'));
+    if (placement) setValue('placements', [placement]);
+    // Plain text into a textarea (React escapes it); capped well under the schema's 2000.
+    const notes = q.get('notes')?.slice(0, 800);
+    if (notes && !getValues('message')) setValue('message', notes);
   }, [setValue]);
 
   const describe = (name: Name, hint?: string) => {
