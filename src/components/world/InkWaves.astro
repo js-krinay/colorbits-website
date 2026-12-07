@@ -1,14 +1,16 @@
 ---
 // The logo's five wave shapes at poster scale, overprinting with multiply.
 // multiply only reads on a light ground; pass multiply={false} on dark ones.
+// Teal and navy always knock out (.ink-knockout), even when the warm waves multiply.
+import { INKS } from '@/lib/inks';
 interface Props { class?: string; multiply?: boolean }
 const { class: cls = '', multiply = true } = Astro.props;
 const m = multiply ? 'ink-multiply' : undefined;
 ---
 <svg class:list={['ink-waves', cls]} viewBox="368 773 576 168" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-  <path class={m} fill="#40A19A" d="M368.7 830.5C450.4 775.6 539.7 776.3 624.2 824.5C536.1 884.1 457.9 898.7 368.7 830.5Z"/>
-  <path class={m} fill="#EA7A6C" d="M731.5 853.7C703.4 850.7 663.6 835.8 639.4 821.5C723.7 764.3 808.2 757.4 898.5 806.5C836.1 807.2 786.1 818.5 731.5 853.7Z"/>
-  <path class={m} fill="#EFA54E" d="M478.8 894.5C538.9 884.9 581.8 859.9 632.5 827.1C660.2 841.4 685.8 852.6 715.8 861.5C640.6 921.6 567.9 946.8 478.8 894.5Z"/>
-  <path class={m} fill="#DEA436" d="M720.8 871.5C784.2 823.3 867.5 802.5 943.7 830.5C930.4 849.9 898.1 871.5 876.5 883.7C828.2 888 784.9 862.5 733.5 871C731.3 871.6 721.6 873 720.8 871.5Z"/>
-  <path class={m} fill="#21435F" d="M635 919.5C706.1 883.6 753.4 865 833.5 889C844.5 890.7 855.1 891.7 866.2 892.5C800.1 943.2 711.1 957.2 635 919.5Z"/>
+  <path class:list={[m, 'ink-knockout']} fill={INKS.teal} d="M368.7 830.5C450.4 775.6 539.7 776.3 624.2 824.5C536.1 884.1 457.9 898.7 368.7 830.5Z"/>
+  <path class={m} fill={INKS.coral} d="M731.5 853.7C703.4 850.7 663.6 835.8 639.4 821.5C723.7 764.3 808.2 757.4 898.5 806.5C836.1 807.2 786.1 818.5 731.5 853.7Z"/>
+  <path class={m} fill={INKS.orange} d="M478.8 894.5C538.9 884.9 581.8 859.9 632.5 827.1C660.2 841.4 685.8 852.6 715.8 861.5C640.6 921.6 567.9 946.8 478.8 894.5Z"/>
+  <path class={m} fill={INKS.mustard} d="M720.8 871.5C784.2 823.3 867.5 802.5 943.7 830.5C930.4 849.9 898.1 871.5 876.5 883.7C828.2 888 784.9 862.5 733.5 871C731.3 871.6 721.6 873 720.8 871.5Z"/>
+  <path class:list={[m, 'ink-knockout']} fill={INKS.navy} d="M635 919.5C706.1 883.6 753.4 865 833.5 889C844.5 890.7 855.1 891.7 866.2 892.5C800.1 943.2 711.1 957.2 635 919.5Z"/>
 </svg>

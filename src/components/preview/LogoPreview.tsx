@@ -2,6 +2,7 @@
 // stage, then hand off to the quote form. Uploaded logos never leave the browser.
 import { useEffect, useId, useRef, useState, type ChangeEvent, type CSSProperties, type JSX, type ReactNode } from 'react';
 import { FABRICS, Garment, InkPrint, PRINT_BOX, type Fabric, type GarmentKind } from '@/components/garments/Garment';
+import { INKS as HEX, NEUTRALS, isWarm } from '@/lib/inks';
 import { COLOUR_COUNTS, DECORATION_METHODS, PRODUCT_TYPES } from '@/lib/quote-options';
 
 const GARMENTS: { kind: GarmentKind; name: string; noun: string; product: (typeof PRODUCT_TYPES)[number] }[] = [
@@ -16,13 +17,13 @@ const GARMENTS: { kind: GarmentKind; name: string; noun: string; product: (typeo
 
 const FABRIC_NAMES: Record<Fabric, string> = { white: 'White', black: 'Black', navy: 'Navy', heather: 'Heather', natural: 'Natural', hivis: 'Hi-vis', teal: 'Teal' };
 
-// Logo order. `chip` classes are literal so Tailwind sees them; only warm inks multiply.
+// Logo order. `chip` classes are literal so Tailwind sees them.
 const INKS = [
-  { name: 'Teal', hex: '#40a19a', chip: 'bg-teal', warm: false },
-  { name: 'Coral', hex: '#ea7a6c', chip: 'bg-coral', warm: true },
-  { name: 'Orange', hex: '#efa54e', chip: 'bg-orange', warm: true },
-  { name: 'Mustard', hex: '#dea436', chip: 'bg-mustard', warm: true },
-  { name: 'Navy', hex: '#21435f', chip: 'bg-navy', warm: false },
+  { name: 'Teal', hex: HEX.teal, chip: 'bg-teal' },
+  { name: 'Coral', hex: HEX.coral, chip: 'bg-coral' },
+  { name: 'Orange', hex: HEX.orange, chip: 'bg-orange' },
+  { name: 'Mustard', hex: HEX.mustard, chip: 'bg-mustard' },
+  { name: 'Navy', hex: HEX.navy, chip: 'bg-navy' },
 ];
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -74,7 +75,7 @@ export default function LogoPreview(): JSX.Element {
   const [label, setLabel] = useState('YOUR LOGO');
   const [upload, setUpload] = useState<{ url: string; name: string } | null>(null);
   const [error, setError] = useState('');
-  const [inks, setInks] = useState(['#ea7a6c', '#dea436', '#21435f']);
+  const [inks, setInks] = useState<string[]>([HEX.coral, HEX.mustard, HEX.navy]);
   const [method, setMethod] = useState<MethodId>('screen');
   const printRef = useRef<SVGGElement>(null);
   const mounted = useRef(false);
@@ -94,7 +95,8 @@ export default function LogoPreview(): JSX.Element {
     const el = printRef.current;
     if (!el) return;
     const off = 2 / (el.getScreenCTM()?.a || 1); // 2 screen px in print units, whatever the garment's scale
-    const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    // WAAPI can't resolve var(), so read the token's computed value.
+    const ease = getComputedStyle(el).getPropertyValue('--ease-squeegee').trim() || 'ease-out';
     el.animate(
       [
         { clipPath: 'inset(0 100% 0 0)', transform: `translate(${off}px, ${off}px)`, easing: ease },
@@ -155,7 +157,7 @@ export default function LogoPreview(): JSX.Element {
         {/* Transfer film: the white underbase showing as a hairline round the art. */}
         <filter id={`${uid}e`} x="-5%" y="-5%" width="110%" height="110%">
           <feMorphology in="SourceAlpha" operator="dilate" radius={0.4 * u} result="grow" />
-          <feFlood floodColor="#f6f6f6" />
+          <feFlood floodColor={NEUTRALS.paper} />
           <feComposite in2="grow" operator="in" result="edge" />
           <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
@@ -178,9 +180,19 @@ export default function LogoPreview(): JSX.Element {
           <div className="absolute left-1/2 top-2.5 flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap">
             <span className="sep-label">Printed in {plural(inks.length, 'colour')}</span>
             <span className="flex" aria-hidden="true">
-              {INKS.filter((i) => inks.includes(i.hex)).map((i, n) => (
-                <span key={i.hex} className={`${i.chip} relative block h-3 w-6 ${n ? '-ml-1.5' : ''}`} style={{ mixBlendMode: i.warm ? 'multiply' : 'normal' }} />
-              ))}
+              {/* Warm chips overprint warm ones; where teal or navy meets a warm ink, the later chip butts with a trap. */}
+              {INKS.filter((i) => inks.includes(i.hex)).map((i, n, all) => {
+                const prev = all[n - 1];
+                const trap = prev && isWarm(prev.hex) !== isWarm(i.hex);
+                const overprint = prev && isWarm(prev.hex) && isWarm(i.hex);
+                return (
+                  <span
+                    key={i.hex}
+                    className={`${i.chip} relative block h-3 w-6 ${trap ? 'ink-trap ink-trap-l -ml-[1.5px]' : prev ? '-ml-1.5' : ''} ${overprint ? 'ink-multiply' : ''}`}
+                    style={trap ? ({ '--trap-ink': i.hex } as CSSProperties) : undefined}
+                  />
+                );
+              })}
             </span>
           </div>
         )}

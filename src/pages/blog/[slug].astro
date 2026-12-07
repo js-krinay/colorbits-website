@@ -43,6 +43,7 @@ const ld = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
 };
 const inks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
+const knock = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
 const art = postArt[post.id] ?? { field: 'teal', kind: 'tee', fabric: 'white', print: 'waves' } as const;
 // Warm chips only overprint onto a warm field.
 const multiply = art.field !== 'teal' && art.field !== 'navy';
@@ -57,8 +58,8 @@ const multiply = art.field !== 'teal' && art.field !== 'navy';
           <a href="/blog" class="sep-label inline-flex items-center gap-2 py-2 no-underline hover:underline">
             <ArrowLeft className="size-4" aria-hidden="true" /> All guides
           </a>
-          <h1 class="mt-6 max-w-[20ch] text-[clamp(2.5rem,6vw,5rem)]">{title}</h1>
-          <p class="mt-6 max-w-[48ch] text-xl font-semibold leading-snug">{description}</p>
+          <h1 class="type-headline mt-6 max-w-[20ch]">{title}</h1>
+          <p class="type-lede mt-6 max-w-[48ch]">{description}</p>
           <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
             <ColourBar multiply={multiply} class="text-current" />
             <p class="sep-label tabular-nums">
@@ -86,27 +87,36 @@ const multiply = art.field !== 'teal' && art.field !== 'navy';
 
   {others.length > 0 && (
     <Section field="cotton" class="border-t-2 border-charcoal py-16 sm:py-20" labelledby="more-h">
-      <h2 id="more-h" class="text-[clamp(1.75rem,3.6vw,2.75rem)]">More guides</h2>
+      <h2 id="more-h" class="type-title">More guides</h2>
       <ul class="mt-8 border-b-2 border-charcoal">
-        {others.map((p, i) => (
-          <li class="group relative flex items-start gap-5 border-t-2 border-charcoal py-6">
-            <span class="relative mt-1 block size-6 shrink-0" aria-hidden="true">
-              <span class:list={[inks[(i + 1) % 5], 'ink-multiply absolute inset-0']} />
-              <span class:list={[inks[(i + 3) % 5], 'ink-multiply absolute inset-0 translate-x-1 translate-y-1 transition-transform duration-300 ease-[var(--ease-press)] group-hover:translate-x-0 group-hover:translate-y-0']} />
-            </span>
-            <div>
-              <a href={`/blog/${p.id}`} class="font-display text-xl font-[800] leading-tight no-underline [font-stretch:112%] after:absolute after:inset-0 group-hover:underline sm:text-2xl">{p.data.title}</a>
-              <time datetime={iso(p.data.pubDate)} class="sep-label mt-2 block tabular-nums">{fmt.format(p.data.pubDate)}</time>
-            </div>
-          </li>
-        ))}
+        {others.map((p, i) => {
+          const [under, over] = [inks[(i + 1) % 5], inks[(i + 3) % 5]];
+          // Warm over warm overprints; where teal or navy meets a warm ink the top chip knocks out with a trap.
+          // It moves by left/top, not translate: a transform would isolate the trap strip from the chip beneath.
+          const trap = knock(under) !== knock(over);
+          return (
+            <li class="group relative flex items-start gap-5 border-t-2 border-charcoal py-6">
+              <span class="relative mt-1 block size-6 shrink-0" aria-hidden="true">
+                <span class:list={[under, !knock(under) && 'ink-multiply', 'absolute inset-0']} />
+                <span
+                  class:list={[over, trap ? 'ink-trap ink-trap-t ink-trap-l' : !knock(over) && 'ink-multiply', 'absolute left-1 top-1 size-6 transition-[left,top] duration-300 ease-[var(--ease-press)] group-hover:left-0 group-hover:top-0']}
+                  style={trap ? `--trap-ink:var(--color-${over.slice(3)})` : undefined}
+                />
+              </span>
+              <div>
+                <a href={`/blog/${p.id}`} class="type-title text-xl leading-tight no-underline after:absolute after:inset-0 group-hover:underline sm:text-2xl">{p.data.title}</a>
+                <time datetime={iso(p.data.pubDate)} class="sep-label mt-2 block tabular-nums">{fmt.format(p.data.pubDate)}</time>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </Section>
   )}
 
   <Section field="navy" class="border-t-2 border-charcoal py-20 sm:py-24" labelledby="cta-h">
     <div class="max-w-2xl">
-      <h2 id="cta-h" class="text-[clamp(2.25rem,5vw,4rem)]">Got a job in mind?</h2>
+      <h2 id="cta-h" class="type-headline">Got a job in mind?</h2>
       <p class="mt-6 max-w-[44ch] text-lg">Tell us what you need and roughly how many. We'll check your artwork and come back with a free quote.</p>
       <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
         <a href={quoteHref} class="btn-ink" data-ink="mustard">Get a free quote <ArrowRight className="size-4" aria-hidden="true" /></a>

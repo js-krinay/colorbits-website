@@ -161,8 +161,32 @@
   .btn-ink:disabled, .btn-ink[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
   .btn-ink:disabled::before { transform: none; }
   .btn-ink[data-ink="navy"] { --btn-ink: var(--color-navy); --btn-ink-2: var(--color-teal); --btn-fg: var(--color-paper); }
+  /* On a teal plate a teal second ink vanishes into the field, so the slip shows mustard instead. */
+  .btn-ink[data-ink="navy-on-teal"] { --btn-ink: var(--color-navy); --btn-ink-2: var(--color-mustard); --btn-fg: var(--color-paper); }
   .btn-ink[data-ink="mustard"] { --btn-ink: var(--color-mustard); --btn-ink-2: var(--color-coral); --btn-fg: var(--color-charcoal); }
   .btn-ink[data-ink="paper"] { --btn-ink: var(--color-paper); --btn-ink-2: var(--color-mustard); --btn-fg: var(--color-charcoal); }
+
+  /* Type ramp: the DESIGN.md typography steps, for headings and for any element set in a heading step. */
+  .type-display, .type-display-interior, .type-headline, .type-headline-plate, .type-headline-cq, .type-title {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 850;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  .type-display { font-size: clamp(2.75rem, 7.4vw, 6rem); }
+  /* Interior page openers: the display role, slightly larger in the middle range (DESIGN.md, Display). */
+  .type-display-interior { font-size: clamp(2.75rem, 8vw, 6rem); }
+  .type-headline { font-size: clamp(2.5rem, 6.4vw, 5.5rem); }
+  /* Method plates (DESIGN.md, Headline): one step down so "Embroidery" fits a 6-column plate at 1024 and up. */
+  /* impeccable-disable-next-line design-system-font-size -- DESIGN.md Headline documents this method-plate size; 6.4vw overflows the plate column */
+  .type-headline-plate { font-size: clamp(2.5rem, 6vw, 5rem); }
+  /* Headline sized to its own column, not the viewport, so a long word ("Promotional") never clips
+     beside the products page's sticky index. Needs an @container ancestor. */
+  /* impeccable-disable-next-line design-system-font-size -- owner asked to keep the cqi sizing as its own class */
+  .type-headline-cq { font-size: clamp(2.25rem, 11cqi, 4.75rem); }
+  .type-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .type-lede { font-size: 1.25rem; font-weight: 600; line-height: 1.375; }
 
   /* Full-bleed ink panel: positioned so crosshairs and <Halftone> can sit in it, isolated so its
      multiplied layers blend with the panel's own ink and nothing outside it. */
@@ -207,8 +231,7 @@
   /* Ink layer that multiplies with what's beneath. */
   .ink-multiply { mix-blend-mode: multiply; }
   /* Teal and navy knock out instead of overprinting: multiplied they turn to mud. */
-  .ink-multiply.bg-teal, .ink-multiply.bg-navy,
-  .ink-waves path[fill="#40A19A"], .ink-waves path[fill="#21435F"] { mix-blend-mode: normal; }
+  .ink-multiply.bg-teal, .ink-multiply.bg-navy, .ink-knockout { mix-blend-mode: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

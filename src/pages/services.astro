@@ -8,7 +8,7 @@ import ColourBar from '@/components/world/ColourBar.astro';
 import { services } from '@/content/catalog';
 import { quoteHref } from '@/config/site';
 
-const btnInk: Record<string, string | undefined> = { teal: 'navy', navy: 'mustard', coral: 'navy', orange: 'navy', mustard: 'navy' };
+const btnInk: Record<string, string | undefined> = { teal: 'navy-on-teal', navy: 'mustard', coral: 'navy', orange: 'navy', mustard: 'navy' };
 const label: Record<string, string> = {
   'screen-printing': 'One screen per colour',
   embroidery: 'Satin stitch, close up',
@@ -26,7 +26,7 @@ const label: Record<string, string> = {
     <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
         <InkHeadline
-          class="text-[clamp(2.75rem,8vw,6rem)]"
+          class="type-display-interior"
           lines={[{ text: 'Printed,', ink: 'teal' }, { text: 'stitched,', ink: 'coral' }, { text: 'pressed.', ink: 'mustard' }]}
         />
       </div>
@@ -53,7 +53,7 @@ const label: Record<string, string> = {
       <Section field={s.field} id={s.slug} labelledby={`${s.slug}-h`} class="ink-plate overflow-hidden border-t-2 border-charcoal py-16 sm:py-24">
         <div class="grid items-center gap-12 lg:grid-cols-12">
           <div class:list={['lg:col-span-6', flip && 'lg:order-2']}>
-            <h2 id={`${s.slug}-h`} class="max-w-[12ch] text-[clamp(2.5rem,6.4vw,5.5rem)]">{s.name}</h2>
+            <h2 id={`${s.slug}-h`} class="type-headline-plate max-w-[12ch]">{s.name}</h2>
             <p class="mt-6 max-w-[34ch] text-xl font-semibold leading-snug sm:text-2xl">{s.summary}</p>
             <div class="mt-6 max-w-[58ch] space-y-4">
               {s.body.map((para) => <p>{para}</p>)}

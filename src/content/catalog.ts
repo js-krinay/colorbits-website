@@ -1,15 +1,15 @@
 import type { PRODUCT_TYPES } from '@/lib/quote-schema';
 import type { Fabric, GarmentKind } from '@/components/garments/Garment';
 import { quoteHref } from '@/config/site';
+import { INKS } from '@/lib/inks';
 
 // Catalog copy for Home, Services and Products. Written fresh; describes methods, not promises.
 // Never add prices, minimums, turnaround, machine specs, delivery areas or customer names here
 // without the client's sign-off.
 
 export type Field = 'paper' | 'cotton' | 'teal' | 'coral' | 'orange' | 'mustard' | 'navy';
-export const INK = { teal: '#40a19a', coral: '#ea7a6c', orange: '#efa54e', mustard: '#dea436', navy: '#21435f' } as const;
 // Halftone ink that reads on each field: teal and navy knock out, warm dots only multiply onto warm fields.
-export const toneInk = { paper: 'teal', cotton: 'teal', teal: 'navy', coral: 'navy', orange: 'coral', mustard: 'navy', navy: 'teal' } as const satisfies Record<Field, keyof typeof INK>;
+export const toneInk = { paper: 'teal', cotton: 'teal', teal: 'navy', coral: 'navy', orange: 'coral', mustard: 'navy', navy: 'teal' } as const satisfies Record<Field, keyof typeof INKS>;
 // Which garment illustrates an item, and the print on it. Labels stay generic: never a real company.
 export type Art = { kind: GarmentKind; fabric: Fabric; print: 'waves' | 'type' | 'badge'; label?: string; inks?: string[] };
 
@@ -100,7 +100,7 @@ export const products: Product[] = [
     summary: 'The everyday canvas for your logo, from staff tees to event shirts and merch drops.',
     examples: ['Crew necks and V-necks', 'Long sleeves', 'Fitted and relaxed cuts', 'Kids’ sizes', 'Organic and heavyweight blanks'],
     quoteProduct: 'T-shirts',
-    art: { kind: 'tee', fabric: 'white', print: 'type', label: 'YOUR LOGO', inks: [INK.navy, INK.coral, INK.mustard] },
+    art: { kind: 'tee', fabric: 'white', print: 'type', label: 'YOUR LOGO', inks: [INKS.navy, INKS.coral, INKS.mustard] },
   },
   {
     slug: 'hoodies-crewnecks',
@@ -116,7 +116,7 @@ export const products: Product[] = [
     summary: 'Neat, professional pieces for front-of-house staff, with an embroidered logo on the chest.',
     examples: ['Polo shirts', 'Business shirts', 'Knitwear', 'Soft-shell jackets and vests'],
     quoteProduct: 'Polos / Corporate wear',
-    art: { kind: 'polo', fabric: 'navy', print: 'badge', label: 'TEAM NAME', inks: [INK.teal, INK.mustard, INK.coral] },
+    art: { kind: 'polo', fabric: 'navy', print: 'badge', label: 'TEAM NAME', inks: [INKS.teal, INKS.mustard, INKS.coral] },
   },
   {
     slug: 'uniforms-workwear',
@@ -124,7 +124,7 @@ export const products: Product[] = [
     summary: 'Hard-wearing gear for trades and crews, branded so your team is easy to spot on site.',
     examples: ['Work shirts and drill', 'Hi-vis shirts and vests', 'Jackets', 'Hospitality aprons'],
     quoteProduct: 'Uniforms & Workwear / Hi-vis',
-    art: { kind: 'workwear', fabric: 'hivis', print: 'type', label: 'CREW', inks: [INK.navy, INK.teal] },
+    art: { kind: 'workwear', fabric: 'hivis', print: 'type', label: 'CREW', inks: [INKS.navy, INKS.teal] },
   },
   {
     slug: 'headwear',
@@ -140,7 +140,7 @@ export const products: Product[] = [
     summary: 'Reusable bags that carry your brand around town long after the event is over.',
     examples: ['Cotton and canvas totes', 'Shopping bags', 'Drawstring bags'],
     quoteProduct: 'Tote bags',
-    art: { kind: 'tote', fabric: 'natural', print: 'type', label: 'YOUR LOGO', inks: [INK.navy, INK.coral] },
+    art: { kind: 'tote', fabric: 'natural', print: 'type', label: 'YOUR LOGO', inks: [INKS.navy, INKS.coral] },
   },
   {
     slug: 'stubby-holders',
@@ -176,7 +176,7 @@ export const products: Product[] = [
 export const postArt: Record<string, Art & { field: Field }> = {
   'screen-printing-vs-embroidery-vs-transfers': { field: 'mustard', kind: 'polo', fabric: 'white', print: 'badge', label: 'TEAM NAME' },
   'preparing-artwork-for-printing': { field: 'coral', kind: 'tote', fabric: 'natural', print: 'waves' },
-  'choosing-garments-for-team-uniforms': { field: 'teal', kind: 'workwear', fabric: 'hivis', print: 'type', label: 'CREW', inks: [INK.navy, INK.coral] },
+  'choosing-garments-for-team-uniforms': { field: 'teal', kind: 'workwear', fabric: 'hivis', print: 'type', label: 'CREW', inks: [INKS.navy, INKS.coral] },
 };
 
 export const quoteLink = (p: { quoteProduct?: string }) =>

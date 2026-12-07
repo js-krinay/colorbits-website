@@ -21,7 +21,7 @@ const cool = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
   <Section class="pb-16 pt-16 sm:pb-24 sm:pt-24">
     <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
       <InkHeadline
-        class="text-[clamp(2rem,8.6vw,5rem)] lg:col-span-8 lg:text-[min(5rem,5.4vw)] [&_.ink-line]:whitespace-nowrap"
+        class="text-[clamp(1.75rem,8.6vw,5rem)] lg:col-span-8 lg:text-[min(5rem,5.4vw)] [&_.ink-line]:whitespace-nowrap"
         lines={about.headline}
       />
       <div class="max-w-[38ch] lg:col-span-4 lg:pb-3">
@@ -34,7 +34,7 @@ const cool = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
   <Section field="orange" class="ink-plate border-t-2 border-charcoal py-20 sm:py-28" labelledby="approach-heading">
     <div class="grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 id="approach-heading" class="text-[clamp(2.5rem,5.6vw,4.5rem)]">{approach.heading}</h2>
+        <h2 id="approach-heading" class="type-headline">{approach.heading}</h2>
         <p class="mt-4 max-w-[32ch] text-lg">{approach.lead}</p>
       </div>
       <ol class="lg:col-span-8">
@@ -42,12 +42,17 @@ const cool = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
           <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-5 border-t-2 border-charcoal py-8 last:border-b-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-x-8">
             {/* Two passes overprinting on a paper swatch, offset like the logo's waves. */}
             <span class="relative mt-1 block size-12 bg-paper outline-[6px] outline-paper sm:size-16" aria-hidden="true">
-              {[inkBg[point.ink], chipInks[(i + 3) % 5]].sort((a, b) => +cool(a) - +cool(b)).map((ink, j) => (
-                <span class:list={['ink-multiply absolute block size-9 sm:size-12', j ? 'bottom-0 right-0' : 'left-0 top-0', ink]} />
+              {[inkBg[point.ink], chipInks[(i + 3) % 5]].sort((a, b) => +cool(a) - +cool(b)).map((ink, j, pair) => (
+                <span
+                  class:list={['ink-multiply absolute block size-9 sm:size-12', j ? 'bottom-0 right-0' : 'left-0 top-0', ink,
+                    // A cool ink printed over a warm one gets a trap on its overlapping edges.
+                    j === 1 && cool(ink) && !cool(pair[0]) && 'ink-trap ink-trap-l ink-trap-t']}
+                  style={j === 1 && cool(ink) && !cool(pair[0]) ? `--trap-ink: var(--color-${ink.replace('bg-', '')})` : undefined}
+                />
               ))}
             </span>
             <div>
-              <h3 class="text-[clamp(1.4rem,2.6vw,2rem)]">{point.title}</h3>
+              <h3 class="type-title">{point.title}</h3>
               <p class="mt-3 max-w-[60ch] text-[1.0625rem] leading-relaxed">{point.body}</p>
             </div>
           </li>
@@ -70,7 +75,7 @@ const cool = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
     </div>
     <div class="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h2 id="print-on-heading" class="text-[clamp(2.5rem,5.6vw,4.5rem)]">{printOn.heading}</h2>
+        <h2 id="print-on-heading" class="type-headline">{printOn.heading}</h2>
         <p class="mt-4 max-w-[34ch] text-lg">{printOn.lead}</p>
         <a href="/products" class="mt-6 inline-flex items-center gap-2 font-semibold underline">
           See every product <ArrowRight className="size-4" aria-hidden="true" />
@@ -78,7 +83,7 @@ const cool = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
       </div>
       <ul class="flex flex-wrap content-start gap-x-8 gap-y-4 lg:col-span-8">
         {printOn.items.map((item, i) => (
-          <li class="flex items-center gap-3 font-display text-[clamp(1.25rem,2.4vw,1.75rem)] font-extrabold leading-tight [font-stretch:112%]">
+          <li class="type-title flex items-center gap-3 leading-tight">
             <span class:list={['ink-multiply block size-3.5 shrink-0', chipInks[i % 5]]} aria-hidden="true" />
             {item}
           </li>
@@ -90,7 +95,7 @@ const cool = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
   <Section field="mustard" class="ink-plate overflow-hidden border-t-2 border-charcoal py-20 sm:py-28" labelledby="cta-heading">
     <div class="absolute inset-y-0 right-0 hidden w-[36%] lg:block" aria-hidden="true"><Halftone ink="navy" direction="x" from={0} to={0.6} /></div>
     <div class="relative max-w-3xl">
-      <h2 id="cta-heading" class="text-[clamp(2.75rem,7.4vw,6rem)]">{cta.heading}</h2>
+      <h2 id="cta-heading" class="type-display">{cta.heading}</h2>
       <p class="mt-5 max-w-[48ch] text-lg">{cta.body}</p>
       <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
         <a href={quoteHref} class="btn-ink" data-ink="navy">{cta.button}</a>

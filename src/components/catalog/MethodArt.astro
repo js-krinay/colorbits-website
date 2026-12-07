@@ -4,12 +4,13 @@
 // Used on Home and Services. Sits on its service's field (see catalog `field`).
 import { Garment, InkPrint } from '@/components/garments/Garment';
 import Halftone from '@/components/world/Halftone.astro';
-import { INK, services, toneInk } from '@/content/catalog';
+import { services, toneInk } from '@/content/catalog';
+import { INKS, NEUTRALS } from '@/lib/inks';
 
 interface Props { slug: string; class?: string }
 const { slug, class: cls = '' } = Astro.props;
 const field = services.find((s) => s.slug === slug)?.field ?? 'paper';
-const { coral, mustard, navy } = INK;
+const { coral, mustard, navy } = INKS;
 // Satin stitches: a thick stroke broken into short bars across its path.
 const satin = { 'stroke-dasharray': '2.2 1.4', fill: 'none' };
 ---
@@ -21,7 +22,7 @@ const satin = { 'stroke-dasharray': '2.2 1.4', fill: 'none' };
       {/* One screen per colour, laid down pass after pass. */}
       <div class="absolute left-0 top-[12%] flex w-[22%] flex-col gap-3">
         {[navy, coral, mustard].map((ink) => (
-          <span class="block aspect-square border-[3px] border-ink-deep bg-paper p-[16%]"><span class="block size-full" style={`background:${ink}`} /></span>
+          <span class="block aspect-square border-2 border-ink-deep bg-paper p-[16%]"><span class="block size-full" style={`background:${ink}`} /></span>
         ))}
       </div>
       <Garment kind="tee" fabric="white" className="absolute right-0 top-[2%] w-[76%]"><InkPrint variant="type" label="YOUR LOGO" inks={[navy, coral, mustard]} /></Garment>
@@ -32,11 +33,11 @@ const satin = { 'stroke-dasharray': '2.2 1.4', fill: 'none' };
     <>
       <Garment kind="polo" fabric="white" className="absolute right-0 top-0 w-[82%]"><InkPrint variant="badge" label="TEAM NAME" /></Garment>
       {/* The chest badge under a loupe: satin stitches and a running-stitch outline. */}
-      <svg viewBox="0 0 200 200" class="absolute bottom-[2%] left-0 w-[48%] rounded-full border-[3px] border-ink-deep bg-paper">
+      <svg viewBox="0 0 200 200" class="absolute bottom-[2%] left-0 w-[48%] rounded-full border-2 border-ink-deep bg-paper">
         <circle cx="100" cy="100" r="74" stroke={navy} stroke-width="26" {...satin} />
         <circle cx="100" cy="100" r="46" stroke={coral} stroke-width="22" {...satin} />
         <circle cx="100" cy="100" r="22" stroke={mustard} stroke-width="26" {...satin} />
-        <circle cx="100" cy="100" r="90" stroke="#303034" stroke-width="2" stroke-dasharray="7 5" fill="none" />
+        <circle cx="100" cy="100" r="90" stroke={NEUTRALS.charcoal} stroke-width="2" stroke-dasharray="7 5" fill="none" />
       </svg>
     </>
   )}

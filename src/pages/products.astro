@@ -7,7 +7,8 @@ import Crosshair from '@/components/world/Crosshair.astro';
 import ColourBar from '@/components/world/ColourBar.astro';
 import Halftone from '@/components/world/Halftone.astro';
 import { Garment, InkPrint, FABRICS } from '@/components/garments/Garment';
-import { products, quoteLink, toneInk, INK, type Field } from '@/content/catalog';
+import { products, quoteLink, toneInk, type Field } from '@/content/catalog';
+import { INKS, NEUTRALS } from '@/lib/inks';
 
 // Field per product, in page order; no two neighbours share an ink, and paper stays out of the run.
 const fields: Field[] = ['coral', 'navy', 'teal', 'cotton', 'orange', 'navy', 'mustard', 'cotton', 'teal', 'navy'];
@@ -16,7 +17,7 @@ const swatch: Record<Field, string> = {
   cotton: 'bg-cotton ring-1 ring-charcoal ring-inset',
   teal: 'bg-teal', coral: 'bg-coral', orange: 'bg-orange', mustard: 'bg-mustard', navy: 'bg-navy',
 };
-const btnInk: Partial<Record<Field, string>> = { coral: 'navy', teal: 'navy', orange: 'navy', mustard: 'navy', navy: 'mustard' };
+const btnInk: Partial<Record<Field, string>> = { coral: 'navy', teal: 'navy-on-teal', orange: 'navy', mustard: 'navy', navy: 'mustard' };
 // Placement zones on the tee, in the garment's 400×440 viewBox (left chest is the wearer's left).
 const zones = [
   { x: 226, y: 118, w: 50, h: 44, label: 'LEFT CHEST', lx: 251, ly: 102 },
@@ -24,7 +25,7 @@ const zones = [
   { x: 58, y: 142, w: 40, h: 34, label: 'SLEEVE', lx: 78, ly: 126 },
 ];
 // Line-drawing style shared with the garments: charcoal strokes, flat fabric inside.
-const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' } as const;
+const draw = { stroke: NEUTRALS.charcoal, 'stroke-width': 2.25, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' } as const;
 ---
 <Base
   title="Products"
@@ -33,7 +34,7 @@ const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'roun
   <Section field="paper" class="pb-14 pt-14 sm:pt-20">
     <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
       <InkHeadline
-        class="text-[clamp(2.75rem,8vw,5.5rem)] lg:col-span-8"
+        class="type-display-interior lg:col-span-8"
         lines={[{ text: 'Tees, caps,', ink: 'coral' }, { text: 'totes', ink: 'teal' }, { text: '& more.', ink: 'orange' }]}
       />
       <p class="max-w-[42ch] text-lg lg:col-span-4">
@@ -67,11 +68,11 @@ const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'roun
             <div class="grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12">
               <div class:list={['@container', flip && 'md:order-2']}>
                 {/* Sized to its own column (the sticky index takes 15rem at lg), so the longest word ("Promotional") always fits. */}
-                <h2 id={`${p.slug}-h`} class="text-[clamp(2.25rem,11cqi,4.75rem)] [overflow-wrap:anywhere]">{p.name}</h2>
+                <h2 id={`${p.slug}-h`} class="type-headline-cq [overflow-wrap:anywhere]">{p.name}</h2>
                 <p class="mt-5 max-w-[40ch] text-lg sm:text-xl">{p.summary}</p>
                 <ul class="mt-8 grid gap-y-2">
                   {p.examples.map((ex) => (
-                    <li class:list={['flex items-center gap-3 border-b pb-2', dark ? 'border-paper/30' : 'border-current/25']}>
+                    <li class:list={['flex items-center gap-3 border-b pb-2', dark ? 'border-paper' : 'border-current']}>
                       <Crosshair class="shrink-0 opacity-70" size={14} />{ex}
                     </li>
                   ))}
@@ -94,11 +95,11 @@ const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'roun
                     {/* Notebook with a printed cover, elastic closure and a branded pen. */}
                     <rect x="62" y="56" width="236" height="320" rx="8" fill={FABRICS.navy} />
                     <path d="M92 56 V376" stroke={FABRICS.white} stroke-opacity="0.5" fill="none" />
-                    <g style="isolation:isolate"><svg x="118" y="150" width="160" height="130" viewBox="0 0 100 100"><InkPrint variant="type" label="YOUR LOGO" inks={[INK.mustard, INK.coral]} /></svg></g>
+                    <g style="isolation:isolate"><svg x="118" y="150" width="160" height="130" viewBox="0 0 100 100"><InkPrint variant="type" label="YOUR LOGO" inks={[INKS.mustard, INKS.coral]} /></svg></g>
                     <rect x="266" y="56" width="12" height="320" fill={FABRICS.black} />
                     <g transform="rotate(14 330 230)">
                       <rect x="318" y="70" width="26" height="300" rx="13" fill={FABRICS.white} />
-                      <rect x="318" y="70" width="26" height="70" rx="13" fill={INK.coral} />
+                      <rect x="318" y="70" width="26" height="70" rx="13" fill={INKS.coral} />
                       <path d="M338 92 V170" stroke-width="5" fill="none" />
                       <path d="M320 366 L331 404 L342 366 Z" fill="#d3d6d8" />
                     </g>
@@ -110,14 +111,14 @@ const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'roun
                     {/* Drink bottle, mug and keyring, each carrying the print. */}
                     <rect x="92" y="64" width="64" height="44" rx="6" fill="#d3d6d8" />
                     <path d="M84 108 H164 L176 140 V384 Q176 404 156 404 H92 Q72 404 72 384 V140 Z" fill={FABRICS.teal} />
-                    <g style="isolation:isolate"><svg x="80" y="200" width="88" height="88" viewBox="0 0 100 100"><InkPrint variant="badge" label="TEAM NAME" inks={[INK.navy, INK.mustard, INK.coral]} /></svg></g>
+                    <g style="isolation:isolate"><svg x="80" y="200" width="88" height="88" viewBox="0 0 100 100"><InkPrint variant="badge" label="TEAM NAME" inks={[INKS.navy, INKS.mustard, INKS.coral]} /></svg></g>
                     <path d="M200 214 H330 V380 Q330 404 306 404 H224 Q200 404 200 380 Z" fill={FABRICS.white} />
                     <path d="M330 248 C 374 248, 374 340, 330 340" stroke-width="16" fill="none" />
                     <path d="M330 248 C 374 248, 374 340, 330 340" stroke={FABRICS.white} stroke-width="11" fill="none" />
                     <g style="isolation:isolate"><svg x="216" y="250" width="98" height="98" viewBox="0 0 100 100"><InkPrint variant="waves" /></svg></g>
                     <circle cx="290" cy="112" r="22" fill="none" stroke-width="5" stroke="#d3d6d8" />
                     <circle cx="290" cy="112" r="22" fill="none" />
-                    <rect x="262" y="132" width="56" height="56" rx="8" fill={INK.mustard} transform="rotate(-10 290 160)" />
+                    <rect x="262" y="132" width="56" height="56" rx="8" fill={INKS.mustard} transform="rotate(-10 290 160)" />
                   </svg>
                 )}
 
@@ -128,11 +129,11 @@ const draw = { stroke: '#303034', 'stroke-width': 2.25, 'stroke-linejoin': 'roun
                     <svg viewBox="0 0 400 440" class="absolute inset-x-[8%] top-[4%] w-[84%]">
                       {zones.map((z) => (
                         <g>
-                          <rect x={z.x} y={z.y} width={z.w} height={z.h} fill="none" stroke={INK.navy} stroke-width="2.5" stroke-dasharray="7 5" />
-                          <path d={`M${z.x + z.w / 2} ${z.y + z.h / 2 - 7}v14M${z.x + z.w / 2 - 7} ${z.y + z.h / 2}h14`} stroke={INK.coral} stroke-width="2.5" />
+                          <rect x={z.x} y={z.y} width={z.w} height={z.h} fill="none" stroke={INKS.navy} stroke-width="2.5" stroke-dasharray="7 5" />
+                          <path d={`M${z.x + z.w / 2} ${z.y + z.h / 2 - 7}v14M${z.x + z.w / 2 - 7} ${z.y + z.h / 2}h14`} stroke={INKS.coral} stroke-width="2.5" />
                           {/* Paper tag so the label reads on and off the garment. */}
-                          <rect x={z.lx - z.label.length * 4.4 - 7} y={z.ly - 14} width={z.label.length * 8.8 + 14} height="20" fill="#f6f6f6" stroke={INK.navy} stroke-width="1.5" />
-                          <text x={z.lx} y={z.ly} text-anchor="middle" fill={INK.navy} font-size="13" font-weight="700" letter-spacing="1" style="font-family:'Archivo Variable',sans-serif;font-variation-settings:'wdth' 62">{z.label}</text>
+                          <rect x={z.lx - z.label.length * 4.4 - 7} y={z.ly - 14} width={z.label.length * 8.8 + 14} height="20" fill={NEUTRALS.paper} stroke={INKS.navy} stroke-width="1.5" />
+                          <text x={z.lx} y={z.ly} text-anchor="middle" fill={INKS.navy} font-size="13" font-weight="700" letter-spacing="1" style="font-family:'Archivo Variable',sans-serif;font-variation-settings:'wdth' 62">{z.label}</text>
                         </g>
                       ))}
                     </svg>

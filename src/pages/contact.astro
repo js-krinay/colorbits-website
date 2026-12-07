@@ -22,7 +22,7 @@ const details = [
     <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
         <InkHeadline
-          class="text-[clamp(2.75rem,8vw,6rem)]"
+          class="type-display-interior"
           lines={[{ text: 'Get a free', ink: 'mustard' }, { text: 'quote.', ink: 'coral' }]}
         />
       </div>
@@ -55,16 +55,16 @@ const details = [
       </div>
 
       <aside aria-labelledby="contact-heading" class="relative min-w-0 border-2 border-charcoal bg-navy p-6 text-paper sm:p-8 lg:sticky lg:top-24 lg:col-span-4">
-        <h2 id="contact-heading" class="text-[clamp(1.75rem,3vw,2.25rem)]">Rather talk it through?</h2>
+        <h2 id="contact-heading" class="type-title">Rather talk it through?</h2>
         <p class="mt-4 max-w-[36ch]">
           Call or email and we'll help you work out the garment, the method and the numbers.
         </p>
         <dl class="mt-8 grid gap-6">
           {details.map((d) => (
-            <div class="grid gap-2 border-t-2 border-paper/40 pt-4">
+            <div class="grid gap-2 border-t-2 border-paper pt-4">
               <dt class="sep-label">{d.label}</dt>
-              <dd class="font-display text-xl font-[800] [font-stretch:112%] [overflow-wrap:anywhere] sm:text-2xl lg:text-lg xl:text-xl">
-                {d.href ? <a href={d.href} class="underline decoration-paper/40 hover:decoration-paper focus-visible:outline-paper">{d.value}</a> : d.value}
+              <dd class="font-display text-xl font-[850] [font-stretch:125%] [overflow-wrap:anywhere] sm:text-2xl lg:text-lg xl:text-xl">
+                {d.href ? <a href={d.href} class="underline decoration-paper decoration-1 hover:decoration-2 focus-visible:outline-paper">{d.value}</a> : d.value}
               </dd>
             </div>
           ))}

@@ -1,16 +1,16 @@
 // Garment line drawings: charcoal strokes carry the form, hatching carries the
 // tone, the fabric colour sits flat inside the lines and the print sits on top.
 import { useId, type JSX, type ReactNode } from 'react';
+import { INKS, NEUTRALS, isWarm } from '@/lib/inks';
 
 export type GarmentKind = 'tee' | 'hoodie' | 'polo' | 'cap' | 'tote' | 'workwear' | 'stubby';
 
-export const FABRICS = { white: '#fbfbfa', black: '#2a2a2d', navy: '#22303f', heather: '#b9bcbf', natural: '#efe9dc', hivis: '#d9f04a', teal: '#40a19a' } as const;
+export const FABRICS = { white: '#fbfbfa', black: '#2a2a2d', navy: '#22303f', heather: '#b9bcbf', natural: '#efe9dc', hivis: '#d9f04a', teal: INKS.teal } as const;
 export type Fabric = keyof typeof FABRICS;
 
 const W = 400;
 const H = 440;
-const CHARCOAL = '#303034';
-const PAPER = '#f6f6f6';
+const { charcoal: CHARCOAL, paper: PAPER } = NEUTRALS;
 const METAL = '#d3d6d8';
 const TAPE = '#c4c8cb';
 
@@ -245,9 +245,6 @@ export function Garment(props: { kind: GarmentKind; fabric?: Fabric; title?: str
   );
 }
 
-const INK = { teal: '#40a19a', coral: '#ea7a6c', orange: '#efa54e', mustard: '#dea436', navy: '#21435f' };
-const WARM = new Set([INK.coral, INK.orange, INK.mustard]);
-const isWarm = (c: string) => WARM.has(c.toLowerCase());
 // Warm inks overprint only onto warm inks; teal, navy and anything else knock out.
 const blend = (top: string, under?: string) => ({ mixBlendMode: isWarm(top) && (!under || isWarm(under)) ? 'multiply' : 'normal' }) as const;
 
@@ -267,7 +264,7 @@ export function InkPrint(props: { variant?: 'waves' | 'type' | 'badge'; inks?: s
   const id = `p${useId().replace(/[^\w-]/g, '')}`;
 
   if (variant === 'waves') {
-    const inks = props.inks ?? [INK.teal, INK.coral, INK.orange, INK.mustard, INK.navy];
+    const inks = props.inks ?? [INKS.teal, INKS.coral, INKS.orange, INKS.mustard, INKS.navy];
     const ink = (i: number) => inks[i % inks.length];
     // warm waves first so the cool ones knock out on top of them
     const order = [0, 1, 2, 3, 4].sort((a, b) => Number(isWarm(ink(b))) - Number(isWarm(ink(a))));
@@ -279,7 +276,7 @@ export function InkPrint(props: { variant?: 'waves' | 'type' | 'badge'; inks?: s
   }
 
   if (variant === 'type') {
-    const inks = props.inks ?? [INK.navy, INK.coral, INK.mustard];
+    const inks = props.inks ?? [INKS.navy, INKS.coral, INKS.mustard];
     const words = (props.label ?? 'YOUR LOGO').toUpperCase().split(/\s+/).filter(Boolean);
     const longest = Math.max(...words.map((w) => w.length));
     const size = Math.min(92 / (longest * 0.82), 84 / words.length);
@@ -303,7 +300,7 @@ export function InkPrint(props: { variant?: 'waves' | 'type' | 'badge'; inks?: s
     );
   }
 
-  const [ring, disc, peek] = props.inks ?? [INK.navy, INK.mustard, INK.coral];
+  const [ring, disc, peek] = props.inks ?? [INKS.navy, INKS.mustard, INKS.coral];
   const star = Array.from({ length: 10 }, (_, i) => {
     const r = i % 2 ? 6.2 : 14;
     const a = (Math.PI / 5) * i - Math.PI / 2;

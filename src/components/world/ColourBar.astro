@@ -1,14 +1,24 @@
 ---
-// Press-sheet colour bar: one chip per ink, each overprinting the next.
+// Press-sheet colour bar: one chip per ink in logo order. On light grounds warm chips overprint
+// warm ones; where teal or navy meets a warm ink the later chip butts with a trap (Trap Rule).
 import Crosshair from './Crosshair.astro';
 // multiply only reads on a light ground; pass multiply={false} on dark ones.
 interface Props { class?: string; multiply?: boolean }
 const { class: cls = '', multiply = true } = Astro.props;
 const inks = ['bg-teal', 'bg-coral', 'bg-orange', 'bg-mustard', 'bg-navy'];
+const knock = (ink: string) => ink === 'bg-teal' || ink === 'bg-navy';
 ---
 <div class:list={['flex items-center gap-3 text-charcoal', cls]} aria-hidden="true">
   <Crosshair size={18} />
   <div class="flex">
-    {inks.map((ink, i) => <span class:list={[ink, multiply && 'ink-multiply', 'block h-3 w-7', i > 0 && (multiply ? '-ml-2' : 'ml-0.5')]} />)}
+    {inks.map((ink, i) => {
+      const trap = multiply && i > 0 && knock(ink) !== knock(inks[i - 1]);
+      return (
+        <span
+          class:list={[ink, 'block h-3 w-7', i > 0 && (!multiply ? 'ml-0.5' : trap ? 'ink-trap ink-trap-l -ml-[1.5px]' : 'ink-multiply -ml-2')]}
+          style={trap ? `--trap-ink:var(--color-${ink.slice(3)})` : undefined}
+        />
+      );
+    })}
   </div>
 </div>

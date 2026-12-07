@@ -302,7 +302,7 @@ function Confirmation() {
   }, []);
   return (
     <div className="border-2 border-charcoal bg-teal p-6 text-ink-deep sm:p-10">
-      <h2 ref={ref} tabIndex={-1} className="text-[clamp(1.75rem,4vw,2.75rem)] focus:outline-none">
+      <h2 ref={ref} tabIndex={-1} className="type-title focus:outline-none">
         Thanks, your request is in.
       </h2>
       <p className="mt-4 max-w-[48ch] text-lg">
