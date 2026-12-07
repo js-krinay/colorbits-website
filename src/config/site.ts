@@ -7,6 +7,8 @@ export const site = {
   launched: true,
   phone: '+61 450 577 747',
   phoneHref: 'tel:+61450577747',
+  // Same number is on WhatsApp; wa.me opens a chat with it in the app or web.
+  whatsappHref: 'https://wa.me/61450577747',
   email: 'info@colorbits.com.au' as string | null,
   location: null as string | null,
   hours: null as string | null,
