@@ -82,8 +82,9 @@ const ART: Record<GarmentKind, Art> = {
       ['dense', sym('M200 50 C 178 50, 160 68, 160 94 C 166 76, 182 64, 200 64')],
       ['line', both('M200 50 C 178 50, 160 68, 160 94 C 160 112, 176 128, 200 140')],
       ['stitch', both('M200 43 C 172 43, 153 64, 153 93 C 153 114, 170 133, 200 148')],
-      ['cord', both('M166 126 C 163 158, 169 190, 164 218'), 4],
-      ['part', dot(166, 124, 3.4) + dot(234, 124, 3.4) + both('M160.5 216 L 167.5 216 L 167.5 232 L 160.5 232 Z')],
+      // Cords end above the print box (y 178) so they never cut through the print.
+      ['cord', both('M166 126 C 164 140, 167 152, 164 162'), 4],
+      ['part', dot(166, 124, 3.4) + dot(234, 124, 3.4) + both('M160.5 160 L 167.5 160 L 167.5 174 L 160.5 174 Z')],
     ],
   },
   polo: {

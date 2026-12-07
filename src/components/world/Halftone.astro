@@ -64,6 +64,8 @@ const k = f(cell / 1.2);
       <feColorMatrix result="dots" values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${k} ${-k} 0 0 0.5`} />
       <feFlood style={`flood-color:var(--color-${ink})`} />
       <feComposite in2="dots" operator="in" />
+      {/* The 0.5 offset inks uncovered pixels too; WebKit rounds the region out a pixel at fractional positions. */}
+      <feComposite in2="SourceAlpha" operator="in" />
     </filter>
   </defs>
   {/* Tone and spot add channel-wise (screen of disjoint channels is a sum); the filter thresholds them. */}

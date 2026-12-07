@@ -19,10 +19,11 @@ const satin = { 'stroke-dasharray': '2.2 1.4', fill: 'none' };
 
   {slug === 'screen-printing' && (
     <>
-      {/* One screen per colour, laid down pass after pass. */}
+      {/* One screen per colour, laid down pass after pass. The swatch carries the aspect ratio:
+          WebKit adds percentage padding on top of an aspect-ratio box in a flex column. */}
       <div class="absolute left-0 top-[12%] flex w-[22%] flex-col gap-3">
         {[navy, coral, mustard].map((ink) => (
-          <span class="block aspect-square border-2 border-ink-deep bg-paper p-[16%]"><span class="block size-full" style={`background:${ink}`} /></span>
+          <span class="block border-2 border-ink-deep bg-paper p-[16%]"><span class="block aspect-square" style={`background:${ink}`} /></span>
         ))}
       </div>
       <Garment kind="tee" fabric="white" className="absolute right-0 top-[2%] w-[76%]"><InkPrint variant="type" label="YOUR LOGO" inks={[navy, coral, mustard]} /></Garment>

@@ -41,6 +41,9 @@ const VARIANTS = [
 ] as const;
 type Variant = (typeof VARIANTS)[number]['id'];
 
+// Unit offsets round a circle for the transfer hairline's silhouette copies.
+const OUTLINE = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.71, 0.71], [0.71, -0.71], [-0.71, 0.71], [-0.71, -0.71]] as const;
+
 const UPLOAD_TYPES = ['image/png', 'image/jpeg', 'image/svg+xml', 'image/webp'];
 const UPLOAD_MAX = 5 * 1024 * 1024;
 
@@ -82,6 +85,15 @@ export default function LogoPreview(): JSX.Element {
 
   // Revokes on replacement (the old url's cleanup runs) and on unmount.
   useEffect(() => (upload ? () => URL.revokeObjectURL(upload.url) : undefined), [upload]);
+
+  // Device pixels per print unit, for the transfer hairline; the print box scale changes with garment and viewport.
+  const [devPx, setDevPx] = useState(0);
+  useEffect(() => {
+    const measure = () => setDevPx((printRef.current?.getScreenCTM()?.a ?? 0) * window.devicePixelRatio);
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [kind]);
 
   // Squeegee wipe, the headline's pull in miniature: the new print lands 2px out of register,
   // wipes in left to right, then settles into register.
@@ -157,26 +169,29 @@ export default function LogoPreview(): JSX.Element {
 
   // Effect sizes are in garment units, converted to the 100-unit print box so they read the same on a polo chest as on a tote.
   const u = 100 / PRINT_BOX[kind].w;
+  // Hairline offset in print units: 0.4 garment units, but never under 1.25 device pixels.
+  const hair = Math.max(0.4 * u, devPx ? 1.25 / devPx : 0);
   const print = (
     <g ref={printRef} data-testid="preview-print">
       <defs>
         {/* Satin stitches, as MethodArt draws them: a thick stroke broken into short bars, rows of it laid
             across the art at a slant, with the fabric showing between threads. */}
         <pattern id={`${uid}t`} width={2.6 * u} height={7.8 * u} patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-          <path d={`M0 ${3.5 * u}H${2.6 * u}`} stroke="#ffffff" strokeWidth={7 * u} strokeDasharray={`${1.6 * u} ${1 * u}`} />
+          {/* butt: the Garment's inherited round caps would fill the breaks between bars */}
+          <path d={`M0 ${3.5 * u}H${2.6 * u}`} stroke="#ffffff" strokeWidth={7 * u} strokeDasharray={`${1.6 * u} ${1 * u}`} strokeLinecap="butt" />
         </pattern>
         <mask id={`${uid}s`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
           <rect width="100" height="100" fill={`url(#${uid}t)`} />
         </mask>
-        {/* Transfer film: the white underbase showing as a hairline round the art. */}
-        <filter id={`${uid}e`} x="-5%" y="-5%" width="110%" height="110%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius={0.4 * u} result="grow" />
-          <feFlood floodColor={NEUTRALS.paper} />
-          <feComposite in2="grow" operator="in" result="edge" />
-          <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
+        {/* Transfer film: the white underbase showing as a hairline round the art, from eight offset
+            copies of its silhouette. A sub-pixel feMorphology radius rounds to nothing in WebKit. */}
+        <mask id={`${uid}e`} maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120" style={{ maskType: 'alpha' }}>
+          {OUTLINE.map(([dx, dy]) => <use key={`${dx},${dy}`} href={`#${uid}a`} x={dx * hair} y={dy * hair} />)}
+        </mask>
       </defs>
-      <g mask={method === 'embroidery' ? `url(#${uid}s)` : undefined} filter={method === 'transfer' ? `url(#${uid}e)` : undefined}>{art()}</g>
+      {method === 'transfer' && <rect x="-10" y="-10" width="120" height="120" fill={NEUTRALS.paper} mask={`url(#${uid}e)`} />}
+      {/* isolate: warm inks multiply within the art, never with the hairline's paper under it */}
+      <g id={`${uid}a`} mask={method === 'embroidery' ? `url(#${uid}s)` : undefined} style={{ isolation: 'isolate' }}>{art()}</g>
     </g>
   );
 
