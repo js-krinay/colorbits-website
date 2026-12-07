@@ -12,8 +12,8 @@ export const site = {
   hours: null as string | null,
   abn: null as string | null,
   socials: {
-    instagram: null as string | null,
-    facebook: null as string | null,
+    instagram: 'https://www.instagram.com/colorbitsaus/' as string | null,
+    facebook: 'https://www.facebook.com/share/1EU4A17J82/' as string | null,
   },
 } as const;
 
