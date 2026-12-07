@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T22:37:59.698511+00:00",
+  "generatedAt": "2026-12-07T06:13:22.529744+00:00",
   "title": "Design System: Colorbits Australia",
   "extensions": {
     "colorMeta": {
@@ -203,7 +203,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Home ink headline and closing calls to action; interior page openers run clamp(2.75rem, 8vw, 6rem)."
+        "purpose": "Home ink headline and closing calls to action."
       },
       "headline": {
         "displayName": "Headline",
@@ -244,6 +244,18 @@
       "pull-quote": {
         "displayName": "Pull Quote",
         "purpose": "Guide blockquotes on a cotton fill."
+      },
+      "display-interior": {
+        "displayName": "Display Interior",
+        "purpose": "Interior page openers; the display role slightly larger in the middle range."
+      },
+      "headline-plate": {
+        "displayName": "Headline Plate",
+        "purpose": "Method-plate headings in 6-column plates, held to 12ch."
+      },
+      "headline-cq": {
+        "displayName": "Headline CQ",
+        "purpose": "Product headings beside the sticky index, sized to their own column by container query."
       }
     },
     "shadows": [
@@ -317,9 +329,17 @@
       "name": "Ink Button, Navy",
       "kind": "button",
       "refersTo": "button-ink-navy",
-      "description": "Navy over teal with paper text; the form submit.",
+      "description": "Navy over teal with paper text; the form submit and the button on coral, orange and mustard plates.",
       "html": "<button class=\"ds-btn-ink ds-btn-ink-navy\">Send my quote request</button>",
       "css": ".ds-btn-ink{--ink:#ea7a6c;--ink2:#21435f;--fg:#1c1c1f;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.75rem 1.5rem;color:var(--fg);font-family:'Archivo Variable','Figtree Variable',sans-serif;font-stretch:112%;font-weight:800;font-size:1rem;border:0;border-radius:2px;background:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before,.ds-btn-ink::after{content:'';position:absolute;inset:0;border-radius:inherit;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before{z-index:-2;background:var(--ink2)}.ds-btn-ink::after{z-index:-1;background:var(--ink)}.ds-btn-ink:hover::before{transform:translate(2px,2px)}.ds-btn-ink:active{transform:translate(2px,2px)}.ds-btn-ink:active::before{transform:translate(1px,1px)}.ds-btn-ink:focus-visible{outline:3px solid #21435f;outline-offset:3px}.ds-btn-ink-navy{--ink:#21435f;--ink2:#40a19a;--fg:#f6f6f6}"
+    },
+    {
+      "name": "Ink Button, Navy on Teal",
+      "kind": "button",
+      "refersTo": "button-ink-navy-on-teal",
+      "description": "Navy over mustard with paper text; the button on teal plates, where a teal second ink would vanish.",
+      "html": "<button class=\"ds-btn-ink ds-btn-ink-navy-on-teal\">Get a free quote</button>",
+      "css": ".ds-btn-ink{--ink:#ea7a6c;--ink2:#21435f;--fg:#1c1c1f;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.75rem 1.5rem;color:var(--fg);font-family:'Archivo Variable','Figtree Variable',sans-serif;font-stretch:112%;font-weight:800;font-size:1rem;border:0;border-radius:2px;background:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before,.ds-btn-ink::after{content:'';position:absolute;inset:0;border-radius:inherit;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ink::before{z-index:-2;background:var(--ink2)}.ds-btn-ink::after{z-index:-1;background:var(--ink)}.ds-btn-ink:hover::before{transform:translate(2px,2px)}.ds-btn-ink:active{transform:translate(2px,2px)}.ds-btn-ink:active::before{transform:translate(1px,1px)}.ds-btn-ink:focus-visible{outline:3px solid #21435f;outline-offset:3px}.ds-btn-ink-navy-on-teal{--ink:#21435f;--ink2:#dea436;--fg:#f6f6f6}"
     },
     {
       "name": "Ink Button, Mustard",
@@ -409,12 +429,12 @@
     "rules": [
       {
         "name": "The Measured Contrast Rule",
-        "body": "Text pairings are fixed and measured to WCAG AA: on paper, charcoal or navy text only (teal, coral, orange and mustard text all fail); on teal or coral fields, ink-deep for body text (charcoal only for large text on teal); on orange or mustard fields, charcoal; on navy, paper. No other pairing ships.",
+        "body": "Text pairings are fixed and measured to WCAG AA: on paper, charcoal or navy text only (teal, coral, orange and mustard text all fail); on teal or coral fields, ink-deep for body text (charcoal only for large text on teal); on orange or mustard fields, charcoal; on navy and charcoal, solid paper, for text and rules alike, never paper at reduced opacity. No other pairing ships.",
         "section": "colors"
       },
       {
         "name": "The Warm Overprint Rule",
-        "body": "Only warm inks (coral, orange, mustard) overprint, and only onto another warm ink or the paper, using `mix-blend-mode: multiply`. Teal and navy knock out: they print opaque at `mix-blend-mode: normal`, covering what they cross cleanly. Multiply only reads on a light ground; on dark fields, colour bars and waves render without it.",
+        "body": "Only warm inks (coral, orange, mustard) overprint, and only onto another warm ink or the paper, using `mix-blend-mode: multiply`. Teal and navy knock out: they print opaque at `mix-blend-mode: normal`, covering what they cross cleanly, even inside a group whose warm layers multiply. Multiply only reads on a light ground; on dark fields, colour bars and waves render without it.",
         "section": "colors"
       },
       {
@@ -439,7 +459,7 @@
       },
       {
         "name": "The Misregistration Rule",
-        "body": "The one offset in the system is an ink shifted 2px out of register: the second ink under a button on hover and press, and every pulled ink before it settles. It is a print mistake, not a shadow: solid, the colour of another ink, never blurred and never charcoal.",
+        "body": "The one offset in the system is an ink shifted 2px out of register: the second ink under a button on hover and press, and every pulled ink before it settles. It is a print mistake, not a shadow: solid, the colour of another ink, never blurred and never charcoal. Floating layers (the select popover, the mobile menu panel) separate from the page with a 2px charcoal border only, no shadow of any kind.",
         "section": "elevation"
       }
     ],
@@ -453,7 +473,8 @@
       "Do mark frames with registration crosshairs and colour bars rather than icons or decoration.",
       "Do divide content with 2px charcoal rules into lists and panels.",
       "Do keep motion to the squeegee pull (460ms headline, 450ms preview) and the button's 300ms press; nothing moves under reduced motion.",
-      "Do turn the focus ring paper inside navy and charcoal fields."
+      "Do turn the focus ring paper inside navy and charcoal fields.",
+      "Do take ink and neutral hex values from `src/lib/inks.ts` in scripts and SVG, and decide overprint with `isWarm`."
     ],
     "donts": [
       "Don't put a separation label or any kicker above a heading.",
@@ -462,7 +483,8 @@
       "Don't multiply teal or navy over anything, or multiply a warm ink onto teal or navy beyond the 1.5px trap strip.",
       "Don't let a print multiply with its fabric; it sits on an underbase.",
       "Don't set teal, coral, orange or mustard text on paper.",
-      "Don't add blurred or charcoal drop shadows; the only offset is a second ink.",
+      "Don't add blurred or charcoal drop shadows, popovers and menus included; the only offset is a second ink.",
+      "Don't fade paper on navy or charcoal; text and rules there are solid paper.",
       "Don't animate the type itself; the ink moves, the words are readable from the first frame."
     ]
   }

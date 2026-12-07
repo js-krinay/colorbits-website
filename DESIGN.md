@@ -23,9 +23,30 @@ typography:
     lineHeight: 0.98
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 125"
+  display-interior:
+    fontFamily: "Archivo Variable, Figtree Variable, sans-serif"
+    fontSize: "clamp(2.75rem, 8vw, 6rem)"
+    fontWeight: 850
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 125"
   headline:
     fontFamily: "Archivo Variable, Figtree Variable, sans-serif"
     fontSize: "clamp(2.5rem, 6.4vw, 5.5rem)"
+    fontWeight: 850
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 125"
+  headline-plate:
+    fontFamily: "Archivo Variable, Figtree Variable, sans-serif"
+    fontSize: "clamp(2.5rem, 6vw, 5rem)"
+    fontWeight: 850
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 125"
+  headline-cq:
+    fontFamily: "Archivo Variable, Figtree Variable, sans-serif"
+    fontSize: "clamp(2.25rem, 11cqi, 4.75rem)"
     fontWeight: 850
     lineHeight: 0.98
     letterSpacing: "-0.02em"
@@ -103,6 +124,13 @@ components:
     padding: "12px 24px"
     height: "48px"
   button-ink-navy:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.paper}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    padding: "12px 24px"
+    height: "48px"
+  button-ink-navy-on-teal:
     backgroundColor: "{colors.navy}"
     textColor: "{colors.paper}"
     typography: "{typography.button}"
@@ -189,7 +217,7 @@ Density is that of a press sheet: big, confident colour blocks, heavy expanded d
 
 ## Colors
 
-Five flat logo inks over two cool neutrals, with charcoal and ink-deep for type.
+Five flat logo inks over two cool neutrals, with charcoal and ink-deep for type. In code the values live once in the `@theme` block of `src/styles/global.css` (as `--color-*`, for markup classes) and are mirrored as hex in `src/lib/inks.ts` (`INKS`, `NEUTRALS`, and `WARM_INKS` / `isWarm` for the overprint decision) for SVG fills and inline styles; a test keeps the two in step. Never write an ink hex anywhere else.
 
 ### Primary
 - **Press Navy** (navy): the final pass. Primary action colour (`--primary`), the default focus ring, the quote-starter and print-preview control panels, full section fields with paper text. Always knocks out; never multiplied.
@@ -200,7 +228,7 @@ Five flat logo inks over two cool neutrals, with charcoal and ink-deep for type.
 
 ### Tertiary
 - **Logo Orange** (orange): section field and overprinting swatch; charcoal text. Also the `--accent` token.
-- **Logo Mustard** (mustard): hover fill for nav links, prose links and select items, the checked state of choice chips, notice panels, text selection, the footer button and the second ink under buttons on navy panels. Charcoal text.
+- **Logo Mustard** (mustard): hover fill for nav links, prose links and select items, the checked state of choice chips, notice panels, text selection, the footer button, and the second ink under buttons on navy panels and under navy buttons on teal plates. Charcoal text.
 
 ### Neutral
 - **Cool Cotton Paper** (paper): page ground, the type and focus-ring colour on navy and charcoal fields, the garment line colour on dark fabrics, the transfer hairline.
@@ -212,9 +240,9 @@ Five flat logo inks over two cool neutrals, with charcoal and ink-deep for type.
 - **Error Red** (error) and **Error Wash** (error-wash): invalid fields (red border over the wash), inline error text, and alert panels (2px red border, wash fill, semibold red text) for failed sends and rejected uploads.
 
 ### Named Rules
-**The Measured Contrast Rule.** Text pairings are fixed and measured to WCAG AA: on paper, charcoal or navy text only (teal, coral, orange and mustard text all fail); on teal or coral fields, ink-deep for body text (charcoal only for large text on teal); on orange or mustard fields, charcoal; on navy, paper. No other pairing ships.
+**The Measured Contrast Rule.** Text pairings are fixed and measured to WCAG AA: on paper, charcoal or navy text only (teal, coral, orange and mustard text all fail); on teal or coral fields, ink-deep for body text (charcoal only for large text on teal); on orange or mustard fields, charcoal; on navy and charcoal, solid paper, for text and rules alike, never paper at reduced opacity. No other pairing ships.
 
-**The Warm Overprint Rule.** Only warm inks (coral, orange, mustard) overprint, and only onto another warm ink or the paper, using `mix-blend-mode: multiply`. Teal and navy knock out: they print opaque at `mix-blend-mode: normal`, covering what they cross cleanly. Multiply only reads on a light ground; on dark fields, colour bars and waves render without it.
+**The Warm Overprint Rule.** Only warm inks (coral, orange, mustard) overprint, and only onto another warm ink or the paper, using `mix-blend-mode: multiply`. Teal and navy knock out: they print opaque at `mix-blend-mode: normal`, covering what they cross cleanly, even inside a group whose warm layers multiply. Multiply only reads on a light ground; on dark fields, colour bars and waves render without it.
 
 **The Trap Rule.** Where a knocked-out ink butts a warm ink, the block lying on top at the shared edge carries a 1.5px trap: a strip of its own ink multiplied over its neighbour, printing as a thin dark line, so misregistration never opens a paper gap. Warm against warm overprints instead; a pair never gets both. Swatch rows, step stacks and headline lines all follow it.
 
@@ -229,15 +257,15 @@ Five flat logo inks over two cool neutrals, with charcoal and ink-deep for type.
 **Character:** One family pulled to both ends of its width axis: Archivo expanded and nearly black for headings, condensed caps for labels, with Figtree's open, friendly forms carrying everything people actually read.
 
 ### Hierarchy
-- **Display** (850, clamp(2.75rem, 7.4vw, 6rem), 0.98, width 125): the home ink headline and closing calls to action. Interior page openers run the same role slightly larger in the middle range (clamp(2.75rem, 8vw, 6rem)).
-- **Headline** (850, clamp(2.5rem, 6.4vw, 5.5rem), 0.98, width 125): section headings on full-bleed plates. Method plates set their h3 at clamp(2.5rem, 6vw, 5rem) held to 12ch.
+- **Display** (850, clamp(2.75rem, 7.4vw, 6rem), 0.98, width 125): the home ink headline and closing calls to action. Interior page openers use the Display Interior step, the same role slightly larger in the middle range.
+- **Headline** (850, clamp(2.5rem, 6.4vw, 5.5rem), 0.98, width 125): section headings on full-bleed plates. Two sized variants share its weight, width and leading: **Headline Plate** (clamp(2.5rem, 6vw, 5rem)) for method-plate headings in 6-column plates, held to 12ch, so a long word fits the half plate; **Headline CQ** (clamp(2.25rem, 11cqi, 4.75rem)) for product headings beside the sticky index, sized to their own column through a container query rather than the viewport.
 - **Title** (850, clamp(1.75rem, 3vw, 2.5rem), 0.98, width 125): panel headings, the quote starter, form-section legends.
 - **Lede** (600, 1.25rem, 1.375): the standfirst under a guide's title, held to 48ch.
 - **Body** (400, 1.0625rem, 1.6): paragraphs held to 34–48ch.
 - **Prose** (400, 1.0625rem, 1.7): long-form guide copy in a 33rem column, 1.15em between blocks. Its steps: section heads at Title size with 1.05 leading and 2.4em above, each preceded by a 1.75rem × 0.5rem ink chip cycling teal, coral, orange, mustard, navy; sub-heads at 1.25rem/1.15; pull quotes at 1.25rem semibold, 1.45 leading, on a cotton fill; inline code at 0.9em monospace on cotton; code blocks paper on charcoal. Links are navy semibold with a 2px coral underline and fill mustard on hover; list markers are navy at weight 800; lists use square bullets.
 - **Label** (700, 0.8125rem, 1, 0.08em tracking, uppercase, width 62): separation labels, nav links, footer column heads, dates, garment-tag copy, the preview's status line.
 
-All h1–h4 share Archivo at 125% width, weight 850, -0.02em tracking and balanced wrapping; paragraphs use pretty wrapping.
+Every step is a utility class in `src/styles/global.css` (display, display-interior, headline, headline-plate, headline-cq, title, lede); set headings through them, not ad hoc sizes. All h1–h4 share Archivo at 125% width, weight 850, -0.02em tracking and balanced wrapping; paragraphs use pretty wrapping.
 
 ### Named Rules
 **The Two Widths Rule.** Archivo is set at 125% for headings and 62% for labels; the button alone sits between at 112%. No heading at the default width, no label in Figtree.
@@ -257,7 +285,7 @@ Content is organised as lists divided by 2px charcoal rules (services, steps, ex
 Flat. Depth comes from print logic, not light: an ink overprinting another, a trap line where two inks meet, a second ink peeking from beneath a button, a section field changing colour, a garment lying over a halftone. There is no ambient shadow vocabulary.
 
 ### Named Rules
-**The Misregistration Rule.** The one offset in the system is an ink shifted 2px out of register: the second ink under a button on hover and press, and every pulled ink before it settles. It is a print mistake, not a shadow: solid, the colour of another ink, never blurred and never charcoal.
+**The Misregistration Rule.** The one offset in the system is an ink shifted 2px out of register: the second ink under a button on hover and press, and every pulled ink before it settles. It is a print mistake, not a shadow: solid, the colour of another ink, never blurred and never charcoal. Floating layers (the select popover, the mobile menu panel) separate from the page with a 2px charcoal border only, no shadow of any kind.
 
 ## Shapes
 
@@ -269,7 +297,7 @@ Square, with the barest softening: 2px corners on buttons, inputs, selects, chip
 Solid ink blocks with a second ink hidden directly beneath.
 - **Shape:** near-square corners (2px), at least 48px tall, 12px 24px padding, Archivo at 112% width, weight 800.
 - **Default:** coral ink over a navy second ink, ink-deep text. On a navy panel the second ink is mustard, so the slip still shows.
-- **Variants:** navy over teal with paper text (the form submit, and the button on teal, coral, orange and mustard plates); mustard over coral with charcoal text (on navy plates and the charcoal footer); paper over mustard with charcoal text (on the navy preview panel).
+- **Variants:** navy over teal with paper text (the form submit, and the button on coral, orange and mustard plates); navy over mustard with paper text on teal plates, where a teal second ink would vanish into the field; mustard over coral with charcoal text (on navy plates and the charcoal footer); paper over mustard with charcoal text (on the navy preview panel).
 - **Hover:** the second ink slips 2px down and right out of register (300ms, ease-press).
 - **Active:** the whole button presses 2px down-right while the second ink closes to 1px.
 - **Disabled:** 55% opacity, second ink back in register, not-allowed cursor.
@@ -291,13 +319,13 @@ Solid ink blocks with a second ink hidden directly beneath.
 - **Error:** red border over the error wash, with a semibold red message below tied by `aria-describedby`.
 - **Alert:** failed sends and rejected uploads use a panel with a 2px red border, the error wash and semibold red text, announced as an alert.
 - **Native select (quote starter):** a real `<select>` with its platform arrow removed, 48px tall, white, 2px charcoal border, 44px right padding for a 20px charcoal chevron (2.5 stroke, square caps). While the placeholder option is selected the text is hint grey; options are charcoal. It works without JavaScript as a plain GET to the quote form.
-- **Custom select menus (full quote form):** white panel with 2px charcoal border; highlighted item fills mustard.
+- **Custom select menus (full quote form):** white panel with a 2px charcoal border and no shadow; highlighted item fills mustard.
 
 ### Navigation
 - **Header:** sticky paper bar, 72px tall, 2px charcoal bottom rule, logo left, phone number and a coral quote button on the right.
 - **Links:** separation-label type in charcoal; hover fills mustard; the current page is reversed to paper on charcoal.
-- **Mobile:** a 44px square toggle with a 2px border opens a paper panel listing the links, the phone number and a full-width quote button; a separate mustard call button sits beside it.
-- **Footer:** charcoal field with paper text, label-type column heads, mustard quote button.
+- **Mobile:** a 44px square toggle with a 2px border opens a paper panel with a 2px charcoal border and no shadow, listing the links, the phone number and a full-width quote button; a separate mustard call button sits beside it.
+- **Footer:** charcoal field with solid paper text and rules, label-type column heads, mustard quote button.
 
 ### Section Field and Ink Plate
 Each section is one pass: a flat field (paper, cotton, or any ink) with the text colour its contrast rule dictates, and 18px registration crosshairs at 60% opacity in its top corners. An ink plate is a section that carries illustration: positioned and isolated so halftones, garments and crosshairs sit inside it and blend only with its ink.
@@ -332,7 +360,7 @@ A proof on the press bed. The stage is a cotton panel with a 2px charcoal border
 
 ### Registration Marks and Colour Bars
 - **Crosshair:** a circle quartered by full-width hairlines (1.25px stroke, currentColor), 16–22px. Marks section corners, framed panel corners, the preview stage, and replaces bullets in product lists.
-- **Colour bar:** a crosshair followed by one chip per ink in logo order (teal, coral, orange, mustard, navy), overlapping on light grounds, separated by a hairline on dark ones. Used in panel header strips, figure captions, guide headers and the products index.
+- **Colour bar:** a crosshair followed by one chip per ink in logo order (teal, coral, orange, mustard, navy), overlapping on light grounds, separated by a hairline on dark ones. Teal and navy chips never multiply: a cool chip next to a warm one butts up with a trap, so a bar on a light ground reads teal, trap, coral, orange, mustard (overprinting), trap, navy. Used in panel header strips, figure captions, guide headers and the products index.
 - **Swatch rows:** larger overlapping ink chips (on the hero's bottom edge and in the process steps) follow the Warm Overprint and Trap Rules: warm chips overlap and multiply, a chip meeting teal or navy butts up with a trap.
 
 ## Do's and Don'ts
@@ -348,6 +376,7 @@ A proof on the press bed. The stage is a cotton panel with a 2px charcoal border
 - **Do** divide content with 2px charcoal rules into lists and panels.
 - **Do** keep motion to the squeegee pull (460ms headline, 450ms preview) and the button's 300ms press; nothing moves under reduced motion.
 - **Do** turn the focus ring paper inside navy and charcoal fields.
+- **Do** take ink and neutral hex values from `src/lib/inks.ts` in scripts and SVG, and decide overprint with `isWarm`.
 
 ### Don't:
 - **Don't** put a separation label or any kicker above a heading.
@@ -356,5 +385,6 @@ A proof on the press bed. The stage is a cotton panel with a 2px charcoal border
 - **Don't** multiply teal or navy over anything, or multiply a warm ink onto teal or navy beyond the 1.5px trap strip.
 - **Don't** let a print multiply with its fabric; it sits on an underbase.
 - **Don't** set teal, coral, orange or mustard text on paper.
-- **Don't** add blurred or charcoal drop shadows; the only offset is a second ink.
+- **Don't** add blurred or charcoal drop shadows, popovers and menus included; the only offset is a second ink.
+- **Don't** fade paper on navy or charcoal; text and rules there are solid paper.
 - **Don't** animate the type itself; the ink moves, the words are readable from the first frame.
