@@ -46,7 +46,7 @@ const socials = Object.entries(site.socials).filter(([, url]) => url) as [string
   </div>
 
   <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-paper px-5 py-6 text-sm text-paper sm:px-8 lg:px-12">
-    <p>© {year} Colorbits Australia{site.abn && ` · ABN ${site.abn}`}</p>
+    <p>© {year} Colorbits Australia{site.abn && ` · ABN ${site.abn}`} · <a href="https://tembrant.com/" rel="noopener" class="hover:underline">Made by Tembrant</a></p>
     <ColourBar class="text-paper" multiply={false} />
   </div>
 </footer>
